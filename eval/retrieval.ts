@@ -4,10 +4,10 @@
  *   npm run eval:retrieval
  *
  * Uses the same functions as the live Worker, the public passages in a separate local D1, and real
- * Workers AI calls for embeddings and the reranker (about 500 Neurons the first time). Embeddings are
- * kept in data/vectors.json, so a second run costs only the reranker. Writes results/retrieval.json.
+ * Workers AI calls for embeddings and the reranker (about 500 Neurons the first time). Both are
+ * kept in data/, so a second run costs almost nothing. Writes results/retrieval.json.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { getPlatformProxy } from "wrangler";
 import { embed, keywordIds, merge } from "../worker/src/search.ts";
 
@@ -45,12 +45,18 @@ function vectorIds(question: string): string[] {
     .map(({ id, v }) => ({ id, s: v.reduce((sum, x, i) => sum + x * q[i]!, 0) }))
     .sort((a, b) => b.s - a.s).slice(0, DEPTH).map(({ id }) => id);
 }
+const RERANKED = "data/reranked.json";
+const reranked: Record<string, string[]> = existsSync(RERANKED) ? JSON.parse(readFileSync(RERANKED, "utf8")) : {};
 async function rerank(question: string, ids: string[]): Promise<string[]> {
+  const key = [question, ...ids].join("|");
+  if (reranked[key]) return reranked[key];
   const contexts = ids.map((id) => ({ text: `${byId.get(id)!.name}\n${byId.get(id)!.text}` }));
   const { response } = (await env.AI.run("@cf/baai/bge-reranker-base", { query: question, contexts })) as {
     response: { id: number; score: number }[];
   };
-  return response.sort((a, b) => b.score - a.score).map(({ id }) => ids[id]!);
+  reranked[key] = response.sort((a, b) => b.score - a.score).map(({ id }) => ids[id]!);
+  writeFileSync(RERANKED, JSON.stringify(reranked));
+  return reranked[key];
 }
 
 const tally: Record<string, Record<string, number>> = {};
@@ -75,6 +81,7 @@ for (const q of questions.filter((q) => q.schemeId)) {
 await dispose();
 
 const report = { date: new Date().toISOString(), passages: passages.length, asked, top5: tally, misses };
+mkdirSync("results", { recursive: true });
 writeFileSync("results/retrieval.json", JSON.stringify(report, null, 1) + "\n");
 console.log(asked);
 console.table(tally);
