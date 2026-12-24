@@ -64,8 +64,7 @@ def block_text(node: Tag) -> str:
             cells = (" ".join(walk(cell).split()) for cell in tag.find_all(["td", "th"]))
             return "\n" + " | ".join(cells) + "\n"
         text = "".join(
-            str(child) if isinstance(child, NavigableString) else walk(child)
-            for child in tag.children
+            str(child) if isinstance(child, NavigableString) else walk(child) for child in tag.children
         )
         if tag.name == "li":
             return f"\n- {text.strip()}\n"

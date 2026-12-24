@@ -89,7 +89,12 @@ def test_hindi_rules():
 
 def test_section_left_blank_by_the_site_is_skipped():
     # Real case: "Documents Required" is empty for PMSBY and PMJJBY.
-    assert parse_myscheme('<div id="documents-required"><h3>Documents Required</h3><div> \ufeff<br/></div></div>') == []
+    assert (
+        parse_myscheme(
+            '<div id="documents-required"><h3>Documents Required</h3><div> \ufeff<br/></div></div>'
+        )
+        == []
+    )
 
 
 def test_number_broken_across_tags_is_not_given_extra_spaces():

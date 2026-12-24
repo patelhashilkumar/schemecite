@@ -27,7 +27,9 @@ def trim(html: str) -> str:
             tag.decompose()
         for tab in block.select('div[class~="capitalize"][class~="hover:cursor-pointer"]'):
             if "border-green-600" not in tab["class"]:
-                tab.replace_with(page.new_tag("meta", attrs={"content": tab.get_text(strip=True), "name": "missing-tab"}))
+                tab.replace_with(
+                    page.new_tag("meta", attrs={"content": tab.get_text(strip=True), "name": "missing-tab"})
+                )
         for tag in [block, *block.find_all(True)]:
             if tag.name != "meta":
                 tag.attrs = {k: v for k, v in tag.attrs.items() if k in KEEP_ATTRIBUTES}

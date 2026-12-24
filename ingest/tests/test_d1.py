@@ -41,7 +41,9 @@ def top_scheme(d1, word: str) -> str:
 
 
 def test_every_passage_is_loaded_and_indexed(d1):
-    counts = d1("SELECT (SELECT count(*) FROM passages) AS rows, (SELECT count(*) FROM passages_fts) AS indexed;")
+    counts = d1(
+        "SELECT (SELECT count(*) FROM passages) AS rows, (SELECT count(*) FROM passages_fts) AS indexed;"
+    )
     assert counts == [{"rows": len(load_passages()), "indexed": len(load_passages())}]
 
 

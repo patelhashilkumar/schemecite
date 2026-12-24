@@ -7,7 +7,10 @@ from ingest.ocr import problems
 
 def test_lost_digit_is_reported():
     # Seen for real with Hindi-only OCR: the age limit 18 became 8.
-    assert problems("18 से 70 वर्ष", "8 से 70 वर्ष") == ["number 18: 1 in PDF, 0 in OCR", "number 8: 0 in PDF, 1 in OCR"]
+    assert problems("18 से 70 वर्ष", "8 से 70 वर्ष") == [
+        "number 18: 1 in PDF, 0 in OCR",
+        "number 8: 0 in PDF, 1 in OCR",
+    ]
 
 
 def test_leftover_latin_word_is_reported():

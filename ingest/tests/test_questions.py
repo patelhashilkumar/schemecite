@@ -7,7 +7,13 @@ from collections import Counter
 from ingest.load import public_only
 from ingest.parse import DATA, load_passages
 
-QUESTIONS = [json.loads(line) for line in (DATA.parent / "eval/questions.jsonl").read_text(encoding="utf-8").splitlines()]
+FRESH = [
+    json.loads(line) for line in (DATA.parent / "eval/fresh.jsonl").read_text(encoding="utf-8").splitlines()
+]
+QUESTIONS = [
+    json.loads(line)
+    for line in (DATA.parent / "eval/questions.jsonl").read_text(encoding="utf-8").splitlines()
+]
 
 
 def test_fifty_questions_per_language_with_ten_that_have_no_answer():
@@ -18,7 +24,13 @@ def test_fifty_questions_per_language_with_ten_that_have_no_answer():
 
 def test_every_expected_answer_is_in_the_public_data():
     passages = public_only(load_passages())
-    for q in QUESTIONS:
+    for q in QUESTIONS + FRESH:
         if q["schemeId"]:
-            found = [p for p in passages if p["schemeId"] == q["schemeId"] and re.search(q["fact"], p["text"])]
+            found = [
+                p for p in passages if p["schemeId"] == q["schemeId"] and re.search(q["fact"], p["text"])
+            ]
             assert found, q["id"]
+
+
+def test_fresh_questions_are_about_schemes_the_main_questions_never_mention():
+    assert not {q["schemeId"] for q in FRESH} & {q["schemeId"] for q in QUESTIONS}

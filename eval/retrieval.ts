@@ -17,7 +17,9 @@ const { env, dispose } = await getPlatformProxy<Env>({ persist: { path: ".wrangl
 const { results: passages } = await env.DB.prepare(
   "SELECT id, scheme_id AS schemeId, scheme_name AS name, names, state, text FROM passages",
 ).all<{ id: string; schemeId: string; name: string; names: string; state: string; text: string }>();
-const questions = lines("eval/questions.jsonl");
+// `npm run eval:retrieval fresh` uses questions written after search was finished, on schemes it was never tuned with.
+const set = process.argv[2] ?? "questions";
+const questions = lines(`eval/${set}.jsonl`);
 const states = new Map(passages.map((p) => [p.id, p.state]));
 const withNames = (p: { names: string; text: string }) => `${p.names}\n${p.text}`;
 const byId = new Map(passages.map((p) => [p.id, p]));
@@ -83,6 +85,6 @@ await dispose();
 
 const report = { date: new Date().toISOString(), passages: passages.length, asked, top5: tally, misses };
 mkdirSync("results", { recursive: true });
-writeFileSync("results/retrieval.json", JSON.stringify(report, null, 1) + "\n");
+writeFileSync(`results/retrieval${set === "questions" ? "" : `-${set}`}.json`, JSON.stringify(report, null, 1) + "\n");
 console.log(asked);
 console.table(tally);

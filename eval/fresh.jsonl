@@ -1,0 +1,60 @@
+{"id": "new-girl-wedding.en", "lang": "en", "question": "How much does the Punjab government give for a poor daughter's marriage under Ashirwad?", "schemeId": "asd", "fact": "51,000"}
+{"id": "new-girl-wedding.hi", "lang": "hi", "question": "पंजाब सरकार आशीर्वाद योजना में गरीब बेटी की शादी के लिए कितने पैसे देती है?", "schemeId": "asd", "fact": "51,000"}
+{"id": "new-girl-wedding.gu", "lang": "gu", "question": "પંજાબ સરકાર આશીર્વાદ યોજનામાં ગરીબ દીકરીના લગ્ન માટે કેટલા રૂપિયા આપે છે?", "schemeId": "asd", "fact": "51,000"}
+{"id": "new-milk-farm.en", "lang": "en", "question": "I want to start a small dairy with a few cows in Gujarat. What interest subsidy can I get?", "schemeId": "eotmaf", "fact": "12%"}
+{"id": "new-milk-farm.hi", "lang": "hi", "question": "मैं गुजरात में कुछ गायों से छोटी डेयरी शुरू करना चाहता हूँ। ब्याज पर कितनी सब्सिडी मिलेगी?", "schemeId": "eotmaf", "fact": "12%"}
+{"id": "new-milk-farm.gu", "lang": "gu", "question": "મારે ગુજરાતમાં થોડી ગાયો સાથે નાની ડેરી શરૂ કરવી છે. વ્યાજમાં કેટલી સબસિડી મળે?", "schemeId": "eotmaf", "fact": "12%"}
+{"id": "new-cancer.en", "lang": "en", "question": "Is there government money for a poor cancer patient's treatment, and how much?", "schemeId": "hmcpf", "fact": "5,00,000"}
+{"id": "new-cancer.hi", "lang": "hi", "question": "क्या गरीब कैंसर मरीज़ के इलाज के लिए सरकारी मदद है, और कितनी?", "schemeId": "hmcpf", "fact": "5,00,000"}
+{"id": "new-cancer.gu", "lang": "gu", "question": "શું ગરીબ કેન્સર દર્દીની સારવાર માટે સરકારી સહાય છે, અને કેટલી?", "schemeId": "hmcpf", "fact": "5,00,000"}
+{"id": "new-worker-house.en", "lang": "en", "question": "I am a registered construction worker in Gujarat. How much help can I get for buying a house?", "schemeId": "hssgbocwwb", "fact": "1,50,000"}
+{"id": "new-worker-house.hi", "lang": "hi", "question": "मैं गुजरात में पंजीकृत निर्माण मज़दूर हूँ। घर खरीदने के लिए कितनी मदद मिलेगी?", "schemeId": "hssgbocwwb", "fact": "1,50,000"}
+{"id": "new-worker-house.gu", "lang": "gu", "question": "હું ગુજરાતમાં નોંધાયેલ બાંધકામ શ્રમિક છું. ઘર ખરીદવા કેટલી સહાય મળે?", "schemeId": "hssgbocwwb", "fact": "1,50,000"}
+{"id": "new-meal.en", "lang": "en", "question": "What does a construction worker pay for one meal at the Shramik Annapurna centre?", "schemeId": "saygbocwwb", "fact": "5/- per meal"}
+{"id": "new-meal.hi", "lang": "hi", "question": "श्रमिक अन्नपूर्णा केंद्र पर मज़दूर को एक समय का खाना कितने रुपये में मिलता है?", "schemeId": "saygbocwwb", "fact": "5/- per meal"}
+{"id": "new-meal.gu", "lang": "gu", "question": "શ્રમિક અન્નપૂર્ણા કેન્દ્ર પર શ્રમિકને એક ટંકનું ભોજન કેટલા રૂપિયામાં મળે?", "schemeId": "saygbocwwb", "fact": "5/- per meal"}
+{"id": "new-scooter.en", "lang": "en", "question": "How much does Gujarat give a disabled person to buy an electric scooter?", "schemeId": "spesdp", "fact": "25,000"}
+{"id": "new-scooter.hi", "lang": "hi", "question": "गुजरात में दिव्यांग व्यक्ति को इलेक्ट्रिक स्कूटर खरीदने के लिए कितनी मदद मिलती है?", "schemeId": "spesdp", "fact": "25,000"}
+{"id": "new-scooter.gu", "lang": "gu", "question": "ગુજરાતમાં દિવ્યાંગ વ્યક્તિને ઇલેક્ટ્રિક સ્કૂટર ખરીદવા કેટલી સહાય મળે?", "schemeId": "spesdp", "fact": "25,000"}
+{"id": "new-cycle.en", "lang": "en", "question": "Which classes of girls get a free bicycle in Punjab?", "schemeId": "mbvs", "fact": "(?i)9th to 12th"}
+{"id": "new-cycle.hi", "lang": "hi", "question": "पंजाब में किन कक्षाओं की लड़कियों को मुफ्त साइकिल मिलती है?", "schemeId": "mbvs", "fact": "(?i)9th to 12th"}
+{"id": "new-cycle.gu", "lang": "gu", "question": "પંજાબમાં કયા ધોરણની છોકરીઓને મફત સાયકલ મળે છે?", "schemeId": "mbvs", "fact": "(?i)9th to 12th"}
+{"id": "new-punjab-health.en", "lang": "en", "question": "How much cashless hospital cover does a Punjab family get in a year?", "schemeId": "mmsby", "fact": "5,00,000"}
+{"id": "new-punjab-health.hi", "lang": "hi", "question": "पंजाब के परिवार को साल में कितने का कैशलेस इलाज मिलता है?", "schemeId": "mmsby", "fact": "5,00,000"}
+{"id": "new-punjab-health.gu", "lang": "gu", "question": "પંજાબના પરિવારને વર્ષે કેટલી રકમની કેશલેસ સારવાર મળે?", "schemeId": "mmsby", "fact": "5,00,000"}
+{"id": "new-onlychild.en", "lang": "en", "question": "My parents have only one daughter, me. What yearly scholarship is there for my master's degree?", "schemeId": "pg-igssgc", "fact": "36,200"}
+{"id": "new-onlychild.hi", "lang": "hi", "question": "मैं अपने माता-पिता की इकलौती बेटी हूँ। मास्टर्स के लिए साल में कितनी छात्रवृत्ति है?", "schemeId": "pg-igssgc", "fact": "36,200"}
+{"id": "new-onlychild.gu", "lang": "gu", "question": "હું મારા માતા-પિતાની એકમાત્ર દીકરી છું. માસ્ટર્સ માટે વર્ષે કેટલી શિષ્યવૃત્તિ છે?", "schemeId": "pg-igssgc", "fact": "36,200"}
+{"id": "new-internship.en", "lang": "en", "question": "How much does the government pay each month in the PM Internship Scheme?", "schemeId": "pmis", "fact": "4500"}
+{"id": "new-internship.hi", "lang": "hi", "question": "पीएम इंटर्नशिप योजना में सरकार हर महीने कितना पैसा देती है?", "schemeId": "pmis", "fact": "4500"}
+{"id": "new-internship.gu", "lang": "gu", "question": "પીએમ ઇન્ટર્નશિપ યોજનામાં સરકાર દર મહિને કેટલા રૂપિયા આપે છે?", "schemeId": "pmis", "fact": "4500"}
+{"id": "new-disabled-punjab.en", "lang": "en", "question": "What monthly pension does a disabled person get from the Punjab state scheme?", "schemeId": "dpps", "fact": "1,500"}
+{"id": "new-disabled-punjab.hi", "lang": "hi", "question": "पंजाब की राज्य योजना से दिव्यांग व्यक्ति को हर महीने कितनी पेंशन मिलती है?", "schemeId": "dpps", "fact": "1,500"}
+{"id": "new-disabled-punjab.gu", "lang": "gu", "question": "પંજાબની રાજ્ય યોજનામાંથી દિવ્યાંગ વ્યક્તિને દર મહિને કેટલું પેન્શન મળે?", "schemeId": "dpps", "fact": "1,500"}
+{"id": "new-pregnant-gujarat.en", "lang": "en", "question": "I am pregnant in Gujarat. How much will Namo Shree give me in total?", "schemeId": "nss-g", "fact": "12,000"}
+{"id": "new-pregnant-gujarat.hi", "lang": "hi", "question": "मैं गुजरात में गर्भवती हूँ। नमो श्री योजना से कुल कितना पैसा मिलेगा?", "schemeId": "nss-g", "fact": "12,000"}
+{"id": "new-pregnant-gujarat.gu", "lang": "gu", "question": "હું ગુજરાતમાં ગર્ભવતી છું. નમો શ્રી યોજનામાંથી કુલ કેટલા રૂપિયા મળશે?", "schemeId": "nss-g", "fact": "12,000"}
+{"id": "new-foreign-study.en", "lang": "en", "question": "What is the biggest loan the Gujarat corporation gives to study abroad?", "schemeId": "fesg", "fact": "15,00,000"}
+{"id": "new-foreign-study.hi", "lang": "hi", "question": "विदेश में पढ़ने के लिए गुजरात का निगम ज़्यादा से ज़्यादा कितना लोन देता है?", "schemeId": "fesg", "fact": "15,00,000"}
+{"id": "new-foreign-study.gu", "lang": "gu", "question": "વિદેશમાં ભણવા માટે ગુજરાતનું નિગમ વધુમાં વધુ કેટલી લોન આપે છે?", "schemeId": "fesg", "fact": "15,00,000"}
+{"id": "new-group-wedding.en", "lang": "en", "question": "How much does a couple get for marrying in a Satfera group wedding?", "schemeId": "ssdcws", "fact": "12,000"}
+{"id": "new-group-wedding.hi", "lang": "hi", "question": "सात फेरा सामूहिक विवाह में शादी करने पर जोड़े को कितने रुपये मिलते हैं?", "schemeId": "ssdcws", "fact": "12,000"}
+{"id": "new-group-wedding.gu", "lang": "gu", "question": "સાત ફેરા સમૂહ લગ્નમાં લગ્ન કરનાર યુગલને કેટલા રૂપિયા મળે?", "schemeId": "ssdcws", "fact": "12,000"}
+{"id": "new-eps-years.en", "lang": "en", "question": "How many years must I work to get the Employees' Pension at 58?", "schemeId": "eps", "fact": "(?i)10 years"}
+{"id": "new-eps-years.hi", "lang": "hi", "question": "58 साल पर कर्मचारी पेंशन पाने के लिए कितने साल नौकरी करनी होगी?", "schemeId": "eps", "fact": "(?i)10 years"}
+{"id": "new-eps-years.gu", "lang": "gu", "question": "58 વર્ષે કર્મચારી પેન્શન મેળવવા કેટલાં વર્ષ નોકરી કરવી પડે?", "schemeId": "eps", "fact": "(?i)10 years"}
+{"id": "new-worker-daughter.en", "lang": "en", "question": "A construction worker in Punjab is marrying off his daughter. What Shagun amount can he get?", "schemeId": "sspbocwwb", "fact": "31,000"}
+{"id": "new-worker-daughter.hi", "lang": "hi", "question": "पंजाब का निर्माण मज़दूर अपनी बेटी की शादी कर रहा है। शगुन में कितनी रकम मिलेगी?", "schemeId": "sspbocwwb", "fact": "31,000"}
+{"id": "new-worker-daughter.gu", "lang": "gu", "question": "પંજાબનો બાંધકામ શ્રમિક દીકરીના લગ્ન કરાવે છે. શગુનમાં કેટલી રકમ મળે?", "schemeId": "sspbocwwb", "fact": "31,000"}
+{"id": "new-niramaya.en", "lang": "en", "question": "What is the health cover for a person with autism under Niramaya?", "schemeId": "nhis", "fact": "1,00,000"}
+{"id": "new-niramaya.hi", "lang": "hi", "question": "निरामया योजना में ऑटिज़्म वाले व्यक्ति को कितने का स्वास्थ्य बीमा मिलता है?", "schemeId": "nhis", "fact": "1,00,000"}
+{"id": "new-niramaya.gu", "lang": "gu", "question": "નિરામયા યોજનામાં ઓટિઝમ ધરાવતી વ્યક્તિને કેટલો આરોગ્ય વીમો મળે?", "schemeId": "nhis", "fact": "1,00,000"}
+{"id": "new-pg.en", "lang": "en", "question": "What is the monthly amount of the national scholarship for post graduate studies?", "schemeId": "nsfpgs", "fact": "15,000"}
+{"id": "new-pg.hi", "lang": "hi", "question": "राष्ट्रीय स्नातकोत्तर छात्रवृत्ति में हर महीने कितना मिलता है?", "schemeId": "nsfpgs", "fact": "15,000"}
+{"id": "new-pg.gu", "lang": "gu", "question": "રાષ્ટ્રીય અનુસ્નાતક શિષ્યવૃત્તિમાં દર મહિને કેટલા મળે?", "schemeId": "nsfpgs", "fact": "15,000"}
+{"id": "new-halpati.en", "lang": "en", "question": "How much money is given to a Halpati family to build a house?", "schemeId": "hhs", "fact": "1,20,000"}
+{"id": "new-halpati.hi", "lang": "hi", "question": "हलपति परिवार को घर बनाने के लिए कितना पैसा मिलता है?", "schemeId": "hhs", "fact": "1,20,000"}
+{"id": "new-halpati.gu", "lang": "gu", "question": "હળપતિ પરિવારને ઘર બાંધવા કેટલા રૂપિયા મળે?", "schemeId": "hhs", "fact": "1,20,000"}
+{"id": "new-saksham.en", "lang": "en", "question": "What does the Saksham scholarship pay a specially-abled engineering student each year?", "schemeId": "sak-deg", "fact": "50,000"}
+{"id": "new-saksham.hi", "lang": "hi", "question": "सक्षम छात्रवृत्ति में दिव्यांग इंजीनियरिंग छात्र को हर साल कितना मिलता है?", "schemeId": "sak-deg", "fact": "50,000"}
+{"id": "new-saksham.gu", "lang": "gu", "question": "સક્ષમ શિષ્યવૃત્તિમાં દિવ્યાંગ એન્જિનિયરિંગ વિદ્યાર્થીને દર વર્ષે કેટલા મળે?", "schemeId": "sak-deg", "fact": "50,000"}
