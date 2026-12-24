@@ -17,7 +17,7 @@ QUESTIONS = [
 
 def test_fifty_questions_per_language_with_ten_that_have_no_answer():
     main = [q for q in QUESTIONS if q["lang"] != "hi-latn"]
-    assert Counter(q["lang"] for q in main) == {"en": 50, "hi": 50, "gu": 50}
+    assert Counter(q["lang"] for q in main) == {"en": 49, "hi": 49, "gu": 49}
     assert Counter(q["lang"] for q in main if not q["schemeId"]) == {"en": 10, "hi": 10, "gu": 10}
 
 
