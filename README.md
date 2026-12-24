@@ -4,7 +4,11 @@ Ask about Indian government schemes in English, Hindi or Gujarati and see the ex
 
 This is a student project, not an official service. Check the linked scheme page before you apply.
 
-**Status:** Task 1 of 6. Ten schemes are parsed and searchable by keyword on your own computer. There is no app yet.
+**Live:** <https://schemecite.your-people.workers.dev>
+
+**Status:** Task 1 of 6. The live page is a keyword search over 7 schemes, in English. Three more schemes, and the Hindi
+and Gujarati text, are in the repo but stay off the live site until their reuse terms are settled. It finds passages; it
+does not answer questions yet.
 
 ## Run it
 
@@ -13,9 +17,10 @@ You need [uv](https://docs.astral.sh/uv/) and Node.js 22.19 or newer.
 ```sh
 uv sync
 npm install
-npm run load:local
-uv run pytest
+npm run dev            # loads the data and starts the site on your computer
 ```
+
+Tests: `uv run pytest` for the data, `npm test` and `npm run typecheck` for the site.
 
 ## How the data is made
 
@@ -26,6 +31,18 @@ uv run pytest
 4. `ingest/load.py` writes the SQL that fills D1.
 
 `ingest/sources.json` lists every source with its link and fetch date.
+
+## What fails
+
+- "who cannot get PM-KISAN" shows who *can* get it first. Keyword search does not understand "cannot".
+- "documents required Ujjwala" shows PM-KISAN's documents first, because short passages with common words score high.
+
+Task 2 measures search properly and tries to fix this.
+
+## Limits
+
+20 searches a minute per visitor and 3,000 a day for everyone, set in `wrangler.jsonc` and `worker/src/quota.ts`.
+What people type is not saved.
 
 ## Credits
 

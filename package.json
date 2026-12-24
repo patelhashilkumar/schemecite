@@ -2,9 +2,25 @@
   "name": "schemecite",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.19.0" },
-  "scripts": {
-    "load:local": "uv run python -m ingest.load && wrangler d1 execute schemecite --local --file data/seed.sql"
+  "engines": {
+    "node": ">=22.19.0"
   },
-  "devDependencies": { "wrangler": "4.177.0" }
+  "scripts": {
+    "load:local": "uv run python -m ingest.load && wrangler d1 execute schemecite --local --file data/seed.sql",
+    "load:remote": "uv run python -m ingest.load --public && wrangler d1 execute schemecite --remote --file data/seed-public.sql",
+    "types": "wrangler types worker/worker-configuration.d.ts",
+    "typecheck": "npm run types && tsc -p worker",
+    "test": "npm run load:local && vitest run",
+    "dev": "npm run load:local && wrangler dev",
+    "deploy": "wrangler deploy",
+    "check:live": "node scripts/check-live.mjs"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  },
+  "dependencies": {
+    "hono": "5.0.5"
+  }
 }

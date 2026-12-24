@@ -1,0 +1,45 @@
+:root {
+  --ink: #15233b;
+  --soft: #51607a;
+  --line: #cfd7e3;
+  --page: #f3f6fa;
+  --marker: #ffd85e;
+  --link: #1a4fa3;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1.0625rem/1.6 "Noto Sans", "Segoe UI", system-ui, "Noto Sans Gujarati", "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+}
+main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.name { margin: 0; font-weight: 700; }
+h1 { margin: 2rem 0 0.5rem; font-size: clamp(1.8rem, 7vw, 2.9rem); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+mark { background: linear-gradient(transparent 12%, var(--marker) 12% 88%, transparent 88%); color: inherit; padding: 0 0.1em; }
+.lead { margin: 0 0 1.75rem; color: var(--soft); max-width: 34rem; }
+label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+.row { display: flex; gap: 0.5rem; }
+input {
+  flex: 1; min-width: 0; padding: 0.7rem 0.8rem; font: inherit; color: inherit;
+  background: #fff; border: 2px solid var(--ink); border-radius: 6px;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+.row button { padding: 0.7rem 1.1rem; background: var(--ink); color: #fff; border: 2px solid var(--ink); border-radius: 6px; font-weight: 600; }
+.row button:hover { background: #24395f; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.hint { margin: 0.5rem 0 1rem; font-size: 0.9rem; color: var(--soft); }
+.examples { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.examples button { padding: 0.45rem 0.8rem; font-size: 0.93rem; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+.examples button:hover { border-color: var(--ink); }
+#status { min-height: 1.6em; margin: 1.5rem 0 0.5rem; font-weight: 600; }
+#results { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+#results li { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem; min-width: 0; }
+h2 { margin: 0; font-size: 1.12rem; line-height: 1.35; }
+.section { margin: 0.1rem 0 0.7rem; color: var(--soft); font-size: 0.93rem; }
+.passage { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.passage.short { max-height: 11.2em; overflow: hidden; mask-image: linear-gradient(#000 70%, transparent); }
+.more { margin-top: 0.4rem; padding: 0.3rem 0; background: none; border: 0; color: var(--link); font-weight: 600; text-decoration: underline; }
+.source { margin: 0.8rem 0 0; padding-top: 0.7rem; border-top: 1px solid var(--line); font-size: 0.93rem; color: var(--soft); }
+a { color: var(--link); }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.93rem; color: var(--soft); }

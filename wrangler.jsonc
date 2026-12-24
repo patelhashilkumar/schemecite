@@ -1,10 +1,16 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "schemecite",
-  "compatibility_date": "2026-12-01",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-12-23",
   "send_metrics": false,
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "public" },
+  "observability": { "enabled": true, "traces": { "enabled": true } },
   "d1_databases": [
-    // "local" is a placeholder. The real id goes here when the remote database is created.
-    { "binding": "DB", "database_name": "schemecite", "database_id": "local" }
-  ]
+    { "binding": "DB", "database_name": "schemecite", "database_id": "e8405811-271b-4554-a459-a1ba361c7026" }
+  ],
+  // Per visitor, per Cloudflare location. The daily cap for everyone is in worker/src/quota.ts.
+  "ratelimits": [{ "name": "VISITOR_LIMIT", "namespace_id": "4201", "simple": { "limit": 20, "period": 60 } }]
 }

@@ -21,3 +21,6 @@ CREATE VIRTUAL TABLE passages_fts USING fts5(
   body,
   tokenize = "unicode61 categories 'L* N* Co Mn Mc'"
 );
+
+-- One row per day, for the daily search cap. Kept when passages are reloaded.
+CREATE TABLE IF NOT EXISTS usage (day TEXT PRIMARY KEY, searches INTEGER NOT NULL);

@@ -1,15 +1,17 @@
 """Write data/seed.sql, which rebuilds the D1 search tables from the parsed passages.
 
-Usage: npm run load:local     (writes the file and loads it into the local D1)
+Usage: npm run load:local      every passage, into the local D1
+       npm run load:remote     only sources marked publicReuse in sources.json, into the live D1
 """
 
+import json
+import sys
 from pathlib import Path
 
-from ingest.parse import DATA, load_passages
+from ingest.parse import DATA, SOURCES, load_passages
 from ingest.text import normalise
 
 SCHEMA = Path(__file__).parent / "schema.sql"
-SEED = DATA / "seed.sql"
 
 
 def quote(value: str) -> str:
@@ -27,7 +29,14 @@ def seed_sql(passages: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def public_only(passages: list[dict]) -> list[dict]:
+    cleared = {s["url"] for s in json.loads(SOURCES.read_text(encoding="utf-8")) if s["publicReuse"]}
+    return [p for p in passages if p["url"] in cleared]
+
+
 if __name__ == "__main__":
-    passages = load_passages()
-    SEED.write_text(seed_sql(passages), encoding="utf-8", newline="\n")
-    print(f"{SEED.name}: {len(passages)} passages")
+    passages, target = load_passages(), DATA / "seed.sql"
+    if "--public" in sys.argv:
+        passages, target = public_only(passages), DATA / "seed-public.sql"
+    target.write_text(seed_sql(passages), encoding="utf-8", newline="\n")
+    print(f"{target.name}: {len(passages)} passages")

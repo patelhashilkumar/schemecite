@@ -9,3 +9,5 @@ __pycache__/
 data/seed.sql
 .superpowers/
 tessdata/
+data/seed-public.sql
+worker/worker-configuration.d.ts
