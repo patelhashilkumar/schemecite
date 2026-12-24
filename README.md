@@ -52,7 +52,10 @@ The site rewrites Hindi in English letters to Hindi script before searching.
 
 - **Hindi typed in English letters** was found only 5 times in 10 by meaning search. The site now rewrites it to Hindi
   script first, but that step is not measured yet.
-- **"Which party gives the best schemes?"** and other questions that no official page answers must be refused.
+- **The national scheme is sometimes missed.** "How much help to build a house in a village?" gets Himachal's or
+  Uttarakhand's scheme in all three languages, not PM Awas. Choosing a state helps. Gujarati does worst.
+- **Questions with no answer are often answered anyway.** "How do I renew my passport?" gets Haryana's free passport scheme.
+  Three of the counted failures are fair answers, though: asked about a ₹20,000 Atal pension, it says the most is ₹5,000.
 - **The page text in ten of the languages** has not been read by a native speaker.
 
 ## How an answer is made
