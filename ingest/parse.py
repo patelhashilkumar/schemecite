@@ -1,4 +1,4 @@
-"""Turn the saved sources in data/raw and data/ocr into data/passages.jsonl.
+"""Turn the saved sources in data/raw into data/passages.jsonl.
 
 Usage: uv run python -m ingest.parse
 
@@ -29,29 +29,6 @@ MYSCHEME_SECTIONS = {
     "application-process": "apply",
     "documents-required": "documents",
 }
-
-# Row labels on wcd.gujarat.gov.in differ slightly from page to page, so match the word that stays.
-DEPARTMENT_LABELS = [
-    ("આવક મર્યાદા|લાભાર્થીનો પ્રકાર|પાત્રતા", "eligibility"),
-    ("મળતી સહાય", "benefits"),
-    ("પ્રક્રિયા", "apply"),
-    ("પુરાવા", "documents"),
-    ("ઉદ્દેશ|કચેરી", "other"),
-]
-
-# Headings in the Jan Suraksha Hindi rules. None = bank and insurer paperwork, left out on purpose.
-RULE_HEADINGS = [
-    ("योजना का विवरण", ("about", "other")),
-    ("आवरण का क्षेत्र|कवरेज का विस्तार", ("coverage", "eligibility")),
-    ("नामांकन का तरीका|भर्ती अवधि", ("enrolment", "apply")),
-    ("भर्ती की पद्धति", ("enrolment-method", "apply")),
-    ("लाभ[:ः]", ("benefits", "benefits")),
-    ("प्रीमियम:", ("premium", "other")),
-    ("पात्रता शर्तें|पात्रता की शर्ते", ("eligibility", "eligibility")),
-    ("आवरण की समाप्ति|बीमा का समापन", ("ending", "other")),
-    ("मास्टर|प्रशासन:|प्रबंधन:|प्रीमियम का औचित्य|प्रीमियम का विनियोजन", None),
-]
-LIST_ITEM = re.compile(r"\(?(?:[0-9]+|[कखगघ]|ए|बी|सी)\s*[).|-]")
 
 BLOCKS = {"div", "p", "li", "ol", "ul", "table", "tr", "br", "blockquote", "h1", "h2", "h3", "h4", "h5", "h6"}
 
@@ -118,49 +95,10 @@ def parse_myscheme(html: str) -> list[Part]:
     return parts
 
 
-def parse_department_table(html: str) -> list[Part]:
-    sections: dict[str, list[str]] = {}
-    for row in BeautifulSoup(html, "html.parser").find_all("tr"):
-        cells = [" ".join(block_text(cell).split()) for cell in row.find_all("td")]
-        if len(cells) != 2 or not cells[0] or cells[1] in ("", "-"):
-            continue  # the scheme's name, or a row the department left empty
-        label = cells[0].rstrip("ઃ: ")
-        for pattern, section in DEPARTMENT_LABELS:
-            if re.search(pattern, label):
-                sections.setdefault(section, []).append(f"{label}: {cells[1]}")
-                break
-        else:
-            raise ValueError(f"unknown row label: {label}")
-    return [p for name, lines in sections.items() for p in split_long((name, name, "\n".join(lines)))]
-
-
-def parse_rules(text: str) -> list[Part]:
-    parts: list[tuple[tuple[str, str] | None, list[str]]] = [(None, [])]
-    preamble: list[str] = []
-    for line in filter(None, map(str.strip, text.splitlines())):
-        for pattern, target in RULE_HEADINGS:
-            if re.match(rf"(?:[0-9]+\.\s*)?(?:{pattern})", line):
-                parts.append((target, preamble + [line]))
-                preamble = []
-                break
-        else:
-            lines = parts[-1][1]
-            if len(parts) == 1:
-                preamble.append(line)
-            elif LIST_ITEM.match(line) or lines[-1].endswith(("।", ":", ";", "|")):
-                lines.append(line)
-            else:
-                lines[-1] += " " + line  # the PDF only wrapped the line here
-    return [p for target, lines in parts if target for p in split_long((*target, "\n".join(lines)))]
-
-
-PARSERS = {"myscheme": parse_myscheme, "department-table": parse_department_table, "rules": parse_rules}
-
-
 def load_passages() -> list[dict]:
     passages = []
     for source in json.loads(SOURCES.read_text(encoding="utf-8")):
-        parts = PARSERS[source["format"]]((DATA / source["file"]).read_text(encoding="utf-8"))
+        parts = parse_myscheme((DATA / source["file"]).read_text(encoding="utf-8"))
         for name, section, text in parts:
             passages.append(
                 {

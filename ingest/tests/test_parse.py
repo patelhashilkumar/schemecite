@@ -1,8 +1,7 @@
 """Each source format becomes passages with the right section and the source's own words."""
 
-import pytest
 
-from ingest.parse import LIMIT, parse_department_table, parse_myscheme, parse_rules
+from ingest.parse import LIMIT, parse_myscheme
 
 
 def as_dict(parts):
@@ -50,43 +49,6 @@ def test_table_cells_stay_on_one_line():
     assert as_dict(parse_myscheme(page))["benefits"][1] == "Benefits\nRs. 50,000/- | BTech"
 
 
-def test_department_table():
-    page = """<table><tr><td></td><td>નામ</td></tr>
-    <tr><td>આવક મર્યાદા</td><td>રૂ.૧,૨૦,૦૦૦</td></tr>
-    <tr><td>પાત્રતાના ધોરણોઃ</td><td>૧૮ વર્ષ</td></tr>
-    <tr><td>યોજના હેઠળ મળતી સહાયઃ</td><td>રૂ. ૧૨૫૦</td></tr>
-    <tr><td>અરજીની પ્રક્રિયા</td><td>-</td></tr></table>"""
-    assert parse_department_table(page) == [
-        ("eligibility", "eligibility", "આવક મર્યાદા: રૂ.૧,૨૦,૦૦૦\nપાત્રતાના ધોરણો: ૧૮ વર્ષ"),
-        ("benefits", "benefits", "યોજના હેઠળ મળતી સહાય: રૂ. ૧૨૫૦"),
-    ]
-
-
-def test_unknown_department_label_is_an_error():
-    with pytest.raises(ValueError, match="નવું લેબલ"):
-        parse_department_table("<table><tr><td>નવું લેબલ</td><td>x</td></tr></table>")
-
-
-def test_hindi_rules():
-    text = """योजना के लिए नियम (1.6.2022 से)
-
-1. योजना का विवरण: यह एक
-बीमा योजना है।
-
-5. लाभः रु. 2 लाख देय है।
-8. मास्टर पालिसीधारकः बैंक।
-
-7. पात्रता की शर्ते :
-क) 18 वर्ष
-ख) 50 वर्ष
-"""
-    assert parse_rules(text) == [
-        ("about", "other", "योजना के लिए नियम (1.6.2022 से)\n1. योजना का विवरण: यह एक बीमा योजना है।"),
-        ("benefits", "benefits", "5. लाभः रु. 2 लाख देय है।"),
-        ("eligibility", "eligibility", "7. पात्रता की शर्ते :\nक) 18 वर्ष\nख) 50 वर्ष"),
-    ]
-
-
 def test_section_left_blank_by_the_site_is_skipped():
     # Real case: "Documents Required" is empty for PMSBY and PMJJBY.
     assert (
@@ -98,8 +60,8 @@ def test_section_left_blank_by_the_site_is_skipped():
 
 
 def test_number_broken_across_tags_is_not_given_extra_spaces():
-    page = "<table><tr><td>મળતી સહાય</td><td><p>રૂ.<span>૫૦</span><span>,</span><span>૦૦૦</span></p><p>રોકડ</p></td></tr></table>"
-    assert parse_department_table(page) == [("benefits", "benefits", "મળતી સહાય: રૂ.૫૦,૦૦૦ રોકડ")]
+    page = '<div id="benefits"><h3>Benefits</h3><p>Rs. <span>50</span><span>,</span><span>000</span></p></div>'
+    assert parse_myscheme(page) == [("benefits", "benefits", "Benefits\nRs. 50,000")]
 
 
 def test_one_very_long_paragraph_is_split_at_sentence_ends():

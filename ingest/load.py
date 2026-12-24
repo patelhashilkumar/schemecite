@@ -1,13 +1,12 @@
-"""Write the database of the search experiment: 100 schemes, cut into passages.
+"""Write the database of the search experiment: 97 schemes, cut into passages.
 
-Usage: npm run eval:load     only sources marked publicReuse in sources.json
+Usage: npm run eval:load
 """
 
 import json
-import sys
 from pathlib import Path
 
-from ingest.parse import DATA, SOURCES, load_passages
+from ingest.parse import DATA, load_passages
 from ingest.text import normalise
 
 SCHEMA = Path(__file__).parent / "schema.sql"
@@ -49,14 +48,7 @@ def seed_sql(passages: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def public_only(passages: list[dict]) -> list[dict]:
-    cleared = {s["url"] for s in json.loads(SOURCES.read_text(encoding="utf-8")) if s["publicReuse"]}
-    return [p for p in passages if p["url"] in cleared]
-
-
 if __name__ == "__main__":
-    passages, target = load_passages(), DATA / "seed.sql"
-    if "--public" in sys.argv:
-        passages, target = public_only(passages), DATA / "seed-public.sql"
+    passages, target = load_passages(), DATA / "seed-experiment.sql"
     target.write_text(seed_sql(passages), encoding="utf-8", newline="\n")
     print(f"{target.name}: {len(passages)} passages")

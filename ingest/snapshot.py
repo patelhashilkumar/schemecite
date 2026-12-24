@@ -17,7 +17,7 @@ KEEP_ATTRIBUTES = {"id", "href"}
 def trim(html: str) -> str:
     page = BeautifulSoup(html, "html.parser")
     out = BeautifulSoup("", "html.parser")
-    blocks = page.select("div.pt-10[id]") or page.select("div.schemedetails_con")
+    blocks = page.select("div.pt-10[id]")
     if not blocks:
         raise ValueError("no scheme text found: was the page fully loaded before saving?")
     if page.h1:

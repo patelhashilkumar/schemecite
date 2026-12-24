@@ -14,7 +14,7 @@
     "test": "vitest run",
     "dev": "npm run load:local && wrangler dev",
     "deploy": "wrangler deploy",
-    "eval:load": "uv run python -m ingest.load --public && wrangler d1 execute schemecite --local --persist-to .wrangler/eval --file data/seed-public.sql",
+    "eval:load": "uv run python -m ingest.load && wrangler d1 execute schemecite --local --persist-to .wrangler/eval --file data/seed-experiment.sql",
     "eval:retrieval": "npm run eval:load && node eval/retrieval.ts",
     "eval:live-db": "wrangler d1 execute schemecite --local --persist-to .wrangler/live --file data/seed.sql",
     "eval:embed": "node eval/embed.ts",

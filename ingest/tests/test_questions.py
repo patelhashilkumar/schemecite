@@ -4,7 +4,6 @@ import json
 import re
 from collections import Counter
 
-from ingest.load import public_only
 from ingest.parse import DATA, load_passages
 
 FRESH = [
@@ -23,7 +22,7 @@ def test_fifty_questions_per_language_with_ten_that_have_no_answer():
 
 
 def test_every_expected_answer_is_in_the_public_data():
-    passages = public_only(load_passages())
+    passages = load_passages()
     for q in QUESTIONS + FRESH:
         if q["schemeId"]:
             found = [

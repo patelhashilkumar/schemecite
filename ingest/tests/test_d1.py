@@ -50,10 +50,8 @@ def test_every_passage_is_loaded_and_indexed(d1):
 @pytest.mark.parametrize(
     ("word", "scheme"),
     [
-        ("વિધવા", "ganga-swarupa-pension"),  # widow
-        ("દીકરી", "vahli-dikri"),  # daughter
-        ("છોડ્યાનું", "ganga-swarupa-pension"),  # typed without the hidden character in the source
-        ("दुर्घटना", "pmsby"),  # accident
+        ("ગંગા", "ganga-swarupa-pension"),  # by its Gujarati name
+        ("उज्ज्वला", "pmuy"),  # by its Hindi name
         ("MYSY", "mysy"),
     ],
 )
@@ -62,6 +60,6 @@ def test_word_finds_the_right_scheme(d1, word, scheme):
 
 
 def test_text_comes_back_unchanged(d1):
-    saved = next(p for p in load_passages() if p["id"] == "ganga-swarupa-pension.gu.documents")
-    rows = d1("SELECT text, url FROM passages WHERE id = 'ganga-swarupa-pension.gu.documents';")
+    saved = next(p for p in load_passages() if p["id"] == "ganga-swarupa-pension.en.eligibility")
+    rows = d1("SELECT text, url FROM passages WHERE id = 'ganga-swarupa-pension.en.eligibility';")
     assert rows == [{"text": saved["text"], "url": saved["url"]}]

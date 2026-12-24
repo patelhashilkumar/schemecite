@@ -25,14 +25,6 @@ def test_unopened_tab_is_recorded_as_missing_not_shown_as_text():
     assert ">Online<" in page
 
 
-def test_keeps_the_gujarat_department_table():
-    page = trim(
-        '<nav>x</nav><div class="schemedetails_con"><h3>N</h3><table><tr><td>a</td></tr></table></div>'
-    )
-    assert "<table><tr><td>a</td></tr></table>" in page
-    assert "nav" not in page
-
-
 def test_half_loaded_page_is_refused():
     import pytest
 

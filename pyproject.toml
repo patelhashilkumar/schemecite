@@ -5,7 +5,6 @@ description = "Turns official Indian government scheme documents into cited pass
 requires-python = ">=3.11"
 dependencies = [
     "beautifulsoup4==4.15.0",
-    "pypdfium2>=5",
 ]
 
 [dependency-groups]
