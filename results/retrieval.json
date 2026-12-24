@@ -1,0 +1,1351 @@
+{
+ "date": "2026-12-24T02:46:46.107Z",
+ "passages": 1778,
+ "asked": {
+  "en": 40,
+  "hi": 40,
+  "gu": 40,
+  "hi-latn": 10
+ },
+ "top5": {
+  "keyword": {
+   "en": 23,
+   "hi": 10,
+   "gu": 9,
+   "hi-latn": 5
+  },
+  "vector": {
+   "en": 40,
+   "hi": 40,
+   "gu": 40,
+   "hi-latn": 5
+  },
+  "merged": {
+   "en": 32,
+   "hi": 34,
+   "gu": 36,
+   "hi-latn": 6
+  },
+  "merged+reranker": {
+   "en": 34,
+   "hi": 36,
+   "gu": 35,
+   "hi-latn": 5
+  }
+ },
+ "misses": [
+  {
+   "id": "kisan-amount.hi",
+   "question": "पीएम किसान में किसानों को साल में कितने पैसे मिलते हैं?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "sapsf.en.documents-required",
+    "pm-kisan.en.faq-3",
+    "sapsf.en.faq-4",
+    "pm-kisan.en.details",
+    "sapsf.en.faq-5"
+   ]
+  },
+  {
+   "id": "kisan-amount.gu",
+   "question": "પીએમ કિસાનમાં ખેડૂતોને વર્ષે કેટલા રૂપિયા મળે છે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pm-kisan.en.benefits",
+    "pm-kisan.en.eligibility",
+    "pm-kisan.en.faq-6",
+    "pm-kisan.en.faq-1",
+    "pm-kisan.en.faq-9"
+   ]
+  },
+  {
+   "id": "kisan-tax.gu",
+   "question": "મારા પિતા ઇન્કમ ટેક્સ ભરે છે. શું તેમને પીએમ કિસાનના પૈસા મળી શકે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pm-kisan.en.faq-9",
+    "pm-kisan.en.benefits",
+    "pm-kisan.en.eligibility",
+    "pm-kisan.en.faq-7",
+    "pm-kisan.en.faq-6"
+   ]
+  },
+  {
+   "id": "crop-premium.en",
+   "question": "What share of the crop insurance premium does a farmer pay for rabi crops?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pmfby.en.faq-3",
+    "pmfby.en.faq-5",
+    "pmfby.en.benefits",
+    "pmfby.en.exclusions",
+    "pmfby.en.eligibility"
+   ]
+  },
+  {
+   "id": "crop-premium.hi",
+   "question": "रबी की फसल के बीमा में किसान को कितना प्रतिशत प्रीमियम देना होता है?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "pmfby.en.faq-5",
+    "pmfby.en.faq-3",
+    "pmfby.en.faq-7",
+    "pmfby.en.faq-4",
+    "pmfby.en.faq-8"
+   ]
+  },
+  {
+   "id": "crop-premium.gu",
+   "question": "રવી પાકના વીમામાં ખેડૂતે કેટલા ટકા પ્રીમિયમ ભરવું પડે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pmfby.en.benefits",
+    "pmfby.en.faq-3",
+    "pmfby.en.faq-4",
+    "pmfby.en.faq-5",
+    "pmfby.en.benefits-2"
+   ]
+  },
+  {
+   "id": "kcc-tenant.en",
+   "question": "I farm on rented land. Can I get a Kisan Credit Card?",
+   "missedBy": [
+    "keyword",
+    "merged",
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "kcc.en.benefits-2",
+    "kcc.en.faq-6",
+    "kcc.en.benefits-3",
+    "kcc.en.benefits",
+    "kcc.en.faq-1"
+   ]
+  },
+  {
+   "id": "kusum-share.en",
+   "question": "What part of a solar pump's cost must the farmer pay under PM-KUSUM?",
+   "missedBy": [
+    "merged"
+   ],
+   "mergedTop": [
+    "pm-kusum.en.faq-10",
+    "pm-kusum.en.faq-9",
+    "pm-kusum.en.faq-12",
+    "pm-kusum.en.faq-7",
+    "pm-kusum.en.details"
+   ]
+  },
+  {
+   "id": "kusum-share.hi",
+   "question": "पीएम कुसुम में सोलर पंप की लागत का कितना हिस्सा किसान को देना पड़ता है?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "pm-kusum.en.faq-4",
+    "pm-kusum.en.faq-2",
+    "pm-kusum.en.faq-7",
+    "pm-kusum.en.faq-12",
+    "pm-kusum.en.faq-9"
+   ]
+  },
+  {
+   "id": "kusum-share.gu",
+   "question": "પીએમ કુસુમમાં સોલાર પંપના ખર્ચનો કેટલો ભાગ ખેડૂતે ચૂકવવો પડે?",
+   "missedBy": [
+    "keyword",
+    "merged",
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "pm-kusum.en.faq-4",
+    "pm-kusum.en.faq-8",
+    "pm-kusum.en.faq-11",
+    "pm-kusum.en.eligibility",
+    "pm-kusum.en.faq-7"
+   ]
+  },
+  {
+   "id": "house-village.hi",
+   "question": "गाँव में मैदानी इलाके में घर बनाने के लिए सरकार कितनी मदद देती है?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pmay-g.en.faq-5",
+    "pmay-g.en.faq-2",
+    "pmay-g.en.details-2",
+    "pmay-g.en.benefits",
+    "pmay-g.en.details"
+   ]
+  },
+  {
+   "id": "house-village.gu",
+   "question": "ગામડામાં મેદાની વિસ્તારમાં ઘર બનાવવા સરકાર કેટલી સહાય આપે છે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pmay-g.en.faq-2",
+    "pmay-g.en.faq-5",
+    "pmay-g.en.faq-1",
+    "pmay-g.en.details-2",
+    "pmay-g.en.benefits"
+   ]
+  },
+  {
+   "id": "mudra-shishu.gu",
+   "question": "મુદ્રા યોજનાની સૌથી નાની શ્રેણી શિશુમાં કેટલી લોન મળે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "cbssc-msy.en.eligibility",
+    "pmmy.en.faq-4",
+    "pmmy.en.benefits",
+    "cbssc-msy.en.benefits",
+    "pmmy.en.details"
+   ]
+  },
+  {
+   "id": "vendor-collateral.hi",
+   "question": "क्या रेहड़ी-पटरी वालों को स्वनिधि लोन के लिए कोई गारंटी देनी पड़ती है?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pm-svanidhi.en.faq-15",
+    "pm-svanidhi.en.faq-5",
+    "pm-svanidhi.en.faq-12",
+    "pm-svanidhi.en.faq-11",
+    "pm-svanidhi.en.faq-13"
+   ]
+  },
+  {
+   "id": "vendor-collateral.gu",
+   "question": "શું ફેરિયાઓએ સ્વનિધિ લોન માટે કોઈ ગેરંટી આપવી પડે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pm-svanidhi.en.faq-12",
+    "pm-svanidhi.en.faq-15",
+    "pm-svanidhi.en.faq-11",
+    "pm-svanidhi.en.faq-10",
+    "pm-svanidhi.en.faq-13"
+   ]
+  },
+  {
+   "id": "standup-men.en",
+   "question": "Can a man from the general category take a Stand-Up India loan?",
+   "missedBy": [
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "sui.en.eligibility",
+    "sui.en.documents-required",
+    "sui.en.faq-2",
+    "sui.en.faq-4",
+    "sui.en.faq-7"
+   ]
+  },
+  {
+   "id": "standup-men.hi",
+   "question": "क्या सामान्य वर्ग का पुरुष स्टैंड-अप इंडिया लोन ले सकता है?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "sui.en.faq-4",
+    "sui.en.eligibility",
+    "sui.en.faq-7",
+    "sui.en.faq-5",
+    "sui.en.faq-1"
+   ]
+  },
+  {
+   "id": "standup-men.gu",
+   "question": "શું સામાન્ય વર્ગનો પુરુષ સ્ટેન્ડ-અપ ઇન્ડિયા લોન લઈ શકે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "sui.en.faq-4",
+    "sui.en.eligibility",
+    "sui.en.faq-7",
+    "sui.en.faq-5",
+    "sui.en.details"
+   ]
+  },
+  {
+   "id": "vishwakarma-stipend.hi",
+   "question": "पीएम विश्वकर्मा की ट्रेनिंग में कारीगरों को रोज़ कितना पैसा मिलता है?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pmv.en.faq-8",
+    "pmv.en.exclusions",
+    "pmv.en.benefits",
+    "pmv.en.faq-1",
+    "pmv.en.faq-2"
+   ]
+  },
+  {
+   "id": "vishwakarma-stipend.gu",
+   "question": "પીએમ વિશ્વકર્માની તાલીમમાં કારીગરોને રોજના કેટલા રૂપિયા મળે?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "pmv.en.exclusions",
+    "pmv.en.faq-8",
+    "pmv.en.faq-10",
+    "pm-kisan.en.benefits",
+    "pmv.en.faq-5"
+   ]
+  },
+  {
+   "id": "matru-age.en",
+   "question": "What is the minimum age of a mother for the Matru Vandana scheme?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "pmmvy.en.faq-9",
+    "pmmvy.en.faq-2",
+    "pmmvy.en.faq-13",
+    "pmmvy.en.details-2",
+    "pmmvy.en.faq-6"
+   ]
+  },
+  {
+   "id": "matru-age.hi",
+   "question": "मातृ वंदना योजना के लिए माँ की कम से कम उम्र कितनी होनी चाहिए?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "pmmvy.en.faq-2",
+    "pmmvy.en.faq-13",
+    "pmmvy.en.details-2",
+    "pmmvy.en.faq-6",
+    "pmmvy.en.faq-1"
+   ]
+  },
+  {
+   "id": "matru-age.gu",
+   "question": "માતૃ વંદના યોજના માટે માતાની ઓછામાં ઓછી ઉંમર કેટલી હોવી જોઈએ?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "pmmvy.en.faq-2",
+    "pmmvy.en.faq-13",
+    "pmmvy.en.details-2",
+    "pmmvy.en.faq-6",
+    "pmmvy.en.faq-1"
+   ]
+  },
+  {
+   "id": "ration-free.hi",
+   "question": "गरीब कल्याण अन्न योजना में कितना मुफ्त अनाज मिलता है?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pm-gkay.en.faq-3",
+    "pm-gkay.en.faq-1",
+    "pm-gkay.en.benefits",
+    "pm-gkay.en.faq-2",
+    "pm-gkay.en.documents-required"
+   ]
+  },
+  {
+   "id": "ration-free.gu",
+   "question": "ગરીબ કલ્યાણ અન્ન યોજનામાં કેટલું મફત અનાજ મળે છે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pm-gkay.en.faq-3",
+    "pm-gkay.en.faq-1",
+    "pm-gkay.en.benefits",
+    "pm-gkay.en.faq-2",
+    "pm-gkay.en.documents-required"
+   ]
+  },
+  {
+   "id": "shramyogi-pension.en",
+   "question": "How much monthly pension will a domestic worker get at 60 from Shram Yogi Maan-dhan?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "ignwpsp.en.faq-2",
+    "pm-sym.en.eligibility",
+    "pm-sym.en.details",
+    "eps.en.benefits",
+    "nsap-ignoaps.en.faq-13"
+   ]
+  },
+  {
+   "id": "shramyogi-pension.hi",
+   "question": "श्रम योगी मानधन में घरेलू कामगार को 60 साल के बाद हर महीने कितनी पेंशन मिलेगी?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pm-sym.en.benefits-2",
+    "pm-sym.en.faq-2",
+    "pm-sym.en.details",
+    "pm-sym.en.benefits",
+    "pm-sym.en.faq-1"
+   ]
+  },
+  {
+   "id": "trader-turnover.hi",
+   "question": "व्यापारियों की पेंशन योजना में दुकानदार का सालाना टर्नओवर कितने तक होना चाहिए?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "dpps.en.faq-5",
+    "eps.en.faq-3",
+    "asd.en.benefits",
+    "nps-tsep.en.faq-2",
+    "asd.en.faq-8"
+   ]
+  },
+  {
+   "id": "trader-turnover.gu",
+   "question": "વેપારીઓની પેન્શન યોજનામાં દુકાનદારનું વાર્ષિક ટર્નઓવર કેટલા સુધી હોવું જોઈએ?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "dpps.en.faq-5",
+    "pdpspbocwwb.en.benefits",
+    "eps.en.faq-3",
+    "dpps.en.benefits",
+    "nps-tsep.en.faq-2"
+   ]
+  },
+  {
+   "id": "apy-age.en",
+   "question": "What is the oldest age at which I can join Atal Pension Yojana?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "apy.en.faq-10",
+    "apy.en.faq-8",
+    "apy.en.faq-1",
+    "apy.en.eligibility",
+    "apy.en.exclusions"
+   ]
+  },
+  {
+   "id": "apy-age.hi",
+   "question": "अटल पेंशन योजना में ज़्यादा से ज़्यादा किस उम्र तक जुड़ सकते हैं?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "apy.en.faq-1",
+    "apy.en.faq-10",
+    "apy.en.eligibility",
+    "apy.en.exclusions",
+    "apy.en.faq-8"
+   ]
+  },
+  {
+   "id": "apy-age.gu",
+   "question": "અટલ પેન્શન યોજનામાં વધુમાં વધુ કઈ ઉંમર સુધી જોડાઈ શકાય?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "apy.en.faq-1",
+    "apy.en.faq-10",
+    "apy.en.faq-7",
+    "apy.en.eligibility",
+    "apy.en.exclusions"
+   ]
+  },
+  {
+   "id": "pmsby-premium.hi",
+   "question": "पीएम सुरक्षा बीमा योजना का सालाना प्रीमियम कितना है?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pmsby.en.faq-10",
+    "pmsby.en.faq-11",
+    "pmsby.en.details",
+    "pmsby.en.faq-4",
+    "pmsby.en.benefits"
+   ]
+  },
+  {
+   "id": "pmsby-premium.gu",
+   "question": "પીએમ સુરક્ષા વીમા યોજનાનું વાર્ષિક પ્રીમિયમ કેટલું છે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pmsby.en.faq-11",
+    "pmsby.en.faq-10",
+    "pmsby.en.faq-4",
+    "pmsby.en.details",
+    "pmsby.en.benefits"
+   ]
+  },
+  {
+   "id": "pmjjby-premium.hi",
+   "question": "जीवन ज्योति बीमा का सालाना प्रीमियम कितना है?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pmjjby.en.faq-1",
+    "pmjjby.en.benefits",
+    "pmjjby.en.eligibility",
+    "pmjjby.en.faq-2",
+    "pmjjby.en.details"
+   ]
+  },
+  {
+   "id": "pmjjby-premium.gu",
+   "question": "જીવન જ્યોતિ વીમાનું વાર્ષિક પ્રીમિયમ કેટલું છે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pmjjby.en.faq-1",
+    "pmjjby.en.eligibility",
+    "pmjjby.en.benefits",
+    "pmjjby.en.faq-2",
+    "pmjjby.en.details"
+   ]
+  },
+  {
+   "id": "ujjwala-men.en",
+   "question": "Can a man apply for the Ujjwala gas connection?",
+   "missedBy": [
+    "keyword",
+    "merged",
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "pmuy.en.application-process",
+    "pmuy.en.eligibility",
+    "pmuy.en.benefits",
+    "pmuy.en.faq-5",
+    "pmuy.en.details"
+   ]
+  },
+  {
+   "id": "ujjwala-men.hi",
+   "question": "क्या कोई पुरुष उज्ज्वला गैस कनेक्शन के लिए आवेदन कर सकता है?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pmuy.en.exclusions",
+    "spesdp.en.faq-4",
+    "pmuy.en.faq-4",
+    "pmuy.en.faq-8",
+    "pmuy.en.faq-10"
+   ]
+  },
+  {
+   "id": "widow-gujarat.en",
+   "question": "How much pension does a widow in Gujarat get every month?",
+   "missedBy": [
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "ganga-swarupa-pension.en.benefits",
+    "ganga-swarupa-pension.en.faq-10",
+    "ganga-swarupa-pension.en.faq-3",
+    "ganga-swarupa-pension.en.faq-4",
+    "ganga-swarupa-pension.en.eligibility"
+   ]
+  },
+  {
+   "id": "widow-gujarat.hi",
+   "question": "गुजरात में विधवा महिला को हर महीने कितनी पेंशन मिलती है?",
+   "missedBy": [
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "ganga-swarupa-pension.en.benefits",
+    "ganga-swarupa-pension.en.faq-3",
+    "ganga-swarupa-pension.en.faq-10",
+    "ganga-swarupa-pension.en.faq-9",
+    "ganga-swarupa-pension.en.faq-4"
+   ]
+  },
+  {
+   "id": "widow-gujarat.gu",
+   "question": "ગુજરાતમાં વિધવા મહિલાને દર મહિને કેટલું પેન્શન મળે છે?",
+   "missedBy": [
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "ganga-swarupa-pension.en.benefits",
+    "ganga-swarupa-pension.en.faq-3",
+    "ganga-swarupa-pension.en.faq-10",
+    "ganga-swarupa-pension.en.faq-9",
+    "ganga-swarupa-pension.en.faq-4"
+   ]
+  },
+  {
+   "id": "widow-gujarat-income.hi",
+   "question": "गंगा स्वरूपा पेंशन के लिए गाँव में आय सीमा कितनी है?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "ganga-swarupa-pension.en.benefits",
+    "ganga-swarupa-pension.en.faq-3",
+    "ganga-swarupa-pension.en.faq-10",
+    "ganga-swarupa-pension.en.faq-9",
+    "ganga-swarupa-pension.en.faq-2"
+   ]
+  },
+  {
+   "id": "widow-gujarat-income.gu",
+   "question": "ગંગા સ્વરૂપા પેન્શન માટે ગ્રામીણ વિસ્તારમાં આવક મર્યાદા કેટલી છે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "ganga-swarupa-pension.en.benefits",
+    "ganga-swarupa-pension.en.faq-3",
+    "ganga-swarupa-pension.en.faq-10",
+    "ganga-swarupa-pension.en.faq-9",
+    "ganga-swarupa-pension.en.faq-2"
+   ]
+  },
+  {
+   "id": "disability-percent.en",
+   "question": "How much disability is needed for the national disability pension?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "igndpsp.en.faq-2",
+    "igndpsp.en.faq-8",
+    "igndps.en.faq-6",
+    "igndpsp.en.eligibility",
+    "igndpsp.en.details"
+   ]
+  },
+  {
+   "id": "disability-percent.hi",
+   "question": "राष्ट्रीय विकलांगता पेंशन के लिए कितने प्रतिशत विकलांगता चाहिए?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "dpps.en.faq-6",
+    "dpps.en.faq-5",
+    "igndpsp.en.faq-2",
+    "igndps.en.benefits",
+    "igndpsp.en.eligibility"
+   ]
+  },
+  {
+   "id": "disability-percent.gu",
+   "question": "રાષ્ટ્રીય દિવ્યાંગ પેન્શન માટે કેટલા ટકા દિવ્યાંગતા જોઈએ?",
+   "missedBy": [
+    "keyword",
+    "merged",
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "pdpspbocwwb.en.faq-10",
+    "dpps.en.faq-6",
+    "pdpspbocwwb.en.faq-12",
+    "igndpsp.en.faq-2",
+    "pdpspbocwwb.en.faq-9"
+   ]
+  },
+  {
+   "id": "breadwinner.en",
+   "question": "My husband, who earned for our poor family, has died. How much one-time help can we get?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "nfbsp.en.faq-5",
+    "nfbs.en.benefits",
+    "pm-sym.en.benefits",
+    "nfbs.en.faq-2",
+    "fwpspbocwwb.en.faq-13"
+   ]
+  },
+  {
+   "id": "breadwinner.hi",
+   "question": "हमारे गरीब परिवार में कमाने वाले पति की मृत्यु हो गई है। एक बार की कितनी मदद मिल सकती है?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "asd.en.faq-4",
+    "asd.en.faq-2",
+    "asd.en.benefits",
+    "fwpspbocwwb.en.faq-13",
+    "asd.en.eligibility"
+   ]
+  },
+  {
+   "id": "breadwinner.gu",
+   "question": "અમારા ગરીબ પરિવારમાં કમાનાર પતિનું મૃત્યુ થયું છે. એક વખતની કેટલી સહાય મળી શકે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "nfbs.en.faq-3",
+    "nfbsp.en.faq-5",
+    "asd.en.faq-4",
+    "asd.en.faq-2",
+    "nfbsp.en.benefits"
+   ]
+  },
+  {
+   "id": "solar-subsidy.hi",
+   "question": "घर की छत पर सोलर पैनल लगाने पर ज़्यादा से ज़्यादा कितनी सब्सिडी मिलती है?",
+   "missedBy": [
+    "keyword",
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "pmsgmb.en.faq-2",
+    "pmsgmb.en.benefits",
+    "pmsgmb.en.faq-7",
+    "pmsgmb.en.details",
+    "pmsgmb.en.documents-required"
+   ]
+  },
+  {
+   "id": "solar-subsidy.gu",
+   "question": "ઘરની છત પર સોલાર પેનલ લગાવવા વધુમાં વધુ કેટલી સબસિડી મળે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pmsgmb.en.benefits",
+    "pmsgmb.en.faq-2",
+    "pmsgmb.en.details",
+    "pmsgmb.en.eligibility",
+    "pmsgmb.en.faq-3"
+   ]
+  },
+  {
+   "id": "nmms-amount.en",
+   "question": "How much scholarship does a class 9 student get under the means-cum-merit scheme?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "nmmss.en.faq-12",
+    "nmmss.en.eligibility-4",
+    "pre-sc.en.faq-6",
+    "nmmss.en.faq-2",
+    "nmmss.en.application-process-2"
+   ]
+  },
+  {
+   "id": "pragati-amount.en",
+   "question": "How much does the Pragati scholarship give a girl studying engineering?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "psgs-deg.en.details",
+    "psgs-deg.en.faq-2",
+    "psgs-deg.en.faq-3",
+    "psgs-deg.en.faq-9",
+    "psgs-deg.en.faq-5"
+   ]
+  },
+  {
+   "id": "pragati-amount.hi",
+   "question": "प्रगति छात्रवृत्ति में इंजीनियरिंग पढ़ने वाली लड़की को कितना पैसा मिलता है?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "psgs-deg.en.faq-2",
+    "psgs-deg.en.faq-3",
+    "psgs-deg.en.faq-9",
+    "psgs-deg.en.faq-5",
+    "psgs-deg.en.benefits"
+   ]
+  },
+  {
+   "id": "pragati-amount.gu",
+   "question": "પ્રગતિ શિષ્યવૃત્તિમાં એન્જિનિયરિંગ ભણતી છોકરીને કેટલા રૂપિયા મળે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "psgs-deg.en.faq-2",
+    "psgs-deg.en.faq-9",
+    "psgs-deg.en.faq-3",
+    "psgs-deg.en.faq-5",
+    "psgs-deg.en.benefits"
+   ]
+  },
+  {
+   "id": "mysy-percentile.en",
+   "question": "What score is needed in class 12 for the MYSY scholarship?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "mysy.en.details-2",
+    "mysy.en.details",
+    "mysy.en.faq-6",
+    "mysy.en.eligibility",
+    "mysy.en.faq-3"
+   ]
+  },
+  {
+   "id": "mysy-percentile.hi",
+   "question": "MYSY छात्रवृत्ति के लिए कक्षा 12 में कितने पर्सेंटाइल चाहिए?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "mysy.en.details-2",
+    "mysy.en.eligibility",
+    "mysy.en.benefits",
+    "mysy.en.faq-3",
+    "mysy.en.details"
+   ]
+  },
+  {
+   "id": "mysy-percentile.gu",
+   "question": "MYSY શિષ્યવૃત્તિ માટે ધોરણ 12માં કેટલા પર્સન્ટાઇલ જોઈએ?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "mysy.en.details-2",
+    "mysy.en.eligibility",
+    "mysy.en.benefits",
+    "mysy.en.faq-3",
+    "mysy.en.details"
+   ]
+  },
+  {
+   "id": "mysy-income.en",
+   "question": "What is the family income limit for Mukhyamantri Yuva Swavalamban Yojana?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "mysy.en.faq-1",
+    "mysy.en.benefits",
+    "mysy.en.details",
+    "mysy.en.eligibility",
+    "mysy.en.faq-3"
+   ]
+  },
+  {
+   "id": "mysy-income.hi",
+   "question": "मुख्यमंत्री युवा स्वावलंबन योजना में परिवार की आय सीमा कितनी है?",
+   "missedBy": [
+    "keyword",
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "mysy.en.details-2",
+    "mysy.en.eligibility",
+    "mysy.en.benefits",
+    "mysy.en.faq-3",
+    "cmssg.en.faq-3"
+   ]
+  },
+  {
+   "id": "mysy-income.gu",
+   "question": "મુખ્યમંત્રી યુવા સ્વાવલંબન યોજનામાં પરિવારની આવક મર્યાદા કેટલી છે?",
+   "missedBy": [
+    "keyword",
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "mysy.en.benefits",
+    "mysy.en.details-2",
+    "mysy.en.eligibility",
+    "cmssg.en.faq-3",
+    "mmsby.en.faq-3"
+   ]
+  },
+  {
+   "id": "vending-id.hi",
+   "question": "पीएम स्वनिधि लोन के लिए रेहड़ी वाले को कौन सा प्रमाण चाहिए?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pm-svanidhi.en.faq-12",
+    "pm-svanidhi.en.faq-8",
+    "pm-svanidhi.en.documents-required",
+    "pm-svanidhi.en.faq-15",
+    "pm-svanidhi.en.faq-10"
+   ]
+  },
+  {
+   "id": "vending-id.gu",
+   "question": "પીએમ સ્વનિધિ લોન માટે ફેરિયાને કયો પુરાવો જોઈએ?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pm-svanidhi.en.faq-12",
+    "pm-svanidhi.en.faq-8",
+    "pm-svanidhi.en.documents-required",
+    "pm-svanidhi.en.faq-15",
+    "pm-svanidhi.en.faq-10"
+   ]
+  },
+  {
+   "id": "pmegp-education.en",
+   "question": "What education is needed for a big PMEGP manufacturing project?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "pmegp.en.faq-1",
+    "pmegp.en.faq-22",
+    "pmegp.en.faq-10",
+    "pmegp.en.documents-required",
+    "pmegp.en.faq-9"
+   ]
+  },
+  {
+   "id": "pmegp-education.hi",
+   "question": "PMEGP में बड़े मैन्युफैक्चरिंग प्रोजेक्ट के लिए कितनी पढ़ाई ज़रूरी है?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "pmegp.en.faq-1",
+    "pmegp.en.faq-8",
+    "pmegp.en.faq-10",
+    "pmegp.en.faq-17",
+    "pmegp.en.faq-11"
+   ]
+  },
+  {
+   "id": "pmegp-education.gu",
+   "question": "PMEGPમાં મોટા ઉત્પાદન પ્રોજેક્ટ માટે કેટલું ભણતર જરૂરી છે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "msydaadc.en.faq-7",
+    "pmegp.en.faq-10",
+    "msydaadc.en.faq-4",
+    "pmegp.en.eligibility",
+    "msydaadc.en.faq-5"
+   ]
+  },
+  {
+   "id": "college-scholarship.en",
+   "question": "How much does the PM-USP college scholarship pay for a master's degree?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "csss-cus.en.faq-2",
+    "csss-cus.en.benefits",
+    "csss-cus.en.exclusions",
+    "csss-cus.en.faq-12",
+    "csss-cus.en.faq-3"
+   ]
+  },
+  {
+   "id": "college-scholarship.hi",
+   "question": "पीएम-यूएसपी कॉलेज छात्रवृत्ति में पोस्ट ग्रेजुएशन के लिए साल में कितना मिलता है?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "csss-cus.en.faq-2",
+    "csss-cus.en.exclusions",
+    "csss-cus.en.faq-3",
+    "csss-cus.en.benefits",
+    "csss-cus.en.eligibility"
+   ]
+  },
+  {
+   "id": "college-scholarship.gu",
+   "question": "પીએમ-યુએસપી કોલેજ શિષ્યવૃત્તિમાં અનુસ્નાતક માટે વર્ષે કેટલા મળે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "csss-cus.en.faq-2",
+    "csss-cus.en.benefits",
+    "csss-cus.en.faq-3",
+    "csss-cus.en.exclusions",
+    "csss-cus.en.eligibility"
+   ]
+  },
+  {
+   "id": "gkay-who.en",
+   "question": "Which families can get free ration under PMGKAY?",
+   "missedBy": [
+    "keyword",
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "pm-gkay.en.details",
+    "pm-gkay.en.benefits",
+    "pm-gkay.en.faq-1",
+    "pm-gkay.en.eligibility",
+    "pm-gkay.en.application-process"
+   ]
+  },
+  {
+   "id": "gkay-who.hi",
+   "question": "PMGKAY में किन परिवारों को मुफ्त राशन मिल सकता है?",
+   "missedBy": [
+    "keyword",
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "pm-gkay.en.benefits",
+    "pm-gkay.en.details",
+    "pm-gkay.en.faq-1",
+    "pm-gkay.en.faq-3",
+    "pm-gkay.en.eligibility"
+   ]
+  },
+  {
+   "id": "gkay-who.gu",
+   "question": "PMGKAYમાં કયા પરિવારોને મફત રાશન મળી શકે?",
+   "missedBy": [
+    "keyword",
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "pm-gkay.en.benefits",
+    "pm-gkay.en.faq-1",
+    "pm-gkay.en.faq-3",
+    "pm-gkay.en.details",
+    "pm-gkay.en.eligibility"
+   ]
+  },
+  {
+   "id": "sym-epfo.en",
+   "question": "I am an EPFO member. Can I join the Shram Yogi Maan-dhan pension?",
+   "missedBy": [
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "pm-sym.en.faq-13",
+    "pm-sym.en.faq-7",
+    "pm-sym.en.faq-3",
+    "pm-sym.en.faq-6",
+    "pm-sym.en.exclusions"
+   ]
+  },
+  {
+   "id": "sym-epfo.hi",
+   "question": "मैं ईपीएफओ का सदस्य हूँ। क्या मैं श्रम योगी मानधन पेंशन से जुड़ सकता हूँ?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pm-sym.en.faq-3",
+    "pm-sym.en.faq-7",
+    "pm-sym.en.faq-10",
+    "pm-sym.en.exclusions",
+    "pm-sym.en.faq-2"
+   ]
+  },
+  {
+   "id": "sym-epfo.gu",
+   "question": "હું EPFOનો સભ્ય છું. શું હું શ્રમ યોગી માનધન પેન્શનમાં જોડાઈ શકું?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pm-sym.en.faq-3",
+    "pm-sym.en.faq-10",
+    "pm-sym.en.faq-7",
+    "pm-sym.en.exclusions",
+    "pm-sym.en.documents-required"
+   ]
+  },
+  {
+   "id": "oldage-80.en",
+   "question": "How much is the national old age pension after 80 years of age?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "ignoapsp.en.faq-2",
+    "ignwpsp.en.faq-2",
+    "nsap-ignoaps.en.faq-13",
+    "ignoapsp.en.details",
+    "ignoapsp.en.benefits"
+   ]
+  },
+  {
+   "id": "ujjwala-stove.hi",
+   "question": "क्या उज्ज्वला के नए कनेक्शन के साथ चूल्हा मुफ्त मिलता है?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "vcsgbocwwb.en.faq-2",
+    "pmss.en.faq-7",
+    "pmuy.en.benefits",
+    "pmss.en.faq-8",
+    "pmuy.en.faq-2"
+   ]
+  },
+  {
+   "id": "ujjwala-stove.gu",
+   "question": "શું ઉજ્જવલાના નવા કનેક્શન સાથે ચૂલો મફત મળે છે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "mbvs.en.faq-2",
+    "mbvs.en.benefits",
+    "pm-gkay.en.documents-required",
+    "pmuy.en.benefits",
+    "pmuy.en.faq-2"
+   ]
+  },
+  {
+   "id": "apy-tax.hi",
+   "question": "क्या इनकम टैक्स भरने वाला अटल पेंशन खाता खोल सकता है?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "apy.en.exclusions",
+    "apy.en.faq-9",
+    "apy.en.faq-2",
+    "apy.en.faq-8",
+    "apy.en.faq-7"
+   ]
+  },
+  {
+   "id": "apy-tax.gu",
+   "question": "શું ઇન્કમ ટેક્સ ભરનાર અટલ પેન્શન ખાતું ખોલી શકે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "apy.en.faq-9",
+    "apy.en.exclusions",
+    "apy.en.documents-required",
+    "apy.en.faq-2",
+    "apy.en.faq-8"
+   ]
+  },
+  {
+   "id": "pmsby-age.gu",
+   "question": "પીએમ સુરક્ષા વીમો કેટલી ઉંમર સુધી મળી શકે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pmsby.en.faq-10",
+    "pmsby.en.eligibility",
+    "pmsby.en.faq-4",
+    "pmsby.en.faq-14",
+    "pmsby.en.faq-6"
+   ]
+  },
+  {
+   "id": "widow-docs-gujarat.en",
+   "question": "Which papers does a widow need for the Ganga Swarupa pension?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "ganga-swarupa-pension.en.faq-6",
+    "ganga-swarupa-pension.en.documents-required",
+    "ganga-swarupa-pension.en.faq-7",
+    "ganga-swarupa-pension.en.benefits",
+    "ganga-swarupa-pension.en.faq-1"
+   ]
+  },
+  {
+   "id": "widow-docs-gujarat.hi",
+   "question": "गंगा स्वरूपा पेंशन के लिए विधवा महिला को कौन से कागज़ चाहिए?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "ganga-swarupa-pension.en.faq-5",
+    "ganga-swarupa-pension.en.documents-required",
+    "ganga-swarupa-pension.en.faq-6",
+    "ganga-swarupa-pension.en.faq-7",
+    "ganga-swarupa-pension.en.eligibility"
+   ]
+  },
+  {
+   "id": "widow-docs-gujarat.gu",
+   "question": "ગંગા સ્વરૂપા પેન્શન માટે વિધવા બહેનને કયા કાગળો જોઈએ?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "ganga-swarupa-pension.en.faq-5",
+    "ganga-swarupa-pension.en.documents-required",
+    "ganga-swarupa-pension.en.faq-3",
+    "ganga-swarupa-pension.en.faq-6",
+    "ganga-swarupa-pension.en.faq-2"
+   ]
+  },
+  {
+   "id": "widow-gujarat.hi-latn",
+   "question": "gujarat me vidhva pension kitni milti hai",
+   "missedBy": [
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "ganga-swarupa-pension.en.benefits",
+    "ganga-swarupa-pension.en.faq-3",
+    "ganga-swarupa-pension.en.faq-10",
+    "ganga-swarupa-pension.en.faq-4",
+    "ganga-swarupa-pension.en.faq-9"
+   ]
+  },
+  {
+   "id": "kisan-amount.hi-latn",
+   "question": "pm kisan me saal ka kitna paisa milta hai",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pm-kisan.en.eligibility",
+    "pm-kisan.en.benefits",
+    "pm-kisan.en.faq-3",
+    "pm-kisan.en.faq-2",
+    "pm-kisan.en.faq-6"
+   ]
+  },
+  {
+   "id": "ujjwala-men.hi-latn",
+   "question": "kya aadmi ujjwala gas connection le sakta hai",
+   "missedBy": [
+    "keyword",
+    "vector",
+    "merged",
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "pmuy.en.application-process",
+    "pmuy.en.details",
+    "pmuy.en.benefits",
+    "pmuy.en.faq-5",
+    "pmuy.en.eligibility"
+   ]
+  },
+  {
+   "id": "house-village.hi-latn",
+   "question": "gaon me ghar banane ke liye sarkar kitna paisa deti hai",
+   "missedBy": [
+    "keyword",
+    "vector",
+    "merged",
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "pmsgmb.en.faq-1",
+    "pmsgmb.en.documents-required",
+    "pmsgmb.en.faq-2",
+    "pmsgmb.en.details",
+    "pmsgmb.en.faq-7"
+   ]
+  },
+  {
+   "id": "apy-age.hi-latn",
+   "question": "atal pension yojana me kitni umar tak jud sakte hai",
+   "missedBy": [
+    "keyword",
+    "vector",
+    "merged"
+   ],
+   "mergedTop": [
+    "apy.en.faq-1",
+    "apy.en.exclusions",
+    "apy.en.faq-10",
+    "apy.en.faq-7",
+    "apy.en.benefits-2"
+   ]
+  },
+  {
+   "id": "kcc-tenant.hi-latn",
+   "question": "kiraye ki zameen par kheti karta hu kisan credit card milega kya",
+   "missedBy": [
+    "vector",
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "kcc.en.faq-4",
+    "kcc.en.details-3",
+    "kcc.en.eligibility",
+    "kcc.en.faq-1",
+    "kcc.en.application-process"
+   ]
+  },
+  {
+   "id": "breadwinner.hi-latn",
+   "question": "kamane wale pati ki mrityu ho gayi garib parivar ko kitni madad milegi",
+   "missedBy": [
+    "keyword",
+    "vector",
+    "merged",
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "pm-gkay.en.documents-required",
+    "pmmvy.en.details-2",
+    "pm-gkay.en.faq-3",
+    "cbssc-msy.en.faq-1",
+    "pm-gkay.en.faq-2"
+   ]
+  }
+ ]
+}

@@ -21,12 +21,38 @@ read live and each copy is kept for a week, so a page still opens when the gover
 ## Results
 
 <!-- results: written by `npm run readme` from results/*.json -->
+| Measure | English | Hindi | Gujarati |
+| --- | --- | --- | --- |
+| Right scheme among the four read, out of undefined (fresh questions) | not measured | not measured | not measured |
+| Right passage in the first five, 97 schemes (fresh questions) | 20 of 20 | 20 of 20 | 19 of 20 |
+| Answer has the right number | not measured | not measured | not measured |
+| Trick questions refused | not measured | not measured | not measured |
+| Claims supported, checked by hand | not checked yet | not checked yet | not checked yet |
+
+
+"Fresh" questions were written after search was finished, about schemes it was never tuned with. I wrote all the test
+questions with an AI assistant, and a person still has to check the Hindi and Gujarati ones.
+
+**Which search won?** Right passage in the first five, 40 questions per language on 97 schemes:
+
+| Method | English | Hindi | Gujarati | Hindi in English letters |
+| --- | --- | --- | --- | --- |
+| Words only | 23 of 40 | 10 of 40 | 9 of 40 | 5 of 10 |
+| **Meaning only (used)** | 40 of 40 | 40 of 40 | 40 of 40 | 5 of 10 |
+| Both, merged | 32 of 40 | 34 of 40 | 36 of 40 | 6 of 10 |
+| Both, merged, then reranked | 34 of 40 | 36 of 40 | 35 of 40 | 5 of 10 |
+
+These questions were used to improve the search, so this table compares methods; it does not predict accuracy.
+The site rewrites Hindi in English letters to Hindi script before searching.
 <!-- /results -->
 
 ## What fails
 
-<!-- fails -->
-<!-- /fails -->
+- **Hindi typed in English letters** was found only 5 times in 10 by meaning search. The site now rewrites it to Hindi
+  script first, but that step is not measured yet.
+- **"Which party gives the best schemes?"** and other questions that no official page answers must be refused. How often
+  that works is not measured yet.
+- **The page text in ten of the languages** has not been read by a native speaker.
 
 ## How an answer is made
 

@@ -7,9 +7,13 @@
  * After changing a prompt or the search: delete the rows to ask again from results/answers.json, run
  * `npm run eval:answers`, and commit the file.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { type SavedAnswer, isRight } from "./shared.ts";
 
+if (!existsSync("results/answers.json")) {
+  console.log("no saved answers yet: run npm run eval:answers");
+  process.exit();
+}
 const { rows } = JSON.parse(readFileSync("results/answers.json", "utf8")) as { rows: SavedAnswer[] };
 const now = Object.fromEntries(rows.flatMap((row) => (isRight(row) === null ? [] : [[row.id, isRight(row)]])));
 if (process.argv.includes("--save")) {

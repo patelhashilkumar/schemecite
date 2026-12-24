@@ -1,0 +1,425 @@
+{
+ "date": "2026-12-24T02:49:03.180Z",
+ "passages": 1778,
+ "asked": {
+  "en": 20,
+  "hi": 20,
+  "gu": 20
+ },
+ "top5": {
+  "keyword": {
+   "en": 14,
+   "hi": 10,
+   "gu": 10
+  },
+  "vector": {
+   "en": 20,
+   "hi": 20,
+   "gu": 19
+  },
+  "merged": {
+   "en": 15,
+   "hi": 17,
+   "gu": 19
+  },
+  "merged+reranker": {
+   "en": 17,
+   "hi": 19,
+   "gu": 19
+  }
+ },
+ "misses": [
+  {
+   "id": "new-girl-wedding.en",
+   "question": "How much does the Punjab government give for a poor daughter's marriage under Ashirwad?",
+   "missedBy": [
+    "keyword",
+    "merged",
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "asd.en.faq-4",
+    "asd.en.faq-1",
+    "sspbocwwb.en.faq-18",
+    "asd.en.eligibility",
+    "asd.en.faq-10"
+   ]
+  },
+  {
+   "id": "new-girl-wedding.hi",
+   "question": "पंजाब सरकार आशीर्वाद योजना में गरीब बेटी की शादी के लिए कितने पैसे देती है?",
+   "missedBy": [
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "asd.en.benefits",
+    "asd.en.faq-2",
+    "asd.en.faq-4",
+    "asd.en.faq-5",
+    "asd.en.faq-3"
+   ]
+  },
+  {
+   "id": "new-milk-farm.gu",
+   "question": "મારે ગુજરાતમાં થોડી ગાયો સાથે નાની ડેરી શરૂ કરવી છે. વ્યાજમાં કેટલી સબસિડી મળે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pmegp.en.benefits-3",
+    "pmegp.en.benefits-2",
+    "pmegp.en.faq-16",
+    "cbssc-msy.en.documents-required",
+    "eotmaf.en.benefits"
+   ]
+  },
+  {
+   "id": "new-cancer.hi",
+   "question": "क्या गरीब कैंसर मरीज़ के इलाज के लिए सरकारी मदद है, और कितनी?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "hmcpf.en.faq-1",
+    "hmcpf.en.faq-5",
+    "hmcpf.en.eligibility",
+    "hmcpf.en.exclusions",
+    "hmcpf.en.faq-4"
+   ]
+  },
+  {
+   "id": "new-cancer.gu",
+   "question": "શું ગરીબ કેન્સર દર્દીની સારવાર માટે સરકારી સહાય છે, અને કેટલી?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "hmcpf.en.faq-1",
+    "hmcpf.en.faq-5",
+    "hmcpf.en.eligibility",
+    "hmcpf.en.exclusions",
+    "hmcpf.en.faq-4"
+   ]
+  },
+  {
+   "id": "new-worker-house.en",
+   "question": "I am a registered construction worker in Gujarat. How much help can I get for buying a house?",
+   "missedBy": [
+    "keyword",
+    "merged",
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "masgbocwwb.en.eligibility",
+    "hssgbocwwb.en.faq-7",
+    "hssgbocwwb.en.eligibility",
+    "masgbocwwb.en.benefits",
+    "masgbocwwb.en.faq-8"
+   ]
+  },
+  {
+   "id": "new-worker-house.hi",
+   "question": "मैं गुजरात में पंजीकृत निर्माण मज़दूर हूँ। घर खरीदने के लिए कितनी मदद मिलेगी?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "vcsgbocwwb.en.faq-9",
+    "saygbocwwb.en.eligibility",
+    "saygbocwwb.en.application-process",
+    "vcsgbocwwb.en.faq-3",
+    "saygbocwwb.en.faq-3"
+   ]
+  },
+  {
+   "id": "new-worker-house.gu",
+   "question": "હું ગુજરાતમાં નોંધાયેલ બાંધકામ શ્રમિક છું. ઘર ખરીદવા કેટલી સહાય મળે?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "masgbocwwb.en.faq-8",
+    "masgbocwwb.en.benefits",
+    "masgbocwwb.en.faq-3",
+    "masgbocwwb.en.eligibility",
+    "masgbocwwb.en.faq-11"
+   ]
+  },
+  {
+   "id": "new-punjab-health.hi",
+   "question": "पंजाब के परिवार को साल में कितने का कैशलेस इलाज मिलता है?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "sspboceeb.en.faq-15",
+    "fwpspbocwwb.en.faq-13",
+    "sspboceeb.en.benefits",
+    "fwpspbocwwb.en.faq-10",
+    "asd.en.benefits"
+   ]
+  },
+  {
+   "id": "new-punjab-health.gu",
+   "question": "પંજાબના પરિવારને વર્ષે કેટલી રકમની કેશલેસ સારવાર મળે?",
+   "missedBy": [
+    "keyword",
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "mmsby.en.benefits",
+    "mmsby.en.faq-3",
+    "dpps.en.faq-5",
+    "dpps.en.faq-3",
+    "nfbsp.en.faq-5"
+   ]
+  },
+  {
+   "id": "new-onlychild.en",
+   "question": "My parents have only one daughter, me. What yearly scholarship is there for my master's degree?",
+   "missedBy": [
+    "keyword",
+    "merged",
+    "merged+reranker"
+   ],
+   "mergedTop": [
+    "msssgc.en.faq-5",
+    "pm-yasasvipmsobcebcdnts.en.faq-17",
+    "msssgc.en.faq-1",
+    "msssgc.en.details",
+    "css-nos-st.en.faq-4"
+   ]
+  },
+  {
+   "id": "new-onlychild.hi",
+   "question": "मैं अपने माता-पिता की इकलौती बेटी हूँ। मास्टर्स के लिए साल में कितनी छात्रवृत्ति है?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "msssgc.en.benefits",
+    "msssgc.en.faq-9",
+    "msssgc.en.faq-8",
+    "spesdp.en.benefits",
+    "msssgc.en.details"
+   ]
+  },
+  {
+   "id": "new-onlychild.gu",
+   "question": "હું મારા માતા-પિતાની એકમાત્ર દીકરી છું. માસ્ટર્સ માટે વર્ષે કેટલી શિષ્યવૃત્તિ છે?",
+   "missedBy": [
+    "keyword",
+    "vector"
+   ],
+   "mergedTop": [
+    "msssgc.en.benefits",
+    "msssgc.en.details",
+    "msssgc.en.faq-10",
+    "msssgc.en.eligibility",
+    "pg-igssgc.en.details"
+   ]
+  },
+  {
+   "id": "new-internship.hi",
+   "question": "पीएम इंटर्नशिप योजना में सरकार हर महीने कितना पैसा देती है?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pmis.en.faq-1",
+    "pmis.en.faq-16",
+    "pmis.en.faq-6",
+    "pmis.en.benefits",
+    "pmis.en.faq-3"
+   ]
+  },
+  {
+   "id": "new-internship.gu",
+   "question": "પીએમ ઇન્ટર્નશિપ યોજનામાં સરકાર દર મહિને કેટલા રૂપિયા આપે છે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "pmis.en.faq-1",
+    "pmis.en.faq-16",
+    "pmis.en.benefits",
+    "pmis.en.faq-6",
+    "pmis.en.faq-3"
+   ]
+  },
+  {
+   "id": "new-disabled-punjab.en",
+   "question": "What monthly pension does a disabled person get from the Punjab state scheme?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "dpps.en.faq-1",
+    "dpps.en.details",
+    "dpps.en.faq-4",
+    "dpps.en.benefits",
+    "dpps.en.faq-3"
+   ]
+  },
+  {
+   "id": "new-pregnant-gujarat.hi",
+   "question": "मैं गुजरात में गर्भवती हूँ। नमो श्री योजना से कुल कितना पैसा मिलेगा?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "nss-g.en.faq-13",
+    "nss-g.en.faq-14",
+    "nss-g.en.faq-4",
+    "nss-g.en.faq-8",
+    "nss-g.en.faq-1"
+   ]
+  },
+  {
+   "id": "new-pregnant-gujarat.gu",
+   "question": "હું ગુજરાતમાં ગર્ભવતી છું. નમો શ્રી યોજનામાંથી કુલ કેટલા રૂપિયા મળશે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "nss-g.en.faq-13",
+    "nss-g.en.faq-14",
+    "nss-g.en.faq-4",
+    "nss-g.en.faq-8",
+    "nss-g.en.faq-6"
+   ]
+  },
+  {
+   "id": "new-foreign-study.hi",
+   "question": "विदेश में पढ़ने के लिए गुजरात का निगम ज़्यादा से ज़्यादा कितना लोन देता है?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "fesg.en.faq-3",
+    "fesg.en.faq-4",
+    "fesg.en.faq-7",
+    "fesg.en.eligibility",
+    "fesg.en.details"
+   ]
+  },
+  {
+   "id": "new-foreign-study.gu",
+   "question": "વિદેશમાં ભણવા માટે ગુજરાતનું નિગમ વધુમાં વધુ કેટલી લોન આપે છે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "fesg.en.faq-3",
+    "fesg.en.faq-4",
+    "msydaadc.en.faq-3",
+    "msydaadc.en.faq-2",
+    "msydaadc.en.benefits"
+   ]
+  },
+  {
+   "id": "new-group-wedding.hi",
+   "question": "सात फेरा सामूहिक विवाह में शादी करने पर जोड़े को कितने रुपये मिलते हैं?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "ssdcws.en.faq-1",
+    "ssdcws.en.faq-4",
+    "ssdcws.en.faq-8",
+    "ssdcws.en.benefits",
+    "ssdcws.en.eligibility"
+   ]
+  },
+  {
+   "id": "new-group-wedding.gu",
+   "question": "સાત ફેરા સમૂહ લગ્નમાં લગ્ન કરનાર યુગલને કેટલા રૂપિયા મળે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "ssdcws.en.faq-9",
+    "ssdcws.en.faq-1",
+    "ssdcws.en.faq-8",
+    "ssdcws.en.faq-4",
+    "ssdcws.en.faq-5"
+   ]
+  },
+  {
+   "id": "new-worker-daughter.en",
+   "question": "A construction worker in Punjab is marrying off his daughter. What Shagun amount can he get?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "sspbocwwb.en.eligibility",
+    "sspbocwwb.en.faq-5",
+    "sspbocwwb.en.faq-10",
+    "sspbocwwb.en.faq-4",
+    "sspbocwwb.en.faq-6"
+   ]
+  },
+  {
+   "id": "new-halpati.hi",
+   "question": "हलपति परिवार को घर बनाने के लिए कितना पैसा मिलता है?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "hhs.en.benefits",
+    "hhs.en.faq-10",
+    "hhs.en.faq-8",
+    "hhs.en.faq-7",
+    "hhs.en.faq-1"
+   ]
+  },
+  {
+   "id": "new-saksham.en",
+   "question": "What does the Saksham scholarship pay a specially-abled engineering student each year?",
+   "missedBy": [
+    "keyword",
+    "merged"
+   ],
+   "mergedTop": [
+    "sak-deg.en.faq-3",
+    "sak-deg.en.faq-1",
+    "sak-deg.en.faq-4",
+    "sak-deg.en.application-process-3",
+    "sak-deg.en.eligibility"
+   ]
+  },
+  {
+   "id": "new-saksham.hi",
+   "question": "सक्षम छात्रवृत्ति में दिव्यांग इंजीनियरिंग छात्र को हर साल कितना मिलता है?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "post-dis.en.benefits",
+    "sak-deg.en.benefits",
+    "sak-deg.en.eligibility",
+    "sak-deg.en.details",
+    "post-dis.en.eligibility"
+   ]
+  },
+  {
+   "id": "new-saksham.gu",
+   "question": "સક્ષમ શિષ્યવૃત્તિમાં દિવ્યાંગ એન્જિનિયરિંગ વિદ્યાર્થીને દર વર્ષે કેટલા મળે?",
+   "missedBy": [
+    "keyword"
+   ],
+   "mergedTop": [
+    "sak-deg.en.benefits",
+    "sak-deg.en.details",
+    "sak-deg.en.eligibility",
+    "dpps.en.faq-5",
+    "dpps.en.faq-3"
+   ]
+  }
+ ]
+}
