@@ -16,3 +16,4 @@ data/vectors.*
 node_modules/
 tessdata/
 worker/worker-configuration.d.ts
+data/visual/
