@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "schemecite",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "d1_databases": [
+    // "local" is a placeholder. The real id goes here when the remote database is created.
+    { "binding": "DB", "database_name": "schemecite", "database_id": "local" }
+  ]
+}

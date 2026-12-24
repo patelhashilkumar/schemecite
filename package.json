@@ -1,0 +1,10 @@
+{
+  "name": "schemecite",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.19.0" },
+  "scripts": {
+    "load:local": "uv run python -m ingest.load && wrangler d1 execute schemecite --local --file data/seed.sql"
+  },
+  "devDependencies": { "wrangler": "4.177.0" }
+}
