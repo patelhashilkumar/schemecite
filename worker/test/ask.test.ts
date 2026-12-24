@@ -76,7 +76,7 @@ test("nothing supported means a refusal that shows the nearest passages, not a g
 
 test("the same question again costs nothing and does not use up the visitor's questions", async () => {
   await ask({ input: "How much is the widow pension in Gujarat?", lang: "en" });
-  const { body } = await ask({ input: "  how much is the WIDOW pension ", lang: "en" });
+  const { body } = await ask({ input: "  how much is the WIDOW pension in gujarat ", lang: "en" });
   expect(body.output).toBe("Gujarat gives ₹1,250 a month.");
   expect(modelCalls.length).toBe(2);
   expect(await proxy.env.DB.prepare("SELECT asked FROM visits").first("asked")).toBe(1);
