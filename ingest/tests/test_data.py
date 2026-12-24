@@ -15,8 +15,11 @@ def passages():
     return load_passages()
 
 
-def test_ten_schemes_in_three_languages(passages):
-    assert len({p["schemeId"] for p in passages}) == 10
+def test_hundred_schemes_in_three_languages(passages):
+    states = {p["schemeId"]: p["state"] for p in passages}
+    assert len(states) == 100
+    assert list(states.values()).count("Central") == 60
+    assert set(states.values()) == {"Central", "Gujarat", "Punjab"}
     assert {p["lang"] for p in passages} == {"en", "hi", "gu"}
 
 

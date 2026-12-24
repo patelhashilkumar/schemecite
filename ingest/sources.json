@@ -7,7 +7,8 @@
     "lang": "en",
     "url": "https://www.myscheme.gov.in/schemes/pm-kisan",
     "fetchedAt": "2026-12-24",
-    "publicReuse": true
+    "publicReuse": true,
+    "state": "Central"
   },
   {
     "file": "raw/pmsby.html",
@@ -17,7 +18,8 @@
     "lang": "en",
     "url": "https://www.myscheme.gov.in/schemes/pmsby",
     "fetchedAt": "2026-12-24",
-    "publicReuse": true
+    "publicReuse": true,
+    "state": "Central"
   },
   {
     "file": "ocr/pmsby-hi.txt",
@@ -27,7 +29,8 @@
     "lang": "hi",
     "url": "https://jansuraksha.gov.in/Files/PMSBY/Hindi/Rules.pdf",
     "fetchedAt": "2026-12-24",
-    "publicReuse": false
+    "publicReuse": false,
+    "state": "Central"
   },
   {
     "file": "raw/pmjjby.html",
@@ -37,7 +40,8 @@
     "lang": "en",
     "url": "https://www.myscheme.gov.in/schemes/pmjjby",
     "fetchedAt": "2026-12-24",
-    "publicReuse": true
+    "publicReuse": true,
+    "state": "Central"
   },
   {
     "file": "ocr/pmjjby-hi.txt",
@@ -47,7 +51,8 @@
     "lang": "hi",
     "url": "https://jansuraksha.gov.in/Files/PMJJBY/Hindi/Rules.pdf",
     "fetchedAt": "2026-12-24",
-    "publicReuse": false
+    "publicReuse": false,
+    "state": "Central"
   },
   {
     "file": "raw/apy.html",
@@ -57,7 +62,8 @@
     "lang": "en",
     "url": "https://www.myscheme.gov.in/schemes/apy",
     "fetchedAt": "2026-12-24",
-    "publicReuse": true
+    "publicReuse": true,
+    "state": "Central"
   },
   {
     "file": "raw/pmuy.html",
@@ -67,7 +73,8 @@
     "lang": "en",
     "url": "https://www.myscheme.gov.in/schemes/pmuy",
     "fetchedAt": "2026-12-24",
-    "publicReuse": true
+    "publicReuse": true,
+    "state": "Central"
   },
   {
     "file": "raw/mysy.html",
@@ -77,7 +84,8 @@
     "lang": "en",
     "url": "https://www.myscheme.gov.in/schemes/mysy",
     "fetchedAt": "2026-12-24",
-    "publicReuse": true
+    "publicReuse": true,
+    "state": "Gujarat"
   },
   {
     "file": "raw/gspsg.html",
@@ -87,7 +95,8 @@
     "lang": "en",
     "url": "https://www.myscheme.gov.in/schemes/gspsg",
     "fetchedAt": "2026-12-24",
-    "publicReuse": true
+    "publicReuse": true,
+    "state": "Gujarat"
   },
   {
     "file": "raw/wcd-231.html",
@@ -97,7 +106,8 @@
     "lang": "gu",
     "url": "https://wcd.gujarat.gov.in/initiativedetails?id=231",
     "fetchedAt": "2026-12-24",
-    "publicReuse": false
+    "publicReuse": false,
+    "state": "Gujarat"
   },
   {
     "file": "raw/wcd-328.html",
@@ -107,7 +117,8 @@
     "lang": "gu",
     "url": "https://wcd.gujarat.gov.in/initiativedetails?id=328",
     "fetchedAt": "2026-12-24",
-    "publicReuse": false
+    "publicReuse": false,
+    "state": "Gujarat"
   },
   {
     "file": "raw/wcd-234.html",
@@ -117,7 +128,8 @@
     "lang": "gu",
     "url": "https://wcd.gujarat.gov.in/initiativedetails?id=234",
     "fetchedAt": "2026-12-24",
-    "publicReuse": false
+    "publicReuse": false,
+    "state": "Gujarat"
   },
   {
     "file": "raw/wcd-233.html",
@@ -127,6 +139,997 @@
     "lang": "gu",
     "url": "https://wcd.gujarat.gov.in/initiativedetails?id=233",
     "fetchedAt": "2026-12-24",
-    "publicReuse": false
+    "publicReuse": false,
+    "state": "Gujarat"
+  },
+  {
+    "file": "raw/acandabc.html",
+    "format": "myscheme",
+    "schemeId": "acandabc",
+    "schemeName": "Agri-Clinics And Agri-Business Centres Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/acandabc",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/asd.html",
+    "format": "myscheme",
+    "schemeId": "asd",
+    "schemeName": "Ashirwad",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/asd",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Punjab"
+  },
+  {
+    "file": "raw/bbgspbocwwb.html",
+    "format": "myscheme",
+    "schemeId": "bbgspbocwwb",
+    "schemeName": "Balri Birth Gift Scheme (P.B.O.C.W.W.B)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/bbgspbocwwb",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Punjab"
+  },
+  {
+    "file": "raw/bnlbks.html",
+    "format": "myscheme",
+    "schemeId": "bnlbks",
+    "schemeName": "Bebe Nanki Laadli Beti Kalyan Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/bnlbks",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Punjab"
+  },
+  {
+    "file": "raw/cbssc-msy.html",
+    "format": "myscheme",
+    "schemeId": "cbssc-msy",
+    "schemeName": "Mahila Samriddhi Yojana",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/cbssc-msy",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/cmssg.html",
+    "format": "myscheme",
+    "schemeId": "cmssg",
+    "schemeName": "Chief Minister Scholarship Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/cmssg",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Gujarat"
+  },
+  {
+    "file": "raw/css-nos-st.html",
+    "format": "myscheme",
+    "schemeId": "css-nos-st",
+    "schemeName": "National Overseas Scholarship For Scheduled Tribes (ST) Students",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/css-nos-st",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/csss-cus.html",
+    "format": "myscheme",
+    "schemeId": "csss-cus",
+    "schemeName": "Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP) Central Sector Scheme of Scholarship for College and University students",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/csss-cus",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/dls-punjab.html",
+    "format": "myscheme",
+    "schemeId": "dls-punjab",
+    "schemeName": "Direct Lending Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/dls-punjab",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Punjab"
+  },
+  {
+    "file": "raw/dpiit-is.html",
+    "format": "myscheme",
+    "schemeId": "dpiit-is",
+    "schemeName": "DPIIT Internship Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/dpiit-is",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/dpps.html",
+    "format": "myscheme",
+    "schemeId": "dpps",
+    "schemeName": "Disabled Person Pension Scheme - Punjab",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/dpps",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Punjab"
+  },
+  {
+    "file": "raw/eotmaf.html",
+    "format": "myscheme",
+    "schemeId": "eotmaf",
+    "schemeName": "Establishment of 1 to 20 Milch Animal Farm",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/eotmaf",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Gujarat"
+  },
+  {
+    "file": "raw/eps.html",
+    "format": "myscheme",
+    "schemeId": "eps",
+    "schemeName": "Employees' Pension Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/eps",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/fesg.html",
+    "format": "myscheme",
+    "schemeId": "fesg",
+    "schemeName": "Foreign Education Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/fesg",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Gujarat"
+  },
+  {
+    "file": "raw/fsss.html",
+    "format": "myscheme",
+    "schemeId": "fsss",
+    "schemeName": "Farm Storage Structure Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/fsss",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Gujarat"
+  },
+  {
+    "file": "raw/fwpspbocwwb.html",
+    "format": "myscheme",
+    "schemeId": "fwpspbocwwb",
+    "schemeName": "Family/ Widow Pension Scheme (P.B.O.C.W.W.B)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/fwpspbocwwb",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Punjab"
+  },
+  {
+    "file": "raw/gobardhan.html",
+    "format": "myscheme",
+    "schemeId": "gobardhan",
+    "schemeName": "Galvanizing Organic Bio-Agro Resources Dhan (GOBARdhan)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/gobardhan",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/hhs.html",
+    "format": "myscheme",
+    "schemeId": "hhs",
+    "schemeName": "Halpati Housing Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/hhs",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Gujarat"
+  },
+  {
+    "file": "raw/hmcpf.html",
+    "format": "myscheme",
+    "schemeId": "hmcpf",
+    "schemeName": "Rastriya Arogya Nidhi - Health Minister’s Cancer Patient Fund",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/hmcpf",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/hssgbocwwb.html",
+    "format": "myscheme",
+    "schemeId": "hssgbocwwb",
+    "schemeName": "Housing Subsidy Scheme (GBOCWWB)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/hssgbocwwb",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Gujarat"
+  },
+  {
+    "file": "raw/igndps.html",
+    "format": "myscheme",
+    "schemeId": "igndps",
+    "schemeName": "Indira Gandhi National Disability Pension Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/igndps",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/igndpsp.html",
+    "format": "myscheme",
+    "schemeId": "igndpsp",
+    "schemeName": "Indira Gandhi National Disability Pension Scheme (Punjab)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/igndpsp",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Punjab"
+  },
+  {
+    "file": "raw/ignoapsp.html",
+    "format": "myscheme",
+    "schemeId": "ignoapsp",
+    "schemeName": "Indira Gandhi National Old Age Pension Scheme (Punjab)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/ignoapsp",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Punjab"
+  },
+  {
+    "file": "raw/ignwps.html",
+    "format": "myscheme",
+    "schemeId": "ignwps",
+    "schemeName": "Indira Gandhi National Widow Pension Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/ignwps",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/ignwpsp.html",
+    "format": "myscheme",
+    "schemeId": "ignwpsp",
+    "schemeName": "Indira Gandhi National Widow Pension Scheme (Punjab)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/ignwpsp",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Punjab"
+  },
+  {
+    "file": "raw/issoel.html",
+    "format": "myscheme",
+    "schemeId": "issoel",
+    "schemeName": "Interest Subsidy Scheme on Education Loan",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/issoel",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Gujarat"
+  },
+  {
+    "file": "raw/jsy1.html",
+    "format": "myscheme",
+    "schemeId": "jsy1",
+    "schemeName": "Janani Suraksha Yojana (JSY)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/jsy1",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/kcc.html",
+    "format": "myscheme",
+    "schemeId": "kcc",
+    "schemeName": "Kisan Credit Card",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/kcc",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/masgbocwwb.html",
+    "format": "myscheme",
+    "schemeId": "masgbocwwb",
+    "schemeName": "Maternity Assistance Scheme (GBOCWWB)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/masgbocwwb",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Gujarat"
+  },
+  {
+    "file": "raw/mbspbocwwb.html",
+    "format": "myscheme",
+    "schemeId": "mbspbocwwb",
+    "schemeName": "Maternity Benefit Scheme (P.B.O.C.W.W.B)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/mbspbocwwb",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Punjab"
+  },
+  {
+    "file": "raw/mbvs.html",
+    "format": "myscheme",
+    "schemeId": "mbvs",
+    "schemeName": "Mai Bhago Vidya Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/mbvs",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Punjab"
+  },
+  {
+    "file": "raw/mdiis.html",
+    "format": "myscheme",
+    "schemeId": "mdiis",
+    "schemeName": "Digital India Internship Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/mdiis",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/mmsby.html",
+    "format": "myscheme",
+    "schemeId": "mmsby",
+    "schemeName": "Mukhmantri Sehat Bima Yojana",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/mmsby",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Punjab"
+  },
+  {
+    "file": "raw/msssgc.html",
+    "format": "myscheme",
+    "schemeId": "msssgc",
+    "schemeName": "CBSE Merit Scholarship Scheme For Single Girl Child",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/msssgc",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/msydaadc.html",
+    "format": "myscheme",
+    "schemeId": "msydaadc",
+    "schemeName": "Mahila Samruddhi Yojana (DAADC)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/msydaadc",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Gujarat"
+  },
+  {
+    "file": "raw/nfbs.html",
+    "format": "myscheme",
+    "schemeId": "nfbs",
+    "schemeName": "National Family Benefit Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/nfbs",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/nfbsp.html",
+    "format": "myscheme",
+    "schemeId": "nfbsp",
+    "schemeName": "National Family Benefit Scheme (Punjab)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/nfbsp",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Punjab"
+  },
+  {
+    "file": "raw/nhis.html",
+    "format": "myscheme",
+    "schemeId": "nhis",
+    "schemeName": "Niramaya Health Insurance Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/nhis",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/niti-i.html",
+    "format": "myscheme",
+    "schemeId": "niti-i",
+    "schemeName": "NITI Internship Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/niti-i",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/nmmss.html",
+    "format": "myscheme",
+    "schemeId": "nmmss",
+    "schemeName": "National Means-cum-Merit Scholarship Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/nmmss",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/nps-tsep.html",
+    "format": "myscheme",
+    "schemeId": "nps-tsep",
+    "schemeName": "National Pension Scheme for Traders And Self Employed Persons",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/nps-tsep",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/nsap-ignoaps.html",
+    "format": "myscheme",
+    "schemeId": "nsap-ignoaps",
+    "schemeName": "NSAP - Indira Gandhi National Old Age Pension Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/nsap-ignoaps",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/nsfpgs.html",
+    "format": "myscheme",
+    "schemeId": "nsfpgs",
+    "schemeName": "National Scholarship For Post Graduate Studies",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/nsfpgs",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/nss-g.html",
+    "format": "myscheme",
+    "schemeId": "nss-g",
+    "schemeName": "NAMO Shree Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/nss-g",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Gujarat"
+  },
+  {
+    "file": "raw/pahal-dbtl.html",
+    "format": "myscheme",
+    "schemeId": "pahal-dbtl",
+    "schemeName": "Pratyaksh Hanstantrit Labh / Direct Benefits Transfer For LPG",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pahal-dbtl",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pdpspbocwwb.html",
+    "format": "myscheme",
+    "schemeId": "pdpspbocwwb",
+    "schemeName": "Permanent Disability Pension Scheme (P.B.O.C.W.W.B)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pdpspbocwwb",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Punjab"
+  },
+  {
+    "file": "raw/pg-igssgc.html",
+    "format": "myscheme",
+    "schemeId": "pg-igssgc",
+    "schemeName": "Post Graduate Indira Gandhi Scholarship For Single Girl Child",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pg-igssgc",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pm-gkay.html",
+    "format": "myscheme",
+    "schemeId": "pm-gkay",
+    "schemeName": "Pradhan Mantri Garib Kalyan Anna Yojana",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pm-gkay",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pm-kusum.html",
+    "format": "myscheme",
+    "schemeId": "pm-kusum",
+    "schemeName": "Pradhan Mantri Kisan Urja Suraksha Evam Utthan Mahabhiyan Scheme For Farmers",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pm-kusum",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pm-poshan.html",
+    "format": "myscheme",
+    "schemeId": "pm-poshan",
+    "schemeName": "PM POSHAN - Prime Minister's Overarching Scheme For Holistic Nourishment",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pm-poshan",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pm-svanidhi.html",
+    "format": "myscheme",
+    "schemeId": "pm-svanidhi",
+    "schemeName": "PM Street Vendor’s AtmaNirbhar Nidhi (PM SVANidhi)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pm-svanidhi",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pm-sym.html",
+    "format": "myscheme",
+    "schemeId": "pm-sym",
+    "schemeName": "Pradhan Mantri Shram Yogi Maan-dhan",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pm-sym",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pm-uspycsiss.html",
+    "format": "myscheme",
+    "schemeId": "pm-uspycsiss",
+    "schemeName": "Pradhan Mantri Uchchatar Shiksha Protsahan Yojana: Central Sector Interest Subsidy Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pm-uspycsiss",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pm-yasasvipmsobcebcdnts.html",
+    "format": "myscheme",
+    "schemeId": "pm-yasasvipmsobcebcdnts",
+    "schemeName": "PM-YASASVI: Post-Matric Scholarship for OBC, EBC and DNT Students",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pm-yasasvipmsobcebcdnts",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pm-yasasvitcseobcebcdnts.html",
+    "format": "myscheme",
+    "schemeId": "pm-yasasvitcseobcebcdnts",
+    "schemeName": "PM-YASASVI: Top Class School Education for OBC, EBC and DNT Students",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pm-yasasvitcseobcebcdnts",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pmay-g.html",
+    "format": "myscheme",
+    "schemeId": "pmay-g",
+    "schemeName": "Pradhan Mantri Awaas Yojana - Gramin",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmay-g",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pmay-u.html",
+    "format": "myscheme",
+    "schemeId": "pmay-u",
+    "schemeName": "Pradhan Mantri Awas Yojana - Urban",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmay-u",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pmbjp.html",
+    "format": "myscheme",
+    "schemeId": "pmbjp",
+    "schemeName": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmbjp",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pmegp.html",
+    "format": "myscheme",
+    "schemeId": "pmegp",
+    "schemeName": "Prime Minister's Employment Generation Programme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmegp",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pmfby.html",
+    "format": "myscheme",
+    "schemeId": "pmfby",
+    "schemeName": "Pradhan Mantri Fasal Bima Yojna (PMFBY)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmfby",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pmis.html",
+    "format": "myscheme",
+    "schemeId": "pmis",
+    "schemeName": "Prime Minister’s Internship Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmis",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pmksypdmc.html",
+    "format": "myscheme",
+    "schemeId": "pmksypdmc",
+    "schemeName": "Pradhan Mantri Krishi Sinchayee Yojana: Per Drop More Crop",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmksypdmc",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pmmsy.html",
+    "format": "myscheme",
+    "schemeId": "pmmsy",
+    "schemeName": "Pradhan Mantri Matsya Sampada Yojana",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmmsy",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pmmvy.html",
+    "format": "myscheme",
+    "schemeId": "pmmvy",
+    "schemeName": "Pradhan Mantri Matru Vandana Yojana",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmmvy",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pmmy.html",
+    "format": "myscheme",
+    "schemeId": "pmmy",
+    "schemeName": "Pradhan Mantri Mudra Yojana",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmmy",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pmsfss.html",
+    "format": "myscheme",
+    "schemeId": "pmsfss",
+    "schemeName": "Post-Matric Scholarship for SC students",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmsfss",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pmsgmb.html",
+    "format": "myscheme",
+    "schemeId": "pmsgmb",
+    "schemeName": "PM – Surya Ghar: Muft Bijli Yojana",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmsgmb",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pmss.html",
+    "format": "myscheme",
+    "schemeId": "pmss",
+    "schemeName": "Prime Minister's Scholarship Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmss",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pmssrpf.html",
+    "format": "myscheme",
+    "schemeId": "pmssrpf",
+    "schemeName": "Prime Minister's Scholarship Scheme for Railway Protection Force",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmssrpf",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pmsswsutpp.html",
+    "format": "myscheme",
+    "schemeId": "pmsswsutpp",
+    "schemeName": "Prime Minister’s Scholarship Scheme for the Wards of States/UTs Police Personnel",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmsswsutpp",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pmv.html",
+    "format": "myscheme",
+    "schemeId": "pmv",
+    "schemeName": "PM Vishwakarma",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmv",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pmvs.html",
+    "format": "myscheme",
+    "schemeId": "pmvs",
+    "schemeName": "Pradhan Mantri Vidyalaxmi (PM-Vidyalaxmi) Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmvs",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/post-dis.html",
+    "format": "myscheme",
+    "schemeId": "post-dis",
+    "schemeName": "Post Matric Scholarship Students With Disabilities",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/post-dis",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/pre-sc.html",
+    "format": "myscheme",
+    "schemeId": "pre-sc",
+    "schemeName": "Centrally-Sponsored Scheme Of Pre-Matric Scholarship For Scheduled Caste Students Studying In Classes 9th & 10th",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pre-sc",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/psgs-deg.html",
+    "format": "myscheme",
+    "schemeId": "psgs-deg",
+    "schemeName": "Pragati Scholarship Scheme For Girl Students (Technical Degree)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/psgs-deg",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/psscsbg.html",
+    "format": "myscheme",
+    "schemeId": "psscsbg",
+    "schemeName": "Post SSC Scholarship for Boys/Girls from Socially and Educationally Backward Classes",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/psscsbg",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Gujarat"
+  },
+  {
+    "file": "raw/sak-deg.html",
+    "format": "myscheme",
+    "schemeId": "sak-deg",
+    "schemeName": "AICTE – Saksham Scholarship Scheme For Specially-Abled Student (Degree)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/sak-deg",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/sapsf.html",
+    "format": "myscheme",
+    "schemeId": "sapsf",
+    "schemeName": "Scheme for Assistance on Purchase of Smartphone by the Farmers",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/sapsf",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Gujarat"
+  },
+  {
+    "file": "raw/saygbocwwb.html",
+    "format": "myscheme",
+    "schemeId": "saygbocwwb",
+    "schemeName": "Shramik Annapurna Yojana (GBOCWWB)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/saygbocwwb",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Gujarat"
+  },
+  {
+    "file": "raw/smam.html",
+    "format": "myscheme",
+    "schemeId": "smam",
+    "schemeName": "Sub-mission On Agriculture Mechanization",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/smam",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/spay.html",
+    "format": "myscheme",
+    "schemeId": "spay",
+    "schemeName": "Sardar Patel Awas Yojana",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/spay",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Gujarat"
+  },
+  {
+    "file": "raw/spesdp.html",
+    "format": "myscheme",
+    "schemeId": "spesdp",
+    "schemeName": "Scheme to Provide Electric Scooter to Disabled Person",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/spesdp",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Gujarat"
+  },
+  {
+    "file": "raw/spy-gbocwwb.html",
+    "format": "myscheme",
+    "schemeId": "spy-gbocwwb",
+    "schemeName": "Shramik Parivahan Yojana (GBOCWWB)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/spy-gbocwwb",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Gujarat"
+  },
+  {
+    "file": "raw/ssdcws.html",
+    "format": "myscheme",
+    "schemeId": "ssdcws",
+    "schemeName": "Satfera Samuhlagna (DCW) Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/ssdcws",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Gujarat"
+  },
+  {
+    "file": "raw/sspboceeb.html",
+    "format": "myscheme",
+    "schemeId": "sspboceeb",
+    "schemeName": "Stipend Scheme (P.B.O.C.W.W.B)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/sspboceeb",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Punjab"
+  },
+  {
+    "file": "raw/sspbocwwb.html",
+    "format": "myscheme",
+    "schemeId": "sspbocwwb",
+    "schemeName": "Shagun Scheme (P.B.O.C.W.W.B)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/sspbocwwb",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Punjab"
+  },
+  {
+    "file": "raw/sui.html",
+    "format": "myscheme",
+    "schemeId": "sui",
+    "schemeName": "Stand-Up India",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/sui",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/suvesfwpbocwwb.html",
+    "format": "myscheme",
+    "schemeId": "suvesfwpbocwwb",
+    "schemeName": "Skill Upgradation and Vocational Education Scheme: For Worker (P.B.O.C.W.W.B)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/suvesfwpbocwwb",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Punjab"
+  },
+  {
+    "file": "raw/svsgcfrss.html",
+    "format": "myscheme",
+    "schemeId": "svsgcfrss",
+    "schemeName": "Swami Vivekananda Single Girl Child Fellowship for Research in Social Sciences",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/svsgcfrss",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Central"
+  },
+  {
+    "file": "raw/vcsgbocwwb.html",
+    "format": "myscheme",
+    "schemeId": "vcsgbocwwb",
+    "schemeName": "Vishist Coaching Scheme (GBOCWWB)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/vcsgbocwwb",
+    "fetchedAt": "2026-12-24",
+    "publicReuse": true,
+    "state": "Gujarat"
   }
 ]

@@ -1,0 +1,88 @@
+{
+ "name": "Pradhan Mantri Awas Yojana - Urban",
+ "state": "Central",
+ "url": "https://www.myscheme.gov.in/schemes/pmay-u",
+ "fetchedAt": "2026-12-24",
+ "passages": [
+  {
+   "id": "pmay-u.en.details",
+   "section": "other",
+   "text": "Details\nA flagship mission implemented by MoHUA, addressing urban housing shortage. The beneficiaries include Economically Weaker Section (EWS) / Low Income Group (LIG) and Middle Income Group (MIG) categories, including slum dwellers, by ensuring a pucca house to all eligible urban households by 2022. All eligible beneficiaries under all components of the scheme should have an Aadhaar/ Aadhaar Virtual ID. The Mission, as per Census 2011, covers the entire urban area consisting of Statutory Towns, Notified Planning Areas, Development Authorities, Special Area Development Authorities, Industrial Development Authorities or any such authority under State legislation which is entrusted with the functions of urban planning & regulations.\nThe objective of the scheme is to improve the affordability of land and property amidst the continuous surge in prices. PMAY promotes and encourages sustainable and affordable housing. PMAY is a Credit Linked Subsidy Scheme (CLSS) and is also known by the name \"Housing for All by 2022\". Individuals availing loans to buy residential property or land or to construct homes would be eligible for interest subsidies on the said credit."
+  },
+  {
+   "id": "pmay-u.en.benefits",
+   "section": "benefits",
+   "text": "Benefits\n- Slum rehabilitation of eligible Slum Dwellers with participation of private developers using land as a resource.\n- Promotion of Affordable Housing through Credit Linked Subsidy Scheme (CLSS). EWS: Annual Household Income up to Rs.3,00,000; house sizes upto 30 sq.m; LIG: Annual Household Income from Rs.3,00,001 to Rs.6,00,000; house sizes upto 60 sq.m; MIG I: Annual Household Income from Rs. 6,00,001 to Rs. 12,00,000; house sizes upto 160 sq.m; MIG II: Annual Household Income from Rs.12,00,001 and 18,00,000; house sizes upto 200 sq.m\n- Affordable Housing in Partnership with Public & Private sectors: Central Assistance per EWS house in projects where 35% of houses are for EWSs\n- Subsidy for Beneficiary-Led individual house construction /enhancement: For individuals of EWS category requiring individual house (separate project for such beneficiaries)"
+  },
+  {
+   "id": "pmay-u.en.eligibility",
+   "section": "eligibility",
+   "text": "Eligibility\n1. The family identifies as one of the following -\na) Economically Weaker Section (EWS): households with annual income up to ₹ 3,00,000.\nb) Low Income Group (LIG): households with annual income between ₹ 3,00,001 and ₹ 6,00,000.\nc) Middle Income Group-1 (MIG-1): households with annual income between ₹ 6,00,001 and ₹ 12,00,000.\nd) Middle Income Group-2 (MIG-2): households with annual income between ₹ 12,00,001 and ₹ 18,00,000.\n2. The applicant or his/her family members must not be owning a pucca house in any part of the country.\n3. The family must comprise of husband/wife and unmarried children.\n4. The town/city in which the family resides must be covered under the scheme.\n5. The family MUST NOT have previously availed the benefits of any housing-related schemes set up by the Government of India."
+  },
+  {
+   "id": "pmay-u.en.application-process",
+   "section": "apply",
+   "text": "Application Process\nOnline\nStep 1: Visit the Official Website of PMAY-Urban.\nStep 2: Select the ‘Citizen Assessment’ option and click on the applicable choice: “For Slum Dwellers” or “Benefits under other three components”.\nStep 3: Enter your Aadhaar Card details. This will redirect you to the online application form. In the form, fill in all the mandatory details, and upload the required documents. The details to be filled include name, contact number, other personal details, bank account and income details, among others.\nStep 4: At the bottom of the form, click ‘Save’ and enter the Captcha code. The application is now complete and a print can be taken at this stage for future reference."
+  },
+  {
+   "id": "pmay-u.en.documents-required",
+   "section": "documents",
+   "text": "Documents Required\n- Aadhaar Number (or Aadhaar/ Aadhaar Enrolment ID)\n- Self-Certificate / Affidavit as Proof of Income.\n- Identity and Residential Proof (PAN card, Voter ID, Driving License)\n- Proof of Minority Community (if the applicant belongs to a Minority Community)\n- Proof of Nationality\n- EWS Certificate / LIG Certificate / MIG Certificate (as applicable)\n- Salary Slips\n- IT Return Statements\n- Property Valuation Certificate\n- Bank Details and Account Statement\n- Affidavit / Proof that the applicant does not own a ‘pucca’ house\n- Affidavit / Proof that the applicant is constructing a home under the scheme"
+  },
+  {
+   "id": "pmay-u.en.faq-1",
+   "section": "other",
+   "text": "Is the entire mission implemented as Centrally Sponsored Scheme (CSS)?\nExcept for the component of Credit Linked Subsidy which is implemented as a Central Sector Scheme, the rest of the mission is implemented as Centrally Sponsored Scheme (CSS)."
+  },
+  {
+   "id": "pmay-u.en.faq-2",
+   "section": "other",
+   "text": "I need to know the technical specifications, construction standards of the houses/slums that will be built under this scheme?\nThe houses must conform to the standards provided in National Building Code (NBC) and Bureau of Indian Standards (BIS). For a detailed description of the houses/slums, please refer Section-2 of the scheme guidelines: https://pmay-urban.gov.in/uploads/guidelines/60180813309f2-Updated%20guidelines%20of%20PMAY-U.pdf"
+  },
+  {
+   "id": "pmay-u.en.faq-3",
+   "section": "other",
+   "text": "Are there any sections that would be given preference while providing the benefits?\nPreference will be given to differently-abled persons, senior citizens, SCs, STs, OBCs, Minority, single women, transgender and other weaker & vulnerable sections of the society."
+  },
+  {
+   "id": "pmay-u.en.faq-4",
+   "section": "other",
+   "text": "Will I still be eligible to apply for government’s ongoing or upcoming schemes if I apply for PMAY-U?\nThe benefits of all existing and future rural schemes will not be denied to a beneficiary solely on the grounds that she/he has availed a house under PMAY(U)."
+  },
+  {
+   "id": "pmay-u.en.faq-5",
+   "section": "other",
+   "text": "I am a beneficiary of PMAY (G) but I am in the permanent waitlist. What are my options?\nThe beneficiaries in the permanent wait list of PMAY (G) will have the flexibility for opting for a house under PMAY(G) or PMAY(U)."
+  },
+  {
+   "id": "pmay-u.en.faq-6",
+   "section": "other",
+   "text": "How do I know if my town is covered under the scheme?\nYou can visit https://pmay-urban.gov.in/pmayprogress to check the same. Alternatively, you can visit https://pmay-urban.gov.in/ and head to “City Wise Progress”."
+  },
+  {
+   "id": "pmay-u.en.faq-7",
+   "section": "other",
+   "text": "For how am I required to be residing in an urban area to become a beneficiary under this scheme?\nThe States/UTs, at their discretion, may decide a cut-off date on which beneficiaries need to be a resident of that urban area for being eligible to take benefits under the scheme."
+  },
+  {
+   "id": "pmay-u.en.faq-8",
+   "section": "other",
+   "text": "Will central assistance be provided for rehabilitation of dwellers from slums built on private land?\nNo, slums built on private land are not covered under central assistance."
+  },
+  {
+   "id": "pmay-u.en.faq-9",
+   "section": "other",
+   "text": "Is there a private entity authorised by MoHUA to collect fee from the beneficiary under PMAY-U?\nNo private entity/persons have been authorised by MoHUA to collect this fee from any beneficiary under this scheme."
+  },
+  {
+   "id": "pmay-u.en.faq-10",
+   "section": "other",
+   "text": "How do I know if a field in the application form is mandatory?\nThe mandatory fields have a red asterisk (*) mark at the end."
+  },
+  {
+   "id": "pmay-u.en.faq-11",
+   "section": "other",
+   "text": "How do I check my application status?\nThere are two ways in which the applicant can check his/her application status:\nMethod-1: Using Assessment ID.\nStep 1: Log on to the Pradhan Mantri Awas Yojana website: http://pmaymis.gov.in/Track_Application_Status.aspx or go to the ‘Citizen Application’ option and then choose the ‘Check Status’ button.\nStep 2: When you hit the track button, there will be two options displayed: ‘By Name, Father's Name & Mobile No’ and ‘By Assessment ID’.\nStep 3: Choose the ‘By Assessment ID’ option.\nStep 4: Enter the Assessment ID & Mobile Number that was assigned when the form was filled and submitted.\nStep 5: After filling in the details, click ‘Submit’.\nStep 6: The user can view the progress of his/her application.\nMethod-2: Using Name, Father's Name and Mobile Number.\nStep 1: Log on to the Pradhan Mantri Awas Yojana website (pmaymis.gov.in) and go to the ‘Citizen Application’ option and then choose the ‘Check Status’ button.\nStep 2: After clicking on the know your status button, choose the ‘By Name, Father's Name & Mobile No’ option.\nStep 3: Once this is done, provide the State, District and City details.\nStep 4: The next step is to fill in the Name, Father’s name and Mobile Number.\nStep 5: Once this done, Click 'Submit'.\nStep 6: Once this done, the status can be viewed."
+  }
+ ]
+}

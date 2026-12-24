@@ -6,6 +6,7 @@ CREATE TABLE passages (
   id TEXT PRIMARY KEY,
   scheme_id TEXT NOT NULL,
   scheme_name TEXT NOT NULL,
+  state TEXT NOT NULL CHECK (state IN ('Central', 'Gujarat', 'Punjab')),
   section TEXT NOT NULL CHECK (section IN ('benefits', 'eligibility', 'documents', 'apply', 'other')),
   lang TEXT NOT NULL CHECK (lang IN ('en', 'hi', 'gu')),
   text TEXT NOT NULL,

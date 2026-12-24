@@ -1,0 +1,73 @@
+{
+ "name": "Mahila Samruddhi Yojana (DAADC)",
+ "state": "Gujarat",
+ "url": "https://www.myscheme.gov.in/schemes/msydaadc",
+ "fetchedAt": "2026-12-24",
+ "passages": [
+  {
+   "id": "msydaadc.en.details",
+   "section": "other",
+   "text": "Details\nThe \"Mahila Samruddhi Yojana\" is implemented by the Dr. Ambedkar Antyodaya Development Corporation (DAADC) under the Social Justice and Empowerment Department, Government of Gujarat. The scheme aims to promote self-employment and financial independence among women from the Antyodaya Samaj, especially from Scheduled Castes. Under this scheme, loans are provided at a concessional interest rate to eligible women for starting small-scale businesses."
+  },
+  {
+   "id": "msydaadc.en.benefits",
+   "section": "benefits",
+   "text": "Benefits\n- Loan Amount: ₹50,000/- provided to eligible women for starting micro or small businesses.\n- Interest Rate: 6% per annum.\n- State Government Contribution: 95% of the loan amount, i.e., ₹47,500/-, is borne by the state.\n- Beneficiary Contribution: 5% of the loan amount, i.e., ₹2,500/-.\n- Possible Monthly Installment Amount: ₹1,445/- per month.\n- Duration: 36 Months (3 years)"
+  },
+  {
+   "id": "msydaadc.en.eligibility",
+   "section": "eligibility",
+   "text": "Eligibility\n- The applicant should be a permanent resident of Gujarat.\n- The applicant should be a woman.\n- The applicant should belong to the Scheduled Caste (SC) category.\n- The applicant should belong to the Antyodaya Anna Yojana (AAY) family or be from the economically backward class.\n- The applicant’s annual family income should not exceed ₹3,00,000/-.\n- The applicant should be planning to start a self-employment venture or micro-enterprise."
+  },
+  {
+   "id": "msydaadc.en.application-process",
+   "section": "apply",
+   "text": "Application Process\nOnline\nStep 1: Visit the official website of the Dr. Ambedkar Antyodaya Vikas Nigam (SC).\nStep 2: On the top menu bar, click on \"Apply Now\".\nStep 3: Click on the loan scheme name.\nStep 4: Select the loan category and fill in the loan amount.\nStep 5: Fill out the Application Form, enter the following details:\n- Personal Information: Name, gender, date of birth, caste, etc.\n- Address Information: Permanent and correspondence address\n- Income Details: Monthly family income and source\n- Loan Requirement: Amount needed, proposed use (e.g., business, self-employment)\n- Bank Account Details: For loan disbursement\nStep 6: Upload scanned copies of the Caste certificate, Income certificate, Aadhaar card, Passport-size photo, Bank passbook (first page), and Residence proof.\nStep 7: Double-check all details. Click on “Preview” to verify. If all details are correct, click “Submit”.\nStep 8: Applicant will receive an Application ID/Reference Number. Save or print the acknowledgement for future tracking."
+  },
+  {
+   "id": "msydaadc.en.documents-required",
+   "section": "documents",
+   "text": "Documents Required\n- Aadhaar Card\n- Bank Passbook/Cancelled Cheque\n- Caste Certificate\n- Ration Card\n- Copy of Election Card\n- Widow Certificate\n- Age Proof\n- Birth Certificate\n- Income Certificate\n- School Leaving Certificate\n- Copy of Electricity Bill"
+  },
+  {
+   "id": "msydaadc.en.faq-1",
+   "section": "other",
+   "text": "Who can apply for this scheme?\nScheduled Caste women from Antyodaya or economically backward families in Gujarat."
+  },
+  {
+   "id": "msydaadc.en.faq-2",
+   "section": "other",
+   "text": "What is the loan amount under this scheme?\n₹50,000/- is provided as a loan."
+  },
+  {
+   "id": "msydaadc.en.faq-3",
+   "section": "other",
+   "text": "What is the state government’s contribution?\n₹47,500 (95% of the loan) is contributed by the state government."
+  },
+  {
+   "id": "msydaadc.en.faq-4",
+   "section": "other",
+   "text": "Can widows apply for this scheme?\nYes, widows are eligible."
+  },
+  {
+   "id": "msydaadc.en.faq-5",
+   "section": "other",
+   "text": "What documents are needed?\nAadhaar, caste, income proof, bank details, and others."
+  },
+  {
+   "id": "msydaadc.en.faq-6",
+   "section": "other",
+   "text": "How to apply for the scheme?\nApply online at https://daadconline.gujarat.gov.in."
+  },
+  {
+   "id": "msydaadc.en.faq-7",
+   "section": "other",
+   "text": "Who implements the scheme?\nDr. Ambedkar Antyodaya Development Corporation."
+  },
+  {
+   "id": "msydaadc.en.faq-8",
+   "section": "other",
+   "text": "Can the loan be used for any business?\nYes, for any approved small business or self-employment purpose."
+  }
+ ]
+}

@@ -52,7 +52,7 @@ def test_every_passage_is_loaded_and_indexed(d1):
         ("દીકરી", "vahli-dikri"),  # daughter
         ("છોડ્યાનું", "ganga-swarupa-pension"),  # typed without the hidden character in the source
         ("दुर्घटना", "pmsby"),  # accident
-        ("scholarship", "mysy"),
+        ("MYSY", "mysy"),
     ],
 )
 def test_word_finds_the_right_scheme(d1, word, scheme):

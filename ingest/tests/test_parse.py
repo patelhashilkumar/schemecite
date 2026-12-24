@@ -95,3 +95,13 @@ def test_section_left_blank_by_the_site_is_skipped():
 def test_number_broken_across_tags_is_not_given_extra_spaces():
     page = "<table><tr><td>મળતી સહાય</td><td><p>રૂ.<span>૫૦</span><span>,</span><span>૦૦૦</span></p><p>રોકડ</p></td></tr></table>"
     assert parse_department_table(page) == [("benefits", "benefits", "મળતી સહાય: રૂ.૫૦,૦૦૦ રોકડ")]
+
+
+def test_one_very_long_paragraph_is_split_at_sentence_ends():
+    sentences = [f"Sentence number {n} {'word ' * 20}ends here." for n in range(30)]
+    page = f'<div id="details"><h3>Details</h3><p>{" ".join(sentences)}</p></div>'
+    parts = parse_myscheme(page)
+    assert len(parts) > 1
+    assert all(len(text) <= LIMIT and text.startswith("Details\n") for *_, text in parts)
+    joined = " ".join(text.removeprefix("Details\n").replace("\n", " ") for *_, text in parts)
+    assert joined.split() == " ".join(sentences).split()

@@ -76,11 +76,18 @@ def block_text(node: Tag) -> str:
 
 
 def split_long(part: Part) -> list[Part]:
-    """Split at line ends. Every piece repeats the heading, so "Exclusions" is never lost."""
+    """Split at line ends, or sentence ends in a very long paragraph. Every piece repeats the heading, so "Exclusions" is never lost."""
     name, section, text = part
     if len(text) <= LIMIT:
         return [part]
-    heading, *lines = text.split("\n")
+    heading, *paragraphs = text.split("\n")
+    room = LIMIT - len(heading) - 1
+    # A single paragraph that is too long is cut after a full stop.
+    lines = [
+        line
+        for paragraph in paragraphs
+        for line in ([paragraph] if len(paragraph) <= room else re.split(r"(?<=[.।])\s+", paragraph))
+    ]
     pieces, current = [], heading
     for line in lines:
         if len(current) + 1 + len(line) > LIMIT and current != heading:
@@ -161,6 +168,7 @@ def load_passages() -> list[dict]:
                     "id": f"{source['schemeId']}.{source['lang']}.{name}",
                     "schemeId": source["schemeId"],
                     "schemeName": source["schemeName"],
+                    "state": source["state"],
                     "section": section,
                     "lang": source["lang"],
                     "text": text,

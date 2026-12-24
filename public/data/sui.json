@@ -1,0 +1,88 @@
+{
+ "name": "Stand-Up India",
+ "state": "Central",
+ "url": "https://www.myscheme.gov.in/schemes/sui",
+ "fetchedAt": "2026-12-24",
+ "passages": [
+  {
+   "id": "sui.en.details",
+   "section": "other",
+   "text": "Details\nA scheme by Ministry of Finance for financing SC/ST and/or Women Entrepreneurs by facilitating bank loans for setting up a greenfield project enterprise in manufacturing, services, trading sector and activities allied to agriculture. The objective of this scheme is to facilitate bank loans between Rs. 10 lakh and Rs. 1 Crore to at least one Scheduled Caste (SC) or Scheduled Tribe (ST) borrower and at least one woman borrower per bank branch for setting up a greenfield enterprise. In case of non-individual enterprises, at least 51% of the shareholding and controlling stake should be held by either an SC/ST or Woman entrepreneur."
+  },
+  {
+   "id": "sui.en.benefits",
+   "section": "benefits",
+   "text": "Benefits\n- Facilitation of composite loan (inclusive of term loan and working capital) between ₹10 Lakhs and ₹100 Lakhs. Rupay debit card to be issued for convenience of the borrower.\n- The web portal by SIDBI provides hand-holding support through a network of agencies engaged in training, skill development, mentoring, project report preparation, application filling, work shed / utility support services, subsidy schemes etc."
+  },
+  {
+   "id": "sui.en.eligibility",
+   "section": "eligibility",
+   "text": "Eligibility\n- Finance is provided for Greenfield Enterprises.\n- If the applicant is a male, he must be from SC / ST category.\n- The age of the applicant must be at least 18 years.\n- The applicant must not be in default to any bank/financial institution."
+  },
+  {
+   "id": "sui.en.application-process",
+   "section": "apply",
+   "text": "Application Process\nOnline\nEither approach your nearest bank branch to apply (locate your nearest bank here - https://www.rbi.org.in/Scripts/query.aspx )Or Through the Lead District Manager (LDM) (find the address and the email of the LDM of your district here - https://www.standupmitra.in/LDMS#NoBack)\nOr Apply Through Portal: www.standupmitra.in\nProcess:\n- The first step is to visit the official portal of StandUp India at: https://www.standupmitra.in/Login/Register\n- Enter the full details of the business location.\n- Select the category between SC, ST, Woman, and whether the stake held is 51% or higher.\n- Select the nature of the proposed business; the loan amount desired description of the business, the details of the premises, etc.\n- Populate the fields with past business experience, including tenure.\n- Select the need for hand-holding is required.\n- Enter all the personal details sought, which include the name of the enterprise and the constitution.\n- The last step is to select the register button to complete the process.\nOnce you have completed registration, you are eligible to initiate the StandUp India Loan Application process with the respective financial institution for the officials to contact you for completing the StandUp India Loan Process and requisite formalities."
+  },
+  {
+   "id": "sui.en.documents-required",
+   "section": "documents",
+   "text": "Documents Required\n- Proof of Identity: Voter’s ID Card / Passport / Driving License / PAN Card / Signature identification from present bankers of proprietor, partner of director ( if a company)\n- Proof of Residence: Recent telephone bills, electricity bill, property tax receipt /Passport / voter’s ID Card of Proprietor, partner of Director (if a company)\n- Proof of Business Address\n- Proof that the applicant is not a defaulter in any Bank / Financial Institution\n- Memorandum and articles of association of the Company / Partnership Deed of partners etc.\n- Assets and liabilities statement of promoters and guarantors along with latest income tax returns.\n- Rent Agreement (if business premises on rent) and clearance from pollution control board if applicable.\n- SSI / MSME registration (if applicable)\n- Projected balance sheets for the next two years in case of working capital limits and for the period of the loan in case of term loan.\n- Photocopies of lease deeds/ title deeds of all the properties being offered as primary and collateral securities.\n- Documents to establish whether the applicant belongs to SC/ST Category, wherever applicable.\n- Certificate of incorporation from ROC to establish whether majority stake holding in the company is in the hands of a person who belongs to SC/ST/Woman category.\nFor cases with exposure above ₹ 25 Lakhs:"
+  },
+  {
+   "id": "sui.en.documents-required-2",
+   "section": "documents",
+   "text": "Documents Required\n- Profile of the unit (includes names of promoters, other directors in the company, the activity being undertaken addresses of all offices and plants, shareholding pattern etc.\n- Last three years balance sheets of the Associate / Group Companies (if any).\n- Project report (for the proposed project if term funding is required) containing details of the machinery to be acquired, from whom to be acquired, price, names of suppliers, financial details like capacity of machines, capacity of utilization assumed, production, sales, projected profit and loss and balance sheets for the tenor of the loan, the details of labour, staff to be hired, basis of assumption of such financial details etc.\n- Manufacturing process if applicable, major profile of executives in the company, any tie-ups, details about raw material used and their suppliers, details about the buyers, details about major-competitors and the company’s strength and weaknesses as compared to their competitors etc."
+  },
+  {
+   "id": "sui.en.faq-1",
+   "section": "other",
+   "text": "What is the nature and size of the loan under the Stand-Up India Scheme?\nComposite loan (inclusive of term loan and working capital) between 10 lakh and up to 100 lakh representing up to 85% of the project cost would be eligible."
+  },
+  {
+   "id": "sui.en.faq-2",
+   "section": "other",
+   "text": "How much will be the interest rate for the loan?\nThe rate of interest would be lowest applicable rate of the bank for that category (rating category) not to exceed (base rate (MCLR) + 3%+ tenor premium)."
+  },
+  {
+   "id": "sui.en.faq-3",
+   "section": "other",
+   "text": "By when am I expected to repay the loan?\nThe loan is repayable in 7 years with a maximum moratorium period of 18 months."
+  },
+  {
+   "id": "sui.en.faq-4",
+   "section": "other",
+   "text": "Who are the eligible lending institutions for extending loans under the Scheme?\nAll branches of Scheduled Commercial Banks located across the country."
+  },
+  {
+   "id": "sui.en.faq-5",
+   "section": "other",
+   "text": "What is Hand-holding Support?\nAny new entrepreneur requires guidance in his endeavor to set up his or her business enterprise starting from training to filling up loan applications as per bank requirements."
+  },
+  {
+   "id": "sui.en.faq-6",
+   "section": "other",
+   "text": "How do I get hand-holding support?\nYou may navigate through the portal or seek assistance from the nearest branch of a Scheduled Commercial Bank to help you identify the nature of hand-holding support required."
+  },
+  {
+   "id": "sui.en.faq-7",
+   "section": "other",
+   "text": "What are the activities for which Stand-Up India loan is provided ?\nStand-Up India loan may be provided to entrepreneurs for engaging in manufacturing, trading, services sectors including activities allied to agriculture."
+  },
+  {
+   "id": "sui.en.faq-8",
+   "section": "other",
+   "text": "What are the activities allied to agriculture ?\nUnder the Stand Up India loan, activities allied to agriculture include pisciculture, beekeeping, poultry, livestock, rearing, grading, sorting, aggregation agro-industries, dairy, fishery, agri-clinic and agri-business centres, food and agro processing etc."
+  },
+  {
+   "id": "sui.en.faq-9",
+   "section": "other",
+   "text": "What is the purpose of the loan under “Stand-Up India” Scheme?\nThe scheme is for setting up a new enterprise in manufacturing, trading, services sector or activities allied to agriculture by SC/ST and Women entrepreneur."
+  },
+  {
+   "id": "sui.en.faq-10",
+   "section": "other",
+   "text": "What is the Difference between Stand-Up India Scheme and Start Up India Scheme?\nStand-Up India Scheme is intended to support SC/ST and Women entrepreneurs to set up green field projects through bank branches in India while Start Up India Scheme aims to boost innovative and technology led enterprises for new/existing enterprises."
+  }
+ ]
+}
