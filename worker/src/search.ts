@@ -167,6 +167,12 @@ export async function findSchemes(
   return (wanted.length ? alternate(own, india) : alternate(india, own)).map((id) => all.get(id)!);
 }
 
+/**
+ * bge-m3 does not report its cost, so it is worked out: 1,075 Neurons per million tokens, about 3.5 letters each.
+ * On 24 December 2026 Cloudflare counted about 35 Neurons a question for it, more than for the answer itself.
+ */
+export const embeddingNeurons = (letters: number): number => (letters / 3.5 / 1e6) * 1075;
+
 /** Keeps the order, but no more than n passages of one scheme. */
 export function atMostEach<T extends { schemeId: string }>(passages: T[], n: number): T[] {
   const seen = new Map<string, number>();
@@ -185,7 +191,13 @@ const FROM_STATES = 3;
  * The passages closest to the question, from the official English text of the closest schemes.
  * If no state is known, those of all-India schemes come first, so that nobody is offered Haryana's scheme by chance.
  */
-export async function search(env: Env, input: string, state?: string, k = 8): Promise<Passage[]> {
+export async function search(
+  env: Env,
+  input: string,
+  state?: string,
+  k = 8,
+  onCost: (neurons: number) => void = () => {},
+): Promise<Passage[]> {
   const schemes = (await findSchemes(env, input, state)).slice(0, SCHEMES);
   const pages = await Promise.all(
     schemes.map(({ id }) =>
@@ -207,6 +219,7 @@ export async function search(env: Env, input: string, state?: string, k = 8): Pr
   };
   if (passages.length <= k) return choose(passages);
   const contexts = passages.map(({ schemeName, state, text }) => ({ text: `${schemeName} (${state})\n${text}` }));
+  onCost(embeddingNeurons(contexts.reduce((sum, { text }) => sum + text.length + input.length, 0)));
   const scored = (await env.AI.run("@cf/baai/bge-m3", { query: input, contexts })) as {
     response?: { id?: number; score?: number }[];
   };

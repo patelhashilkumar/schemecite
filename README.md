@@ -31,7 +31,7 @@ read live and each copy is kept for a week, so a page still opens when the gover
 | Trick questions refused | 5 of 9 | 6 of 9 | 6 of 9 |
 | Claims supported, checked by hand | not checked yet | not checked yet | not checked yet |
 
-Middle (median) time for a new answer: **18.8 s**, measured from a laptop. Middle cost: **19.5 Neurons**.
+Middle (median) time for a new answer: **18.8 s**, measured from a laptop. Middle cost of the answer model: **19.5 Neurons**. Scoring the passages costs more than that and was not counted in this run.
 One question was also asked in each of the other ten languages: **10 of 10** had the right amount.
 
 "Fresh" questions are about schemes that the search settings were never chosen with. I wrote all the test
@@ -101,7 +101,7 @@ Search and answers need a Cloudflare account, because the models run there. The 
 | `npm test`, `npm run typecheck`, `uv run pytest` | All tests | 0 |
 | `npm run gate` | Fails if the saved answers got worse (also runs in CI) | 0 |
 | `npm run eval:schemes` | Is the right scheme among the six that are read? | about 10 |
-| `npm run eval:answers` | Asks the missing test questions, then scores all | about 50 each |
+| `npm run eval:answers` | Asks the missing test questions, then scores all | about 55 each |
 | `npm run eval:retrieval` | The first search experiment, four methods on 97 schemes | about 500 |
 | `npm run readme` | Writes the tables above from `results/` | 0 |
 

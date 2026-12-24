@@ -18,7 +18,7 @@ out.push(row("Claims supported, checked by hand", ...three.map((l) => (hand ? of
 out.push("");
 if (answers) {
   const other = s.other;
-  out.push(`Middle (median) time for a new answer: **${answers.summary.medianSeconds.toFixed(1)} s**, measured from a laptop. Middle cost: **${answers.summary.medianNeurons} Neurons**.`);
+  out.push(`Middle (median) time for a new answer: **${answers.summary.medianSeconds.toFixed(1)} s**, measured from a laptop. Middle cost of the answer model: **${answers.summary.medianNeurons} Neurons**. Scoring the passages costs more than that and was not counted in this run.`);
   out.push(`One question was also asked in each of the other ten languages: **${of(other.rightNumber, other.ofNumberQuestions)}** had the right amount.`);
 }
 out.push("", `"Fresh" questions are about schemes that the search settings were never chosen with. I wrote all the test`, "questions with an AI assistant, and a person still has to check the Hindi and Gujarati ones.", "");

@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { loadOfficial } from "../src/official";
 import { merge } from "../../eval/passages";
-import { alternate, atMostEach, findSchemes, ftsQuery, mergeRanks, normalise, search, statesNamed, vectorId } from "../src/search";
+import { alternate, atMostEach, embeddingNeurons, findSchemes, ftsQuery, mergeRanks, normalise, search, statesNamed, vectorId } from "../src/search";
 import { LONG_ID, openDatabase } from "./database";
 
 let database: Awaited<ReturnType<typeof openDatabase>>;
@@ -125,6 +125,16 @@ describe("finding schemes", () => {
     expect((await search(env(), "?", undefined, 5)).map(({ schemeId }) => schemeId)).toEqual(["ignwps", "ignwps", "gspsg", "gspsg", "ignwpsp"]);
     // With a state, the best passage simply comes first.
     expect((await search(env(), "?", "Gujarat", 3)).length).toBe(3);
+  });
+
+  test("scoring passages is counted, because it costs more than the answer", async () => {
+    nearest = ["gspsg", "ignwps", "ignwpsp"];
+    scores = [{ id: 0, score: 1 }];
+    let neurons = 0;
+    await search(env(), "?", undefined, 5, (n) => (neurons += n));
+    expect(neurons).toBeGreaterThan(0);
+    // 32,000 tokens of about 3.5 letters cost 34 Neurons.
+    expect(embeddingNeurons(112_000)).toBeCloseTo(34.4, 1);
   });
 
   test("one scheme cannot fill the answer: at most three passages each", () => {

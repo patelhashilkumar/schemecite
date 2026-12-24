@@ -55,7 +55,7 @@ export async function ask(env: Env, question: Question, cost: { neurons: number 
   const complete = completer(env, (neurons) => (cost.neurons += neurons));
   const { lang, scheme, section } = question;
   const input = isRomanHindi(question.input) ? await toHindiLetters(question.input, complete) : question.input;
-  const near = scheme && section ? await schemePassages(env.DB, scheme, section) : await search(env, input, question.state);
+  const near = scheme && section ? await schemePassages(env.DB, scheme, section) : await search(env, input, question.state, 8, (neurons) => (cost.neurons += neurons));
   const language = scheme ? LANGUAGES[lang] : replyLanguage(input, lang);
   const claims = await verify(input, await answer(input, near, language, complete), near, complete);
   const cited = near.filter(({ id }) => claims.some(({ passageIds }) => passageIds.includes(id)));

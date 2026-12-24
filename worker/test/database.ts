@@ -1,5 +1,7 @@
 /** A small database of its own for tests: five schemes with made-up short texts. */
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { getPlatformProxy } from "wrangler";
 import { type Reply, toPassages } from "../src/official";
 import { normalise, vectorId } from "../src/search";
@@ -24,8 +26,9 @@ const SCHEMES: [string, string, string[], Reply][] = [
 ];
 const TABLES = ["counts", "spend", "visits", "answers", "official", "schemes", "schemes_fts"];
 
+/** Each test file gets its own folder, because test files run at the same time. */
 export async function openDatabase() {
-  const proxy = await getPlatformProxy<Env>({ remoteBindings: false, persist: { path: ".wrangler/test/v3" } });
+  const proxy = await getPlatformProxy<Env>({ remoteBindings: false, persist: { path: join(mkdtempSync(join(tmpdir(), "schemecite-")), "v3") } });
   const db = proxy.env.DB;
   const statements = readFileSync("worker/schema.sql", "utf8").replace(/--.*$/gm, "").split(";").map((s) => s.trim()).filter(Boolean);
   await db.batch(statements.map((sql) => db.prepare(sql)));
