@@ -13,4 +13,4 @@ data/seed-public.sql
 worker/worker-configuration.d.ts
 data/vectors.*
 data/reranked.json
-data/official/
+data/lists/
