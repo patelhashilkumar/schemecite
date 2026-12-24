@@ -1,0 +1,11 @@
+node_modules/
+.venv/
+.wrangler/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+.dev.vars
+data/seed.sql
+.superpowers/
+tessdata/
