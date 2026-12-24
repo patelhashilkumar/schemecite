@@ -14,7 +14,10 @@
   // MODEL_PROVIDER "groq" is the backup; it needs a Groq model name here and the GROQ_API_KEY secret.
   "vars": { "MODEL_PROVIDER": "workers-ai", "MODEL": "@cf/google/gemma-4-26b-a4b-it" },
   "ai": { "binding": "AI", "remote": true },
-  "vectorize": [{ "binding": "VECTORS", "index_name": "schemecite", "remote": true }],
+  "vectorize": [{ "binding": "VECTORS", "index_name": "schemecite-schemes", "remote": true }],
   // Per visitor, per Cloudflare location. The daily cap for everyone is in worker/src/quota.ts.
-  "ratelimits": [{ "name": "VISITOR_LIMIT", "namespace_id": "4201", "simple": { "limit": 20, "period": 60 } }]
+  "ratelimits": [
+    { "name": "VISITOR_LIMIT", "namespace_id": "4201", "simple": { "limit": 20, "period": 60 } },
+    { "name": "PAGE_LIMIT", "namespace_id": "4202", "simple": { "limit": 60, "period": 60 } }
+  ]
 }

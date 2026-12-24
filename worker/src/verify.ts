@@ -1,6 +1,6 @@
-import type { Claim } from "./answer";
-import type { Complete } from "./complete";
-import { type Passage, normalise } from "./search";
+import type { Claim } from "./answer.ts";
+import type { Complete } from "./complete.ts";
+import { type Passage, normalise } from "./search.ts";
 
 // normalise() can split one letter into two, so the unit words go through it too.
 const UNIT = new Map(

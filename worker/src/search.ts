@@ -1,10 +1,14 @@
+import type { PageLanguage } from "./languages.ts";
+import { loadOfficial } from "./official.ts";
+import stateNames from "./states.json" with { type: "json" };
+
 export interface Passage {
   id: string;
   schemeId: string;
   schemeName: string;
   state: string;
   section: "benefits" | "eligibility" | "documents" | "apply" | "other";
-  lang: "en" | "hi" | "gu";
+  lang: PageLanguage;
   text: string;
   url: string;
   fetchedAt: string;
@@ -34,26 +38,6 @@ export function ftsQuery(input: string): string {
     .join(" OR ");
 }
 
-/** Reciprocal rank fusion: score = sum(1 / (60 + rank)). Needs only ranks, so the two searches need no shared scale. */
-export function merge(lists: string[][]): { id: string; score: number }[] {
-  const scores = new Map<string, number>();
-  for (const list of lists) {
-    list.forEach((id, index) => scores.set(id, (scores.get(id) ?? 0) + 1 / (61 + index)));
-  }
-  return [...scores].map(([id, score]) => ({ id, score })).sort((a, b) => b.score - a.score);
-}
-
-/** A word in the scheme or state name counts five times as much as one in the text. */
-export async function keywordIds(db: D1Database, input: string, k: number): Promise<string[]> {
-  const query = ftsQuery(input);
-  if (!query) return [];
-  const { results } = await db
-    .prepare("SELECT id FROM passages_fts WHERE passages_fts MATCH ? ORDER BY bm25(passages_fts, 0, 5, 1) LIMIT ?")
-    .bind(query, k)
-    .all<{ id: string }>();
-  return results.map(({ id }) => id);
-}
-
 /** Turns text into numbers that are close together when meanings are close, in any language. */
 export async function embed(ai: Ai, texts: string[]): Promise<number[][]> {
   const output = await ai.run("@cf/baai/bge-m3", { text: texts });
@@ -61,49 +45,101 @@ export async function embed(ai: Ai, texts: string[]): Promise<number[][]> {
   return output.data;
 }
 
-export async function passagesById(db: D1Database, ids: string[]): Promise<Passage[]> {
+/**
+ * How many numbers of each embedding are kept. 5,268 schemes x 900 fits the free 5 million stored numbers;
+ * all 1,024 would not. The cost in accuracy is measured in results/schemes.json.
+ */
+export const DIMENSIONS = 900;
+const NEAR = 50;
+/** Schemes whose full text is read for one question. */
+const SCHEMES = 4;
+const MAX_CONTEXTS = 60;
+
+export interface Scheme {
+  id: string;
+  name: string;
+  states: string[];
+}
+
+/** Names of a state in all languages. Short ones, such as "Goa", must be a whole word: "goat" is not Goa. */
+export function statesNamed(input: string): string[] {
+  const words = normalise(input).toLowerCase().match(/[\p{L}\p{N}\p{M}]+/gu) ?? [];
+  const text = ` ${words.join(" ")} `;
+  return Object.entries(stateNames as Record<string, string[]>)
+    .filter(([, names]) =>
+      names.some((name) => {
+        const plain = (normalise(name).toLowerCase().match(/[\p{L}\p{N}\p{M}]+/gu) ?? []).join(" ");
+        return text.includes([...plain].length < 5 ? ` ${plain} ` : ` ${plain}`);
+      }),
+    )
+    .map(([state]) => state);
+}
+
+/** Drops other states' schemes. The state's own schemes and the all-India ones share the top places. */
+export function preferState(schemes: Scheme[], wanted: string[]): Scheme[] {
+  if (!wanted.length) return schemes;
+  const own = schemes.filter(({ states }) => states.some((state) => wanted.includes(state)));
+  const india = schemes.filter(({ states }) => states.includes("All"));
+  const mixed: Scheme[] = [];
+  for (let i = 0; i < Math.max(own.length, india.length); i++) mixed.push(...own.slice(i, i + 1), ...india.slice(i, i + 1));
+  return mixed;
+}
+
+async function schemesById(db: D1Database, ids: string[]): Promise<Scheme[]> {
   if (!ids.length) return [];
   const { results } = await db
-    .prepare(
-      `SELECT id, scheme_id AS schemeId, scheme_name AS schemeName, state, section, lang, text, url,
-              fetched_at AS fetchedAt
-       FROM passages WHERE id IN (${ids.map(() => "?").join(", ")})`,
-    )
+    .prepare(`SELECT id, name, states FROM schemes WHERE id IN (${ids.map(() => "?").join(", ")})`)
     .bind(...ids)
-    .all<Passage>();
-  return ids.flatMap((id) => results.find((passage) => passage.id === id) ?? []);
+    .all<{ id: string; name: string; states: string }>();
+  const byId = new Map(results.map((row) => [row.id, { ...row, states: row.states.split("|") }]));
+  return ids.flatMap((id) => byId.get(id) ?? []);
 }
 
-/** How many near passages to look at before the state rule. */
-export const DEPTH = 50;
-const STATE_NAMES = { Gujarat: /gujarat|गुजरात|ગુજરાત/i, Punjab: /punjab|पंजाब|પંજાબ/i };
-
-/** If the question names a state, drop other states' schemes and move that state's own schemes up. */
-export function preferState(ids: string[], states: Map<string, string>, input: string): string[] {
-  const named = Object.entries(STATE_NAMES).filter(([, name]) => name.test(input)).map(([state]) => state);
-  if (!named.length) return ids;
-  const own = ids.filter((id) => named.includes(states.get(id) ?? ""));
-  const allowed = ids.filter((id) => own.includes(id) || states.get(id) === "Central");
-  return merge([own, allowed]).map(({ id }) => id);
+/** A word in a scheme's name counts five times as much as one in its summary. */
+export async function schemesByWords(db: D1Database, input: string, k = NEAR): Promise<Scheme[]> {
+  const query = ftsQuery(input);
+  if (!query) return [];
+  const { results } = await db
+    .prepare("SELECT id FROM schemes_fts WHERE schemes_fts MATCH ? ORDER BY bm25(schemes_fts, 0, 5, 1) LIMIT ?")
+    .bind(query, k)
+    .all<{ id: string }>();
+  return schemesById(db, results.map(({ id }) => id));
 }
 
-async function vectorIds(env: Env, input: string): Promise<string[]> {
-  const [vector] = await embed(env.AI, [input]);
-  const { matches } = await env.VECTORS.query(vector!, { topK: DEPTH });
-  return matches.map(({ id }) => id);
+/** The schemes closest in meaning. Word search takes over when that is down or its free quota is used up. */
+export async function findSchemes(env: Env, input: string, state?: string): Promise<Scheme[]> {
+  const near = await embed(env.AI, [input])
+    .then(([vector]) => env.VECTORS.query(vector!.slice(0, DIMENSIONS), { topK: NEAR }))
+    .then(({ matches }) => schemesById(env.DB, matches.map(({ id }) => id)))
+    .catch((error: Error) => {
+      console.error(JSON.stringify({ part: "vector search", error: error.message }));
+      return [];
+    });
+  const found = near.length ? near : await schemesByWords(env.DB, input);
+  const named = statesNamed(input);
+  return preferState(found, named.length ? named : state ? [state] : []);
 }
 
-/**
- * Meaning search, which beat word search and both merged versions (results/retrieval.json).
- * Word search takes over when meaning search is down or its free quota is used up.
- */
-export async function search(env: Env, input: string, k = 5): Promise<Passage[]> {
-  const ids = await vectorIds(env, input).catch((error: Error) => {
-    console.error(JSON.stringify({ part: "vector search", error: error.message }));
-    return [];
-  });
-  const found = await passagesById(env.DB, ids.length ? ids : await keywordIds(env.DB, input, DEPTH));
-  const byId = new Map(found.map((passage) => [passage.id, passage]));
-  const states = new Map(found.map(({ id, state }) => [id, state]));
-  return preferState([...states.keys()], states, input).slice(0, k).map((id) => byId.get(id)!);
+/** The passages closest to the question, from the official English text of the closest schemes. */
+export async function search(env: Env, input: string, state?: string, k = 5): Promise<Passage[]> {
+  const schemes = (await findSchemes(env, input, state)).slice(0, SCHEMES);
+  const pages = await Promise.all(
+    schemes.map(({ id }) =>
+      loadOfficial(env.DB, id, "en").catch((error: Error) => {
+        console.error(JSON.stringify({ part: "official text", id, error: error.message }));
+        return null;
+      }),
+    ),
+  );
+  const passages = pages.flatMap((page) => page?.passages ?? []).slice(0, MAX_CONTEXTS);
+  if (passages.length <= k) return passages;
+  const contexts = passages.map(({ schemeName, state, text }) => ({ text: `${schemeName} (${state})\n${text}` }));
+  const scored = (await env.AI.run("@cf/baai/bge-m3", { query: input, contexts })) as {
+    response?: { id?: number; score?: number }[];
+  };
+  if (!scored.response?.length) throw new Error("no passage scores returned");
+  return scored.response
+    .toSorted((a, b) => (b.score ?? 0) - (a.score ?? 0))
+    .slice(0, k)
+    .flatMap(({ id }) => passages[id ?? -1] ?? []);
 }

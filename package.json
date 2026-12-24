@@ -6,11 +6,12 @@
     "node": ">=22.19.0"
   },
   "scripts": {
-    "load:local": "uv run python -m ingest.load && wrangler d1 execute schemecite --local --file data/seed.sql",
-    "load:remote": "uv run python -m ingest.load --public && wrangler d1 execute schemecite --remote --file data/seed-public.sql",
+    "lists": "node ingest/fetch_official.mjs && node ingest/build_lists.mjs",
+    "load:local": "wrangler d1 execute schemecite --local --file data/seed.sql",
+    "load:remote": "wrangler d1 execute schemecite --remote --file data/seed.sql",
     "types": "wrangler types worker/worker-configuration.d.ts",
     "typecheck": "npm run types && tsc -p worker",
-    "test": "npm run load:local && vitest run",
+    "test": "vitest run",
     "dev": "npm run load:local && wrangler dev",
     "deploy": "wrangler deploy",
     "eval:load": "uv run python -m ingest.load --public && wrangler d1 execute schemecite --local --persist-to .wrangler/eval --file data/seed-public.sql",

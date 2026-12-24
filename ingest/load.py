@@ -1,8 +1,6 @@
-"""Write data/seed.sql, which rebuilds the D1 search tables from the parsed passages.
+"""Write the database of the search experiment: 100 schemes, cut into passages.
 
-Usage: npm run load:local      every passage, into the local D1
-       npm run load:remote     only sources marked publicReuse in sources.json, into the live D1.
-                               Also writes public/data/, one file per scheme, which the step pages read
+Usage: npm run eval:load     only sources marked publicReuse in sources.json
 """
 
 import json
@@ -15,7 +13,6 @@ from ingest.text import normalise
 SCHEMA = Path(__file__).parent / "schema.sql"
 CATALOG = Path(__file__).parent / "catalog.json"
 STATES = {"Central": "", "Gujarat": "Gujarat गुजरात ગુજરાત", "Punjab": "Punjab पंजाब પંજાબ"}
-WEBSITE_DATA = DATA.parent / "public" / "data"
 
 
 def quote(value: str) -> str:
@@ -57,34 +54,9 @@ def public_only(passages: list[dict]) -> list[dict]:
     return [p for p in passages if p["url"] in cleared]
 
 
-def website_data(passages: list[dict]) -> dict:
-    schemes: dict[str, dict] = {}
-    for p in passages:
-        scheme = schemes.setdefault(
-            p["schemeId"],
-            {
-                "name": p["schemeName"],
-                "state": p["state"],
-                "url": p["url"],
-                "fetchedAt": p["fetchedAt"],
-                "passages": [],
-            },
-        )
-        scheme["passages"].append({"id": p["id"], "section": p["section"], "text": p["text"]})
-    return schemes
-
-
 if __name__ == "__main__":
     passages, target = load_passages(), DATA / "seed.sql"
     if "--public" in sys.argv:
         passages, target = public_only(passages), DATA / "seed-public.sql"
-        catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
-        states = {p["schemeId"]: p["state"] for p in passages}
-        cards = {scheme_id: {**card, "state": states[scheme_id]} for scheme_id, card in catalog.items()}
-        script = f"// Written by ingest/load.py from ingest/catalog.json.\nexport const SCHEMES = {json.dumps(cards, ensure_ascii=False, indent=1)};\n"
-        (WEBSITE_DATA.parent / "catalog.js").write_text(script, encoding="utf-8", newline="\n")
-        for scheme_id, scheme in website_data(passages).items():
-            page = json.dumps(scheme, ensure_ascii=False, indent=1) + "\n"
-            (WEBSITE_DATA / f"{scheme_id}.json").write_text(page, encoding="utf-8", newline="\n")
     target.write_text(seed_sql(passages), encoding="utf-8", newline="\n")
     print(f"{target.name}: {len(passages)} passages")

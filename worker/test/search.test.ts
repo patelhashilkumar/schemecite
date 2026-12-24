@@ -1,148 +1,88 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vitest";
-import { getPlatformProxy } from "wrangler";
-import app from "../src/index";
-import { DAILY_CAP } from "../src/quota";
-import { ftsQuery, merge, normalise, preferState } from "../src/search";
+import { merge } from "../../eval/passages";
+import { type Scheme, findSchemes, ftsQuery, normalise, preferState, search, statesNamed } from "../src/search";
+import { openDatabase } from "./database";
 
-let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
-let allowed = true;
+let database: Awaited<ReturnType<typeof openDatabase>>;
 let nearest: string[] | Error = [];
-const fakes = {
-  AI: { run: async () => ({ data: [[1, 0]] }) },
-  VECTORS: {
-    query: async () => {
-      if (nearest instanceof Error) throw nearest;
-      return { matches: nearest.map((id) => ({ id, score: 1 })) };
+let scores: { id: number; score: number }[] = [];
+const env = () =>
+  ({
+    ...database.proxy.env,
+    AI: { run: async (_: string, input: { text?: unknown }) => (input.text ? { data: [new Array(1024).fill(0.1)] } : { response: scores }) },
+    VECTORS: {
+      query: async (vector: number[]) => {
+        if (nearest instanceof Error) throw nearest;
+        expect(vector.length).toBe(900);
+        return { matches: nearest.map((id) => ({ id, score: 1 })) };
+      },
     },
-  },
-};
-const env = () => ({ ...proxy.env, ...fakes, VISITOR_LIMIT: { limit: async () => ({ success: allowed }) } }) as unknown as Env;
-
-const ask = (input: unknown) =>
-  app.request(
-    "/api/search",
-    { method: "POST", body: JSON.stringify({ input }), headers: { "Content-Type": "application/json" } },
-    env(),
-  );
+  }) as unknown as Env;
+const ids = (schemes: { id: string }[]) => schemes.map(({ id }) => id);
 
 beforeAll(async () => {
-  proxy = await getPlatformProxy<Env>({ remoteBindings: false });
+  database = await openDatabase();
 });
-beforeEach(async () => {
-  allowed = true;
+beforeEach(() => {
   nearest = [];
-  await proxy.env.DB.exec("DELETE FROM usage");
 });
-afterAll(async () => {
-  await proxy.env.DB.exec("DELETE FROM usage");
-  await proxy.dispose();
-});
+afterAll(() => database.proxy.dispose());
 
 describe("query clean-up", () => {
-  test("matches ingest/text.py: hidden joiner removed, local digits become 0-9", () => {
-    expect(normalise("છોડ્\u200cયાનું ૧૨૫૦ १८")).toBe("છોડ્યાનું 1250 18");
+  test("hidden joiner removed, digits of every script become 0-9", () => {
+    expect(normalise("છોડ્\u200cયાનું ૧૨૫૦ १८ ௧௮ ۱۸ ౧౮ ൧൮")).toBe("છોડ્યાનું 1250 18 18 18 18 18");
   });
 
   test("search operators typed by a visitor are only words", () => {
     expect(ftsQuery('pension" OR name:* NEAR(')).toBe('"pension" OR "OR" OR "name" OR "NEAR"');
-  });
-
-  test("nothing searchable gives an empty query", () => {
     expect(ftsQuery("?! ...")).toBe("");
   });
 });
 
-describe("merge", () => {
+describe("merge (search experiment)", () => {
   test("a passage high in both lists beats one that tops a single list", () => {
     // b: 1/62 + 1/61   a: 1/61 + 1/63   c: 1/62   d: 1/63
-    expect(merge([["a", "b", "d"], ["b", "c", "a"]]).map(({ id }) => id)).toEqual(["b", "a", "c", "d"]);
+    expect(ids(merge([["a", "b", "d"], ["b", "c", "a"]]))).toEqual(["b", "a", "c", "d"]);
     expect(merge([["a"], ["a"]])[0]!.score).toBeCloseTo(2 / 61);
   });
+});
 
-  test("an empty list changes nothing", () => {
-    expect(merge([[], ["x", "y"]]).map(({ id }) => id)).toEqual(["x", "y"]);
+describe("states", () => {
+  test.each([
+    ["widow pension in Gujarat", ["Gujarat"]],
+    ["ગુજરાતમાં વિધવા પેન્શન", ["Gujarat"]],
+    ["गुजरात में विधवा पेंशन", ["Gujarat"]],
+    ["money to buy a goat", []],
+    ["scholarship in goa?", ["Goa"]],
+    ["Punjab or Gujarat", ["Gujarat", "Punjab"]],
+  ])("%s → %j", (question, expected) => {
+    expect(statesNamed(question).sort()).toEqual(expected);
+  });
+
+  test("another state's scheme is never offered, and the own state shares the top with all-India schemes", () => {
+    const scheme = (id: string, ...states: string[]): Scheme => ({ id, name: id, states });
+    const list = [scheme("p", "Punjab"), scheme("i1", "All"), scheme("i2", "All"), scheme("g", "Gujarat", "Goa")];
+    expect(ids(preferState(list, ["Gujarat"]))).toEqual(["g", "i1", "i2"]);
+    expect(ids(preferState(list, []))).toEqual(["p", "i1", "i2", "g"]);
   });
 });
 
-describe("a state named in the question", () => {
-  const states = new Map([["p1", "Punjab"], ["c1", "Central"], ["g1", "Gujarat"], ["c2", "Central"]]);
-  const ids = [...states.keys()];
-
-  test.each(["widow pension in Gujarat", "ગુજરાતમાં વિધવા પેન્શન", "गुजरात में विधवा पेंशन"])("%s", (question) => {
-    expect(preferState(ids, states, question)).toEqual(["g1", "c1", "c2"]);
+describe("finding schemes", () => {
+  test("the state in the question beats the state chosen on the page", async () => {
+    nearest = ["ignwpsp", "ignwps", "gspsg"];
+    expect(ids(await findSchemes(env(), "widow pension in Gujarat", "Punjab"))).toEqual(["gspsg", "ignwps"]);
+    expect(ids(await findSchemes(env(), "widow pension", "Punjab"))).toEqual(["ignwpsp", "ignwps"]);
   });
 
-  test("no state named changes nothing", () => {
-    expect(preferState(ids, states, "widow pension")).toEqual(ids);
-  });
-});
-
-describe("POST /api/search", () => {
-  test("finds the right scheme with its link and date", async () => {
-    const body = await (await ask("widow pension Gujarat")).json<any>();
-    expect(body.results[0].passage).toMatchObject({
-      schemeId: "ganga-swarupa-pension",
-      lang: "en",
-      url: "https://www.myscheme.gov.in/schemes/gspsg",
-      fetchedAt: "2026-12-24",
-    });
-    expect(body.results.length).toBeLessThanOrEqual(5);
-  });
-
-  test("finds a Gujarati word", async () => {
-    const body = await (await ask("દીકરી")).json<any>();
-    expect(body.results[0].passage.schemeId).toBe("vahli-dikri");
-  });
-
-  test("finds passages that match by meaning and share no word with the question", async () => {
-    nearest = ["pm-kisan.en.benefits"];
-    const body = await (await ask("किसानों को पैसा")).json<any>();
-    expect(body.results.map((r: any) => r.passage.id)).toContain("pm-kisan.en.benefits");
-  });
-
-  test("word search still answers when meaning search is out of quota", async () => {
+  test("word search answers when meaning search is out of quota, also in Gujarati", async () => {
     nearest = new Error("quota used up");
-    const body = await (await ask("Ganga Swarupa pension")).json<any>();
-    expect(body.results[0].passage.schemeId).toBe("ganga-swarupa-pension");
+    expect(ids(await findSchemes(env(), "ગંગા પેન્શન"))[0]).toBe("gspsg");
   });
 
-  test("never answers a Gujarat question with a Punjab scheme", async () => {
-    nearest = ["ignwpsp.en.benefits", "ignwps.en.benefits", "ganga-swarupa-pension.en.benefits"];
-    const body = await (await ask("How much is the widow pension in Gujarat?")).json<any>();
-    expect(body.results[0].passage.schemeId).toBe("ganga-swarupa-pension");
-    expect(body.results.map((r: any) => r.passage.state)).not.toContain("Punjab");
+  test("passages come back best first", async () => {
+    nearest = ["gspsg", "ignwps", "pm-kisan"];
+    scores = [{ id: 0, score: 0.2 }, { id: 3, score: 0.9 }, { id: 1, score: 0.5 }];
+    const found = await search(env(), "who can get it", undefined, 2);
+    expect(ids(found)).toEqual(["ignwps.en.eligibility", "gspsg.en.eligibility"]);
   });
-
-  test("no match is an empty list, not an error", async () => {
-    const response = await ask("zzzqqq");
-    expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ results: [] });
-  });
-
-  test.each([[""], ["?!"], [42], [undefined], ["x".repeat(301)]])("refuses bad input %j", async (input) => {
-    const response = await ask(input);
-    expect(response.status).toBe(400);
-    expect(await response.json()).toHaveProperty("message");
-  });
-
-  test("a visitor over the limit is asked to wait", async () => {
-    allowed = false;
-    const response = await ask("pension");
-    expect(response.status).toBe(429);
-  });
-
-  test("the daily cap stops everyone and stops counting", async () => {
-    const today = new Date().toISOString().slice(0, 10);
-    await proxy.env.DB.prepare("INSERT INTO usage VALUES (?, ?)").bind(today, DAILY_CAP - 1).run();
-    expect((await ask("pension")).status).toBe(200);
-    const response = await ask("pension");
-    expect(response.status).toBe(503);
-    expect((await response.json<any>()).message).toContain("myscheme.gov.in");
-    expect(await proxy.env.DB.prepare("SELECT searches FROM usage").first("searches")).toBe(DAILY_CAP);
-  });
-});
-
-test("GET /health reads D1", async () => {
-  const response = await app.request("/health", {}, env());
-  expect(await response.json()).toEqual({ ok: true });
 });

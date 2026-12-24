@@ -9,7 +9,8 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { getPlatformProxy } from "wrangler";
-import { DEPTH, embed, keywordIds, merge, preferState } from "../worker/src/search.ts";
+import { DEPTH, keywordIds, merge, preferState } from "./passages.ts";
+import { embed } from "../worker/src/search.ts";
 
 const lines = (path: string) => readFileSync(path, "utf8").trim().split("\n").map((line) => JSON.parse(line));
 

@@ -1,12 +1,14 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vitest";
-import { getPlatformProxy } from "wrangler";
+import { readFileSync } from "node:fs";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import app from "../src/index";
+import { openDatabase } from "./database";
 import { NEURON_CAP, QUESTIONS_PER_DAY, RESERVED } from "../src/quota";
 
-let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
+let proxy: Awaited<ReturnType<typeof openDatabase>>["proxy"];
+let reset: () => Promise<void>;
 let replies: unknown[] = [];
 let modelCalls: string[] = [];
-const PENSION = "ganga-swarupa-pension.en.benefits";
+const PENSION = "gspsg.en.benefits";
 const GOOD = [
   { claims: [{ text: "Gujarat gives ₹1,250 a month.", sources: [1] }] },
   { verdicts: [{ claim: 1, supported: true }] },
@@ -16,10 +18,11 @@ const env = () =>
   ({
     ...proxy.env,
     VISITOR_LIMIT: { limit: async () => ({ success: true }) },
-    VECTORS: { query: async () => ({ matches: [{ id: PENSION, score: 1 }, { id: "ignwps.en.benefits", score: 0.9 }] }) },
+    PAGE_LIMIT: { limit: async () => ({ success: true }) },
+    VECTORS: { query: async () => ({ matches: [{ id: "gspsg", score: 1 }, { id: "ignwps", score: 0.9 }] }) },
     AI: {
       run: async (model: string, input: any) => {
-        if (model.includes("bge")) return { data: [[1, 0]] };
+        if (model.includes("bge")) return { data: [new Array(1024).fill(0.1)] };
         modelCalls.push(JSON.stringify(input));
         const reply = replies.shift();
         if (reply instanceof Error) throw reply;
@@ -36,21 +39,18 @@ const ask = async (body: object, ip = "1.1.1.1") => {
   );
   return { status: response.status, body: await response.json<any>() };
 };
-const clean = () => proxy.env.DB.batch(["usage", "spend", "visits", "answers"].map((t) => proxy.env.DB.prepare(`DELETE FROM ${t}`)));
 const spent = () => proxy.env.DB.prepare("SELECT neurons FROM spend").first("neurons");
 
 beforeAll(async () => {
-  proxy = await getPlatformProxy<Env>({ remoteBindings: false });
+  ({ proxy, reset } = await openDatabase());
 });
 beforeEach(async () => {
   replies = structuredClone(GOOD);
   modelCalls = [];
-  await clean();
+  await reset();
 });
-afterAll(async () => {
-  await clean();
-  await proxy.dispose();
-});
+afterEach(() => vi.unstubAllGlobals());
+afterAll(() => proxy.dispose());
 
 test("answers with numbered claims and the passages they came from", async () => {
   const { status, body } = await ask({ input: "How much is the widow pension?", lang: "en" });
@@ -61,7 +61,7 @@ test("answers with numbered claims and the passages they came from", async () =>
     claims: [{ text: "Gujarat gives ₹1,250 a month.", passageIds: [PENSION] }],
   });
   expect(body.passages.map((p: any) => p.id)).toEqual([PENSION]);
-  expect(body.passages[0].url).toContain("myscheme.gov.in");
+  expect(body.passages[0].url).toBe("https://www.myscheme.gov.in/schemes/gspsg");
   expect(await spent()).toBe(40);
 });
 
@@ -118,7 +118,7 @@ describe("limits", () => {
     const { status, body } = await ask({ input: "Ganga Swarupa pension", lang: "en" });
     expect(status).toBe(503);
     expect(body.reason).toBe("budget");
-    expect(body.passages[0].schemeId).toBe("ganga-swarupa-pension");
+    expect(body.passages[0].schemeId).toBe("gspsg");
     expect(modelCalls).toEqual([]);
   });
 
@@ -144,3 +144,38 @@ test.each([[{ input: "" }], [{ input: 5 }], [{ input: "x".repeat(301) }], [{ inp
     expect((await ask(body)).status).toBe(400);
   },
 );
+
+describe("GET /api/scheme", () => {
+  const get = (path: string) => app.request(`/api/scheme/${path}`, {}, env());
+  const fixture = JSON.parse(readFileSync("worker/test/fixtures/pmjjby.en.json", "utf8"));
+
+  test("a saved page is served without asking the government site", async () => {
+    vi.stubGlobal("fetch", () => Promise.reject(new Error("must not be called")));
+    expect(await (await get("gspsg?lang=gu")).json()).toMatchObject({ id: "gspsg", states: ["Gujarat"] });
+  });
+
+  test("a new page is read live, says who we are, and is then kept", async () => {
+    const asked: string[] = [];
+    vi.stubGlobal("fetch", async (url: string, options: RequestInit) => {
+      asked.push(url);
+      expect(new Headers(options.headers).get("User-Agent")).toContain("SchemeCite");
+      return Response.json({ data: url.includes("/documents") ? fixture.documents : url.includes("/faqs") ? fixture.faqs : fixture.scheme });
+    });
+    const page = await (await get("pmjjby?lang=en")).json<any>();
+    expect(page.passages.find((p: any) => p.id === "pmjjby.en.benefits").text).toContain("₹ 436/-");
+    expect(asked.length).toBe(3);
+    await get("pmjjby?lang=en");
+    expect(asked.length).toBe(3);
+  });
+
+  test("an old copy is shown when the government site is down", async () => {
+    await proxy.env.DB.prepare("UPDATE official SET day = '2020-01-01'").run();
+    vi.stubGlobal("fetch", async () => new Response("down", { status: 502 }));
+    expect((await get("gspsg?lang=en")).status).toBe(200);
+    expect((await get("pmjjby?lang=en")).status).toBe(503);
+  });
+
+  test.each(["nothing?lang=en", "gspsg?lang=xx", "gspsg", "..%2Fsecret?lang=en"])("%s is not found", async (path) => {
+    expect((await get(path)).status).toBe(404);
+  });
+});

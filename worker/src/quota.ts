@@ -1,24 +1,26 @@
 /**
  * Searches a day for all visitors together. Vectorize's free limit is 30 million dimensions a month:
- * 900 a day x 31 days x 1,024 dimensions is 28.6 million. Word search alone would allow far more.
+ * (900 a day x 31 days + 5,268 schemes) x 900 dimensions is 29.9 million.
  */
-export const DAILY_CAP = 900;
+export const SEARCHES_PER_DAY = 900;
+/** Pages read from myscheme.gov.in in a day, so that we are never a burden to it. Each is kept for a week. */
+export const OFFICIAL_PER_DAY = 3000;
 /** Questions a day for one visitor. A repeated question is answered from the cache and is not counted. */
 export const QUESTIONS_PER_DAY = 10;
 /** Neurons a day for this app. The account's free 10,000 are shared with my other live projects. */
 export const NEURON_CAP = 3500;
 /** Set aside before each question and corrected afterwards, so many questions at once cannot pass the cap. */
-export const RESERVED = 80;
+export const RESERVED = 100;
 
-/** Counts this search. False once today's cap is reached, and then nothing more is written. */
-export async function underDailyCap(db: D1Database): Promise<boolean> {
+/** Adds one to today's total. False once the cap is reached, and then nothing more is written. */
+export async function underCap(db: D1Database, kind: "search" | "official", cap: number): Promise<boolean> {
   const row = await db
     .prepare(
-      `INSERT INTO usage (day, searches) VALUES (date('now'), 1)
-       ON CONFLICT (day) DO UPDATE SET searches = searches + 1 WHERE searches < ?
-       RETURNING searches`,
+      `INSERT INTO counts (day, kind, n) VALUES (date('now'), ?, 1)
+       ON CONFLICT (day, kind) DO UPDATE SET n = n + 1 WHERE n < ?
+       RETURNING n`,
     )
-    .bind(DAILY_CAP)
+    .bind(kind, cap)
     .first();
   return row !== null;
 }

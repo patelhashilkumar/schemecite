@@ -1,6 +1,6 @@
-import type { Complete } from "./complete";
-import { LANGUAGES, type Language, type PageLanguage, SCRIPTS } from "./languages";
-import type { Passage } from "./search";
+import type { Complete } from "./complete.ts";
+import { LANGUAGES, type Language, type PageLanguage, SCRIPTS } from "./languages.ts";
+import type { Passage } from "./search.ts";
 
 export interface Claim {
   text: string;

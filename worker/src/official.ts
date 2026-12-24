@@ -1,6 +1,7 @@
-import type { PageLanguage } from "./languages";
-import type { Passage } from "./search";
-import { numbers } from "./verify";
+import type { PageLanguage } from "./languages.ts";
+import { OFFICIAL_PER_DAY, underCap } from "./quota.ts";
+import type { Passage } from "./search.ts";
+import { numbers } from "./verify.ts";
 
 /** What the three official replies for one scheme hold in one language. */
 export interface Reply {
@@ -207,6 +208,7 @@ export async function loadOfficial(db: D1Database, id: string, lang: PageLanguag
   const copy = await saved(db, id, lang);
   if (copy?.fresh) return copy.official;
   try {
+    if (!(await underCap(db, "official", OFFICIAL_PER_DAY))) throw new Error("daily cap for official pages reached");
     const [english, reply] = await Promise.all([
       lang === "en" ? null : loadOfficial(db, id, "en"),
       fetchReply(id, lang),
