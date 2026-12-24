@@ -6,7 +6,7 @@ Every Indian central and state government scheme, in 13 languages, with the offi
 
 ![SchemeCite: choose a language, a state and a need](docs/screenshot.png)
 
-**Status, 24 December 2026:** the site is live with every scheme on the official site. The search in step 2 below is newer than the one on the live site and goes live with the next deploy. Answer quality is not measured yet.
+**Status, 24 December 2026:** the site is live with every scheme on the official site. Answer quality was measured on a small set of questions and nobody has checked the answers by hand yet.
 
 This is a student project, not an official service. Check the linked scheme page before you apply.
 
@@ -52,8 +52,7 @@ The site rewrites Hindi in English letters to Hindi script before searching.
 
 - **Hindi typed in English letters** was found only 5 times in 10 by meaning search. The site now rewrites it to Hindi
   script first, but that step is not measured yet.
-- **"Which party gives the best schemes?"** and other questions that no official page answers must be refused. How often
-  that works is not measured yet.
+- **"Which party gives the best schemes?"** and other questions that no official page answers must be refused.
 - **The page text in ten of the languages** has not been read by a native speaker.
 
 ## How an answer is made

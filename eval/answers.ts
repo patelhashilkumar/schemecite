@@ -4,14 +4,15 @@
  *   npm run eval:answers
  *
  * 36 questions with a known answer and all 27 trick questions, in English, Hindi and Gujarati. About 50 Neurons each,
- * so answers are kept in results/answers.json and only missing ones are asked again. Also writes public/examples.json.
+ * so answers are kept in results/answers.json and only missing ones are asked again. Also writes the ones not known to be
+ * wrong to public/examples.json.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { getPlatformProxy } from "wrangler";
 import { ask } from "../worker/src/ask.ts";
 import { LANGUAGES, type PageLanguage } from "../worker/src/languages.ts";
 import { hidePersonal } from "../worker/src/privacy.ts";
-import { type SavedAnswer, median, readQuestions, score } from "./shared.ts";
+import { type SavedAnswer, isRight, median, readQuestions, score } from "./shared.ts";
 
 /** Twelve facts, one per kind of question; the first ten are also the saved examples on the site. */
 const FACTS = [
@@ -55,7 +56,7 @@ const examples = Object.fromEntries(
     lang,
     FACTS.slice(0, 10).flatMap((fact) => {
       const row = saved.find((r) => r.id === `${fact}.${lang}`);
-      return row && !row.answer.refused ? [{ input: row.question, ...row.answer }] : [];
+      return row && !row.answer.refused && isRight(row) !== false ? [{ input: row.question, ...row.answer }] : [];
     }),
   ]),
 );
