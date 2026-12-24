@@ -11,6 +11,8 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "schemecite", "database_id": "e8405811-271b-4554-a459-a1ba361c7026" }
   ],
+  // MODEL_PROVIDER "groq" is the backup; it needs a Groq model name here and the GROQ_API_KEY secret.
+  "vars": { "MODEL_PROVIDER": "workers-ai", "MODEL": "@cf/google/gemma-4-26b-a4b-it" },
   "ai": { "binding": "AI", "remote": true },
   "vectorize": [{ "binding": "VECTORS", "index_name": "schemecite", "remote": true }],
   // Per visitor, per Cloudflare location. The daily cap for everyone is in worker/src/quota.ts.

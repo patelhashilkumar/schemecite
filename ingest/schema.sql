@@ -26,3 +26,14 @@ CREATE VIRTUAL TABLE passages_fts USING fts5(
 
 -- One row per day, for the daily search cap. Kept when passages are reloaded.
 CREATE TABLE IF NOT EXISTS usage (day TEXT PRIMARY KEY, searches INTEGER NOT NULL);
+
+-- Neurons (Workers AI's unit) spent each day. salt makes the visitor codes below useless after the day ends.
+CREATE TABLE IF NOT EXISTS spend (day TEXT PRIMARY KEY, neurons REAL NOT NULL, salt TEXT NOT NULL);
+
+-- Questions asked per visitor per day. visitor is a salted hash, never an address. Old days are deleted.
+CREATE TABLE IF NOT EXISTS visits (day TEXT NOT NULL, visitor TEXT NOT NULL, asked INTEGER NOT NULL, PRIMARY KEY (day, visitor));
+
+-- Answers already paid for. key is a hash of the question, so the question itself is never stored.
+-- Emptied when passages are reloaded, because the answers quote them.
+DROP TABLE IF EXISTS answers;
+CREATE TABLE answers (key TEXT PRIMARY KEY, body TEXT NOT NULL);
