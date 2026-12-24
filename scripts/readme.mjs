@@ -10,7 +10,7 @@ const out = [];
 out.push("| Measure | English | Hindi | Gujarati |", "| --- | --- | --- | --- |");
 const s = answers?.summary.languages;
 const f = schemes?.fresh;
-out.push(row(`Right scheme among the four read, out of ${schemes?.total.toLocaleString("en-IN")} (fresh questions)`, ...three.map((l) => of(f?.rightSchemeInTop4.meaning[l], f?.asked[l]))));
+out.push(row(`Right scheme among the four read, out of all schemes (fresh questions)`, ...three.map((l) => of(f?.rightSchemeInTop4.meaning[l], f?.asked[l]))));
 out.push(row("Right passage in the first five, 97 schemes (fresh questions)", ...three.map((l) => of(fresh?.top5.vector[l], fresh?.asked[l]))));
 out.push(row("Answer has the right number", ...three.map((l) => of(s?.[l].rightNumber, s?.[l].ofNumberQuestions))));
 out.push(row("Trick questions refused", ...three.map((l) => of(s?.[l].trickRefused, s?.[l].ofTrick))));

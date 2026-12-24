@@ -6,6 +6,8 @@ Every Indian central and state government scheme, in 13 languages, with the offi
 
 ![SchemeCite: choose a language, a state and a need](docs/screenshot.png)
 
+**Status, 24 December 2026:** the live site still shows an earlier version with 7 schemes. The version described here goes live next.
+
 This is a student project, not an official service. Check the linked scheme page before you apply.
 
 ## What it does
@@ -23,7 +25,7 @@ read live and each copy is kept for a week, so a page still opens when the gover
 <!-- results: written by `npm run readme` from results/*.json -->
 | Measure | English | Hindi | Gujarati |
 | --- | --- | --- | --- |
-| Right scheme among the four read, out of undefined (fresh questions) | not measured | not measured | not measured |
+| Right scheme among the four read, out of all schemes (fresh questions) | not measured | not measured | not measured |
 | Right passage in the first five, 97 schemes (fresh questions) | 20 of 20 | 20 of 20 | 19 of 20 |
 | Answer has the right number | not measured | not measured | not measured |
 | Trick questions refused | not measured | not measured | not measured |
