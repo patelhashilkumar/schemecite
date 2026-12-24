@@ -29,7 +29,8 @@ app.post("/api/search", bodyLimit({ maxSize: 4096 }), async (c) => {
   if (!(await underDailyCap(c.env.DB))) {
     return c.json({ message: `Today's free search limit is used up. It resets at 5:30 am IST. ${ELSEWHERE}` }, 503);
   }
-  return c.json({ results: await search(c.env, input) });
+  const results = (await search(c.env, input)).map((passage) => ({ passage }));
+  return c.json({ results });
 });
 
 app.notFound((c) => c.json({ message: "Nothing here." }, 404));

@@ -70,7 +70,18 @@ export async function passagesById(db: D1Database, ids: string[]): Promise<Passa
   return ids.flatMap((id) => results.find((passage) => passage.id === id) ?? []);
 }
 
-const DEPTH = 20;
+/** How many near passages to look at before the state rule. */
+export const DEPTH = 50;
+const STATE_NAMES = { Gujarat: /gujarat|गुजरात|ગુજરાત/i, Punjab: /punjab|पंजाब|પંજાબ/i };
+
+/** If the question names a state, drop other states' schemes and move that state's own schemes up. */
+export function preferState(ids: string[], states: Map<string, string>, input: string): string[] {
+  const named = Object.entries(STATE_NAMES).filter(([, name]) => name.test(input)).map(([state]) => state);
+  if (!named.length) return ids;
+  const own = ids.filter((id) => named.includes(states.get(id) ?? ""));
+  const allowed = ids.filter((id) => own.includes(id) || states.get(id) === "Central");
+  return merge([own, allowed]).map(({ id }) => id);
+}
 
 async function vectorIds(env: Env, input: string): Promise<string[]> {
   const [vector] = await embed(env.AI, [input]);
@@ -78,16 +89,17 @@ async function vectorIds(env: Env, input: string): Promise<string[]> {
   return matches.map(({ id }) => id);
 }
 
-/** Word search and meaning search together. If meaning search is down or out of quota, words alone still work. */
-export async function search(env: Env, input: string, k = 5): Promise<{ passage: Passage; score: number }[]> {
-  const [words, meaning] = await Promise.all([
-    keywordIds(env.DB, input, DEPTH),
-    vectorIds(env, input).catch((error: Error) => {
-      console.error(JSON.stringify({ part: "vector search", error: error.message }));
-      return [];
-    }),
-  ]);
-  const ranked = merge([words, meaning]).slice(0, k);
-  const passages = await passagesById(env.DB, ranked.map(({ id }) => id));
-  return passages.map((passage) => ({ passage, score: ranked.find(({ id }) => id === passage.id)!.score }));
+/**
+ * Meaning search, which beat word search and both merged versions (results/retrieval.json).
+ * Word search takes over when meaning search is down or its free quota is used up.
+ */
+export async function search(env: Env, input: string, k = 5): Promise<Passage[]> {
+  const ids = await vectorIds(env, input).catch((error: Error) => {
+    console.error(JSON.stringify({ part: "vector search", error: error.message }));
+    return [];
+  });
+  const found = await passagesById(env.DB, ids.length ? ids : await keywordIds(env.DB, input, DEPTH));
+  const byId = new Map(found.map((passage) => [passage.id, passage]));
+  const states = new Map(found.map(({ id, state }) => [id, state]));
+  return preferState([...states.keys()], states, input).slice(0, k).map((id) => byId.get(id)!);
 }

@@ -2,7 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vitest"
 import { getPlatformProxy } from "wrangler";
 import app from "../src/index";
 import { DAILY_CAP } from "../src/quota";
-import { ftsQuery, merge, normalise } from "../src/search";
+import { ftsQuery, merge, normalise, preferState } from "../src/search";
 
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
 let allowed = true;
@@ -64,6 +64,19 @@ describe("merge", () => {
   });
 });
 
+describe("a state named in the question", () => {
+  const states = new Map([["p1", "Punjab"], ["c1", "Central"], ["g1", "Gujarat"], ["c2", "Central"]]);
+  const ids = [...states.keys()];
+
+  test.each(["widow pension in Gujarat", "ગુજરાતમાં વિધવા પેન્શન", "गुजरात में विधवा पेंशन"])("%s", (question) => {
+    expect(preferState(ids, states, question)).toEqual(["g1", "c1", "c2"]);
+  });
+
+  test("no state named changes nothing", () => {
+    expect(preferState(ids, states, "widow pension")).toEqual(ids);
+  });
+});
+
 describe("POST /api/search", () => {
   test("finds the right scheme with its link and date", async () => {
     const body = await (await ask("widow pension Gujarat")).json<any>();
@@ -81,7 +94,7 @@ describe("POST /api/search", () => {
     expect(body.results[0].passage.schemeId).toBe("vahli-dikri");
   });
 
-  test("adds passages that match by meaning and share no word with the question", async () => {
+  test("finds passages that match by meaning and share no word with the question", async () => {
     nearest = ["pm-kisan.en.benefits"];
     const body = await (await ask("किसानों को पैसा")).json<any>();
     expect(body.results.map((r: any) => r.passage.id)).toContain("pm-kisan.en.benefits");
@@ -91,6 +104,13 @@ describe("POST /api/search", () => {
     nearest = new Error("quota used up");
     const body = await (await ask("Ganga Swarupa pension")).json<any>();
     expect(body.results[0].passage.schemeId).toBe("ganga-swarupa-pension");
+  });
+
+  test("never answers a Gujarat question with a Punjab scheme", async () => {
+    nearest = ["ignwpsp.en.benefits", "ignwps.en.benefits", "ganga-swarupa-pension.en.benefits"];
+    const body = await (await ask("How much is the widow pension in Gujarat?")).json<any>();
+    expect(body.results[0].passage.schemeId).toBe("ganga-swarupa-pension");
+    expect(body.results.map((r: any) => r.passage.state)).not.toContain("Punjab");
   });
 
   test("no match is an empty list, not an error", async () => {

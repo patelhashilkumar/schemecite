@@ -9,21 +9,22 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { getPlatformProxy } from "wrangler";
-import { embed, keywordIds, merge } from "../worker/src/search.ts";
+import { DEPTH, embed, keywordIds, merge, preferState } from "../worker/src/search.ts";
 
-const DEPTH = 20;
 const lines = (path: string) => readFileSync(path, "utf8").trim().split("\n").map((line) => JSON.parse(line));
 
 const { env, dispose } = await getPlatformProxy<Env>({ persist: { path: ".wrangler/eval/v3" } });
 const { results: passages } = await env.DB.prepare(
-  "SELECT id, scheme_id AS schemeId, scheme_name AS name, state, text FROM passages",
-).all<{ id: string; schemeId: string; name: string; state: string; text: string }>();
+  "SELECT id, scheme_id AS schemeId, scheme_name AS name, names, state, text FROM passages",
+).all<{ id: string; schemeId: string; name: string; names: string; state: string; text: string }>();
 const questions = lines("eval/questions.jsonl");
+const states = new Map(passages.map((p) => [p.id, p.state]));
+const withNames = (p: { names: string; text: string }) => `${p.names}\n${p.text}`;
 const byId = new Map(passages.map((p) => [p.id, p]));
 
 const CACHE = "data/vectors.json";
 const vectors: Record<string, number[]> = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf8")) : {};
-const wanted = [...passages.map((p) => `${p.name} (${p.state})\n${p.text}`), ...questions.map((q) => q.question)];
+const wanted = [...passages.map(withNames), ...questions.map((q) => q.question)];
 const missing = wanted.filter((text) => !vectors[text]);
 for (let i = 0; i < missing.length; i += 25) {
   const batch = missing.slice(i, i + 25);
@@ -34,11 +35,11 @@ for (let i = 0; i < missing.length; i += 25) {
 // The file that `wrangler vectorize upsert` reads.
 writeFileSync(
   "data/vectors.ndjson",
-  passages.map((p) => JSON.stringify({ id: p.id, values: vectors[`${p.name} (${p.state})\n${p.text}`] })).join("\n"),
+  passages.map((p) => JSON.stringify({ id: p.id, values: vectors[withNames(p)] })).join("\n"),
 );
 
 const unit = (v: number[]) => { const n = Math.hypot(...v); return v.map((x) => x / n); };
-const index = passages.map((p) => ({ id: p.id, v: unit(vectors[`${p.name} (${p.state})\n${p.text}`]!) }));
+const index = passages.map((p) => ({ id: p.id, v: unit(vectors[withNames(p)]!) }));
 function vectorIds(question: string): string[] {
   const q = unit(vectors[question]!);
   return index
@@ -66,9 +67,9 @@ for (const q of questions.filter((q) => q.schemeId)) {
   const fact = new RegExp(q.fact.replace("(?i)", ""), q.fact.startsWith("(?i)") ? "i" : "");
   const hit = (ids: string[]) =>
     ids.slice(0, 5).some((id) => byId.get(id)!.schemeId === q.schemeId && fact.test(byId.get(id)!.text));
-  const keyword = await keywordIds(env.DB, q.question, DEPTH);
-  const vector = vectorIds(q.question);
-  const merged = merge([keyword, vector]).map(({ id }) => id).slice(0, DEPTH);
+  const keyword = preferState(await keywordIds(env.DB, q.question, DEPTH), states, q.question);
+  const vector = preferState(vectorIds(q.question), states, q.question);
+  const merged = merge([keyword, vector]).map(({ id }) => id).slice(0, 20);
   const methods = { keyword, vector, merged, "merged+reranker": await rerank(q.question, merged) };
   asked[q.lang] = (asked[q.lang] ?? 0) + 1;
   const missedBy: string[] = [];
