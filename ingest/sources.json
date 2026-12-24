@@ -1,0 +1,119 @@
+[
+  {
+    "file": "raw/pm-kisan.html",
+    "format": "myscheme",
+    "schemeId": "pm-kisan",
+    "schemeName": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pm-kisan",
+    "fetchedAt": "2026-12-24"
+  },
+  {
+    "file": "raw/pmsby.html",
+    "format": "myscheme",
+    "schemeId": "pmsby",
+    "schemeName": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmsby",
+    "fetchedAt": "2026-12-24"
+  },
+  {
+    "file": "ocr/pmsby-hi.txt",
+    "format": "rules",
+    "schemeId": "pmsby",
+    "schemeName": "प्रधान मंत्री सुरक्षा बीमा योजना",
+    "lang": "hi",
+    "url": "https://jansuraksha.gov.in/Files/PMSBY/Hindi/Rules.pdf",
+    "fetchedAt": "2026-12-24"
+  },
+  {
+    "file": "raw/pmjjby.html",
+    "format": "myscheme",
+    "schemeId": "pmjjby",
+    "schemeName": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmjjby",
+    "fetchedAt": "2026-12-24"
+  },
+  {
+    "file": "ocr/pmjjby-hi.txt",
+    "format": "rules",
+    "schemeId": "pmjjby",
+    "schemeName": "प्रधान मंत्री जीवन ज्योति बीमा योजना",
+    "lang": "hi",
+    "url": "https://jansuraksha.gov.in/Files/PMJJBY/Hindi/Rules.pdf",
+    "fetchedAt": "2026-12-24"
+  },
+  {
+    "file": "raw/apy.html",
+    "format": "myscheme",
+    "schemeId": "apy",
+    "schemeName": "Atal Pension Yojana (APY)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/apy",
+    "fetchedAt": "2026-12-24"
+  },
+  {
+    "file": "raw/pmuy.html",
+    "format": "myscheme",
+    "schemeId": "pmuy",
+    "schemeName": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/pmuy",
+    "fetchedAt": "2026-12-24"
+  },
+  {
+    "file": "raw/mysy.html",
+    "format": "myscheme",
+    "schemeId": "mysy",
+    "schemeName": "Mukhyamantri Yuva Swavalamban Yojana (MYSY)",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/mysy",
+    "fetchedAt": "2026-12-24"
+  },
+  {
+    "file": "raw/gspsg.html",
+    "format": "myscheme",
+    "schemeId": "ganga-swarupa-pension",
+    "schemeName": "Ganga Swarupa Pension Scheme",
+    "lang": "en",
+    "url": "https://www.myscheme.gov.in/schemes/gspsg",
+    "fetchedAt": "2026-12-24"
+  },
+  {
+    "file": "raw/wcd-231.html",
+    "format": "department-table",
+    "schemeId": "ganga-swarupa-pension",
+    "schemeName": "ગંગા સ્વરૂપા બહેનોને આર્થિક સહાય યોજના",
+    "lang": "gu",
+    "url": "https://wcd.gujarat.gov.in/initiativedetails?id=231",
+    "fetchedAt": "2026-12-24"
+  },
+  {
+    "file": "raw/wcd-328.html",
+    "format": "department-table",
+    "schemeId": "vahli-dikri",
+    "schemeName": "વ્હાલી દીકરી યોજના",
+    "lang": "gu",
+    "url": "https://wcd.gujarat.gov.in/initiativedetails?id=328",
+    "fetchedAt": "2026-12-24"
+  },
+  {
+    "file": "raw/wcd-234.html",
+    "format": "department-table",
+    "schemeId": "ganga-swarupa-remarriage",
+    "schemeName": "ગંગા સ્વરૂપા પુન:લગ્ન આર્થિક સહાય યોજના",
+    "lang": "gu",
+    "url": "https://wcd.gujarat.gov.in/initiativedetails?id=234",
+    "fetchedAt": "2026-12-24"
+  },
+  {
+    "file": "raw/wcd-233.html",
+    "format": "department-table",
+    "schemeId": "mahila-swavlamban",
+    "schemeName": "મહિલા સ્વાવલંબન યોજના",
+    "lang": "gu",
+    "url": "https://wcd.gujarat.gov.in/initiativedetails?id=233",
+    "fetchedAt": "2026-12-24"
+  }
+]

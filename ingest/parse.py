@@ -96,7 +96,9 @@ def parse_myscheme(html: str) -> list[Part]:
     parts: list[Part] = []
     for block_id, section in MYSCHEME_SECTIONS.items():
         if block := page.find(id=block_id):
-            parts += split_long((block_id, section, block_text(block)))
+            text = block_text(block)
+            if "\n" in text:  # only a heading means the site left this section blank
+                parts += split_long((block_id, section, text))
     if faqs := page.find(id="faqs"):
         questions = {block_text(p) for p in faqs.find_all("p")}
         answers: list[list[str]] = []
@@ -113,7 +115,7 @@ def parse_myscheme(html: str) -> list[Part]:
 def parse_department_table(html: str) -> list[Part]:
     sections: dict[str, list[str]] = {}
     for row in BeautifulSoup(html, "html.parser").find_all("tr"):
-        cells = [" ".join(cell.get_text(" ").split()) for cell in row.find_all("td")]
+        cells = [" ".join(block_text(cell).split()) for cell in row.find_all("td")]
         if len(cells) != 2 or not cells[0] or cells[1] in ("", "-"):
             continue  # the scheme's name, or a row the department left empty
         label = cells[0].rstrip("ઃ: ")

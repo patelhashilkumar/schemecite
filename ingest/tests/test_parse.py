@@ -85,3 +85,13 @@ def test_hindi_rules():
         ("benefits", "benefits", "5. लाभः रु. 2 लाख देय है।"),
         ("eligibility", "eligibility", "7. पात्रता की शर्ते :\nक) 18 वर्ष\nख) 50 वर्ष"),
     ]
+
+
+def test_section_left_blank_by_the_site_is_skipped():
+    # Real case: "Documents Required" is empty for PMSBY and PMJJBY.
+    assert parse_myscheme('<div id="documents-required"><h3>Documents Required</h3><div> \ufeff<br/></div></div>') == []
+
+
+def test_number_broken_across_tags_is_not_given_extra_spaces():
+    page = "<table><tr><td>મળતી સહાય</td><td><p>રૂ.<span>૫૦</span><span>,</span><span>૦૦૦</span></p><p>રોકડ</p></td></tr></table>"
+    assert parse_department_table(page) == [("benefits", "benefits", "મળતી સહાય: રૂ.૫૦,૦૦૦ રોકડ")]
