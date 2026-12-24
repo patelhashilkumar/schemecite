@@ -6,7 +6,7 @@ Every Indian central and state government scheme, in 13 languages, with the offi
 
 ![SchemeCite: choose a language, a state and a need](docs/screenshot.png)
 
-**Status, 24 December 2026:** the live site still shows an earlier version with 7 schemes. The version described here goes live next.
+**Status, 24 December 2026:** the version described here is live, with every scheme on the official site. Answer quality is not measured yet, and the search among all schemes has only been tried in part.
 
 This is a student project, not an official service. Check the linked scheme page before you apply.
 
