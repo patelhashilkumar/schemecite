@@ -1,10 +1,10 @@
 # Research notes, 24 December 2026
 
-What was checked, and where the project moved away from PLAN.md.
+What was checked, and where the project moved away from the first plan.
 
 ## Changes to the plan
 
-| PLAN.md says | What I found | What we do |
+| First plan | What I found | What we do |
 | --- | --- | --- |
 | About 100 schemes, chosen by hand | The search page of myScheme loads its whole list, 5,268 schemes with states and tags, in 53 requests per language | All of them, by state. `npm run lists` |
 | Sources give English, Hindi and Gujarati | **My first finding was wrong.** Opening `/hi/schemes/…` directly shows English paragraphs, so I reported that no Hindi exists. Changing the language on the page loads a full translation, in 14 languages besides English | Official text in 13 languages, read live |

@@ -99,8 +99,7 @@ Search and answers need a Cloudflare account, because the models run there. The 
 | `npm run eval:retrieval` | The first search experiment, four methods on 97 schemes | about 500 |
 | `npm run readme` | Writes the tables above from `results/` | 0 |
 
-`PLAN.md` is the plan this followed and [docs/research.md](docs/research.md) has the sources, their terms and what
-changed from the plan.
+[docs/research.md](docs/research.md) has the sources, their terms and what changed along the way.
 
 ## Credits
 

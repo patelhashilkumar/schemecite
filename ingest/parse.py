@@ -15,7 +15,7 @@ DATA = Path(__file__).parents[1] / "data"
 SOURCES = Path(__file__).parent / "sources.json"
 PASSAGES = DATA / "passages.jsonl"
 
-# Five passages go to the answer model. Longer ones would break the Neuron budget in PLAN.md.
+# Five passages go to the answer model. Longer ones would break the daily Neuron budget.
 LIMIT = 1500
 
 # (name inside the passage id, section, text)
