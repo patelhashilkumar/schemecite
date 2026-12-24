@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { loadOfficial } from "../src/official";
 import { merge } from "../../eval/passages";
-import { alternate, findSchemes, ftsQuery, mergeRanks, normalise, search, statesNamed, vectorId } from "../src/search";
+import { alternate, atMostEach, findSchemes, ftsQuery, mergeRanks, normalise, search, statesNamed, vectorId } from "../src/search";
 import { LONG_ID, openDatabase } from "./database";
 
 let database: Awaited<ReturnType<typeof openDatabase>>;
@@ -125,6 +125,11 @@ describe("finding schemes", () => {
     expect((await search(env(), "?", undefined, 5)).map(({ schemeId }) => schemeId)).toEqual(["ignwps", "ignwps", "gspsg", "gspsg", "ignwpsp"]);
     // With a state, the best passage simply comes first.
     expect((await search(env(), "?", "Gujarat", 3)).length).toBe(3);
+  });
+
+  test("one scheme cannot fill the answer: at most three passages each", () => {
+    const list = ["a", "a", "a", "a", "b", "a", "c"].map((schemeId, i) => ({ schemeId, i }));
+    expect(atMostEach(list, 3).map(({ i }) => i)).toEqual([0, 1, 2, 4, 6]);
   });
 
   test("passages come back best first", async () => {

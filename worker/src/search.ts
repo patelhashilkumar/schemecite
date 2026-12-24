@@ -167,6 +167,17 @@ export async function findSchemes(
   return (wanted.length ? alternate(own, india) : alternate(india, own)).map((id) => all.get(id)!);
 }
 
+/** Keeps the order, but no more than n passages of one scheme. */
+export function atMostEach<T extends { schemeId: string }>(passages: T[], n: number): T[] {
+  const seen = new Map<string, number>();
+  return passages.filter(({ schemeId }) => {
+    seen.set(schemeId, (seen.get(schemeId) ?? 0) + 1);
+    return seen.get(schemeId)! <= n;
+  });
+}
+
+/** One scheme with many close passages would otherwise push out the right one. */
+const PER_SCHEME = 3;
 /** Passages of state schemes among those answered from, when nobody said which state. */
 const FROM_STATES = 3;
 
@@ -187,11 +198,12 @@ export async function search(env: Env, input: string, state?: string, k = 8): Pr
   const passages = pages.flatMap((page) => page?.passages ?? []).slice(0, MAX_CONTEXTS);
   const india = new Set(schemes.filter(({ states }) => states.includes("All")).map(({ id }) => id));
   const known = state || statesNamed(input).length;
-  const choose = (sorted: Passage[]) => {
+  const choose = (all: Passage[]) => {
+    const sorted = atMostEach(all, PER_SCHEME);
     if (known) return sorted.slice(0, k);
     const own = sorted.filter(({ schemeId }) => !india.has(schemeId));
-    const all = sorted.filter(({ schemeId }) => india.has(schemeId)).slice(0, k - Math.min(own.length, FROM_STATES));
-    return [...all, ...own.slice(0, FROM_STATES)];
+    const national = sorted.filter(({ schemeId }) => india.has(schemeId)).slice(0, k - Math.min(own.length, FROM_STATES));
+    return [...national, ...own.slice(0, FROM_STATES)];
   };
   if (passages.length <= k) return choose(passages);
   const contexts = passages.map(({ schemeName, state, text }) => ({ text: `${schemeName} (${state})\n${text}` }));
