@@ -1,0 +1,160 @@
+{"id": "kisan-amount.en", "lang": "en", "question": "How much money do farmers get every year from PM-KISAN?", "schemeId": "pm-kisan", "fact": "6000 per annum"}
+{"id": "kisan-amount.hi", "lang": "hi", "question": "पीएम किसान में किसानों को साल में कितने पैसे मिलते हैं?", "schemeId": "pm-kisan", "fact": "6000 per annum"}
+{"id": "kisan-amount.gu", "lang": "gu", "question": "પીએમ કિસાનમાં ખેડૂતોને વર્ષે કેટલા રૂપિયા મળે છે?", "schemeId": "pm-kisan", "fact": "6000 per annum"}
+{"id": "kisan-tax.en", "lang": "en", "question": "My father pays income tax. Can he still get PM-KISAN money?", "schemeId": "pm-kisan", "fact": "(?i)income tax"}
+{"id": "kisan-tax.hi", "lang": "hi", "question": "मेरे पिता इनकम टैक्स भरते हैं। क्या उन्हें पीएम किसान का पैसा मिल सकता है?", "schemeId": "pm-kisan", "fact": "(?i)income tax"}
+{"id": "kisan-tax.gu", "lang": "gu", "question": "મારા પિતા ઇન્કમ ટેક્સ ભરે છે. શું તેમને પીએમ કિસાનના પૈસા મળી શકે?", "schemeId": "pm-kisan", "fact": "(?i)income tax"}
+{"id": "crop-premium.en", "lang": "en", "question": "What share of the crop insurance premium does a farmer pay for rabi crops?", "schemeId": "pmfby", "fact": "(?i)1\\.5%"}
+{"id": "crop-premium.hi", "lang": "hi", "question": "रबी की फसल के बीमा में किसान को कितना प्रतिशत प्रीमियम देना होता है?", "schemeId": "pmfby", "fact": "(?i)1\\.5%"}
+{"id": "crop-premium.gu", "lang": "gu", "question": "રવી પાકના વીમામાં ખેડૂતે કેટલા ટકા પ્રીમિયમ ભરવું પડે?", "schemeId": "pmfby", "fact": "(?i)1\\.5%"}
+{"id": "kcc-tenant.en", "lang": "en", "question": "I farm on rented land. Can I get a Kisan Credit Card?", "schemeId": "kcc", "fact": "(?i)tenant farmers"}
+{"id": "kcc-tenant.hi", "lang": "hi", "question": "मैं किराए की ज़मीन पर खेती करता हूँ। क्या मुझे किसान क्रेडिट कार्ड मिल सकता है?", "schemeId": "kcc", "fact": "(?i)tenant farmers"}
+{"id": "kcc-tenant.gu", "lang": "gu", "question": "હું ભાડાની જમીન પર ખેતી કરું છું. શું મને કિસાન ક્રેડિટ કાર્ડ મળી શકે?", "schemeId": "kcc", "fact": "(?i)tenant farmers"}
+{"id": "kusum-share.en", "lang": "en", "question": "What part of a solar pump's cost must the farmer pay under PM-KUSUM?", "schemeId": "pm-kusum", "fact": "(?i)10% of the total cost"}
+{"id": "kusum-share.hi", "lang": "hi", "question": "पीएम कुसुम में सोलर पंप की लागत का कितना हिस्सा किसान को देना पड़ता है?", "schemeId": "pm-kusum", "fact": "(?i)10% of the total cost"}
+{"id": "kusum-share.gu", "lang": "gu", "question": "પીએમ કુસુમમાં સોલાર પંપના ખર્ચનો કેટલો ભાગ ખેડૂતે ચૂકવવો પડે?", "schemeId": "pm-kusum", "fact": "(?i)10% of the total cost"}
+{"id": "house-village.en", "lang": "en", "question": "How much help does the government give to build a house in a village on plain land?", "schemeId": "pmay-g", "fact": "1,20,000"}
+{"id": "house-village.hi", "lang": "hi", "question": "गाँव में मैदानी इलाके में घर बनाने के लिए सरकार कितनी मदद देती है?", "schemeId": "pmay-g", "fact": "1,20,000"}
+{"id": "house-village.gu", "lang": "gu", "question": "ગામડામાં મેદાની વિસ્તારમાં ઘર બનાવવા સરકાર કેટલી સહાય આપે છે?", "schemeId": "pmay-g", "fact": "1,20,000"}
+{"id": "house-city-income.en", "lang": "en", "question": "What is the income limit for the poorest group in the city housing scheme?", "schemeId": "pmay-u", "fact": "3,00,000"}
+{"id": "house-city-income.hi", "lang": "hi", "question": "शहरी आवास योजना में सबसे गरीब वर्ग (EWS) के लिए आय सीमा कितनी है?", "schemeId": "pmay-u", "fact": "3,00,000"}
+{"id": "house-city-income.gu", "lang": "gu", "question": "શહેરી આવાસ યોજનામાં સૌથી ગરીબ વર્ગ (EWS) માટે આવક મર્યાદા કેટલી છે?", "schemeId": "pmay-u", "fact": "3,00,000"}
+{"id": "mudra-shishu.en", "lang": "en", "question": "What is the biggest loan in the smallest Mudra category?", "schemeId": "pmmy", "fact": "50,000"}
+{"id": "mudra-shishu.hi", "lang": "hi", "question": "मुद्रा योजना की सबसे छोटी श्रेणी शिशु में कितना लोन मिलता है?", "schemeId": "pmmy", "fact": "50,000"}
+{"id": "mudra-shishu.gu", "lang": "gu", "question": "મુદ્રા યોજનાની સૌથી નાની શ્રેણી શિશુમાં કેટલી લોન મળે?", "schemeId": "pmmy", "fact": "50,000"}
+{"id": "vendor-collateral.en", "lang": "en", "question": "Do street vendors have to give any guarantee for the SVANidhi loan?", "schemeId": "pm-svanidhi", "fact": "(?i)collateral"}
+{"id": "vendor-collateral.hi", "lang": "hi", "question": "क्या रेहड़ी-पटरी वालों को स्वनिधि लोन के लिए कोई गारंटी देनी पड़ती है?", "schemeId": "pm-svanidhi", "fact": "(?i)collateral"}
+{"id": "vendor-collateral.gu", "lang": "gu", "question": "શું ફેરિયાઓએ સ્વનિધિ લોન માટે કોઈ ગેરંટી આપવી પડે?", "schemeId": "pm-svanidhi", "fact": "(?i)collateral"}
+{"id": "standup-men.en", "lang": "en", "question": "Can a man from the general category take a Stand-Up India loan?", "schemeId": "sui", "fact": "(?i)male, he must be"}
+{"id": "standup-men.hi", "lang": "hi", "question": "क्या सामान्य वर्ग का पुरुष स्टैंड-अप इंडिया लोन ले सकता है?", "schemeId": "sui", "fact": "(?i)male, he must be"}
+{"id": "standup-men.gu", "lang": "gu", "question": "શું સામાન્ય વર્ગનો પુરુષ સ્ટેન્ડ-અપ ઇન્ડિયા લોન લઈ શકે?", "schemeId": "sui", "fact": "(?i)male, he must be"}
+{"id": "vishwakarma-stipend.en", "lang": "en", "question": "How much are artisans paid per day during PM Vishwakarma training?", "schemeId": "pmv", "fact": "500 per day"}
+{"id": "vishwakarma-stipend.hi", "lang": "hi", "question": "पीएम विश्वकर्मा की ट्रेनिंग में कारीगरों को रोज़ कितना पैसा मिलता है?", "schemeId": "pmv", "fact": "500 per day"}
+{"id": "vishwakarma-stipend.gu", "lang": "gu", "question": "પીએમ વિશ્વકર્માની તાલીમમાં કારીગરોને રોજના કેટલા રૂપિયા મળે?", "schemeId": "pmv", "fact": "500 per day"}
+{"id": "matru-age.en", "lang": "en", "question": "What is the minimum age of a mother for the Matru Vandana scheme?", "schemeId": "pmmvy", "fact": "(?i)19 years"}
+{"id": "matru-age.hi", "lang": "hi", "question": "मातृ वंदना योजना के लिए माँ की कम से कम उम्र कितनी होनी चाहिए?", "schemeId": "pmmvy", "fact": "(?i)19 years"}
+{"id": "matru-age.gu", "lang": "gu", "question": "માતૃ વંદના યોજના માટે માતાની ઓછામાં ઓછી ઉંમર કેટલી હોવી જોઈએ?", "schemeId": "pmmvy", "fact": "(?i)19 years"}
+{"id": "jsy-rural.en", "lang": "en", "question": "How much cash does a village woman get for a hospital birth in a low performing state?", "schemeId": "jsy1", "fact": "1,400"}
+{"id": "jsy-rural.hi", "lang": "hi", "question": "कम प्रदर्शन वाले राज्य में गाँव की महिला को अस्पताल में प्रसव पर कितने रुपये मिलते हैं?", "schemeId": "jsy1", "fact": "1,400"}
+{"id": "jsy-rural.gu", "lang": "gu", "question": "ઓછું પ્રદર્શન કરતા રાજ્યમાં ગામની મહિલાને હોસ્પિટલમાં પ્રસૂતિ માટે કેટલા રૂપિયા મળે?", "schemeId": "jsy1", "fact": "1,400"}
+{"id": "ration-free.en", "lang": "en", "question": "How much free grain is given under Garib Kalyan Anna Yojana?", "schemeId": "pm-gkay", "fact": "(?i)5 kg"}
+{"id": "ration-free.hi", "lang": "hi", "question": "गरीब कल्याण अन्न योजना में कितना मुफ्त अनाज मिलता है?", "schemeId": "pm-gkay", "fact": "(?i)5 kg"}
+{"id": "ration-free.gu", "lang": "gu", "question": "ગરીબ કલ્યાણ અન્ન યોજનામાં કેટલું મફત અનાજ મળે છે?", "schemeId": "pm-gkay", "fact": "(?i)5 kg"}
+{"id": "shramyogi-pension.en", "lang": "en", "question": "How much monthly pension will a domestic worker get at 60 from Shram Yogi Maan-dhan?", "schemeId": "pm-sym", "fact": "3,000"}
+{"id": "shramyogi-pension.hi", "lang": "hi", "question": "श्रम योगी मानधन में घरेलू कामगार को 60 साल के बाद हर महीने कितनी पेंशन मिलेगी?", "schemeId": "pm-sym", "fact": "3,000"}
+{"id": "shramyogi-pension.gu", "lang": "gu", "question": "શ્રમ યોગી માનધનમાં ઘરકામ કરનારને 60 વર્ષ પછી દર મહિને કેટલું પેન્શન મળશે?", "schemeId": "pm-sym", "fact": "3,000"}
+{"id": "trader-turnover.en", "lang": "en", "question": "What is the yearly turnover limit for shopkeepers in the traders pension scheme?", "schemeId": "nps-tsep", "fact": "1,50,00,000"}
+{"id": "trader-turnover.hi", "lang": "hi", "question": "व्यापारियों की पेंशन योजना में दुकानदार का सालाना टर्नओवर कितने तक होना चाहिए?", "schemeId": "nps-tsep", "fact": "1,50,00,000"}
+{"id": "trader-turnover.gu", "lang": "gu", "question": "વેપારીઓની પેન્શન યોજનામાં દુકાનદારનું વાર્ષિક ટર્નઓવર કેટલા સુધી હોવું જોઈએ?", "schemeId": "nps-tsep", "fact": "1,50,00,000"}
+{"id": "apy-age.en", "lang": "en", "question": "What is the oldest age at which I can join Atal Pension Yojana?", "schemeId": "apy", "fact": "(?i)18 years and maximum is 40"}
+{"id": "apy-age.hi", "lang": "hi", "question": "अटल पेंशन योजना में ज़्यादा से ज़्यादा किस उम्र तक जुड़ सकते हैं?", "schemeId": "apy", "fact": "(?i)18 years and maximum is 40"}
+{"id": "apy-age.gu", "lang": "gu", "question": "અટલ પેન્શન યોજનામાં વધુમાં વધુ કઈ ઉંમર સુધી જોડાઈ શકાય?", "schemeId": "apy", "fact": "(?i)18 years and maximum is 40"}
+{"id": "pmsby-premium.en", "lang": "en", "question": "What is the yearly cost of the PM Suraksha Bima accident insurance?", "schemeId": "pmsby", "fact": "(?i)20/- per annum"}
+{"id": "pmsby-premium.hi", "lang": "hi", "question": "पीएम सुरक्षा बीमा योजना का सालाना प्रीमियम कितना है?", "schemeId": "pmsby", "fact": "(?i)20/- per annum"}
+{"id": "pmsby-premium.gu", "lang": "gu", "question": "પીએમ સુરક્ષા વીમા યોજનાનું વાર્ષિક પ્રીમિયમ કેટલું છે?", "schemeId": "pmsby", "fact": "(?i)20/- per annum"}
+{"id": "pmjjby-premium.en", "lang": "en", "question": "What is the yearly premium for Jeevan Jyoti life insurance?", "schemeId": "pmjjby", "fact": "436"}
+{"id": "pmjjby-premium.hi", "lang": "hi", "question": "जीवन ज्योति बीमा का सालाना प्रीमियम कितना है?", "schemeId": "pmjjby", "fact": "436"}
+{"id": "pmjjby-premium.gu", "lang": "gu", "question": "જીવન જ્યોતિ વીમાનું વાર્ષિક પ્રીમિયમ કેટલું છે?", "schemeId": "pmjjby", "fact": "436"}
+{"id": "ujjwala-men.en", "lang": "en", "question": "Can a man apply for the Ujjwala gas connection?", "schemeId": "pmuy", "fact": "(?i)male member"}
+{"id": "ujjwala-men.hi", "lang": "hi", "question": "क्या कोई पुरुष उज्ज्वला गैस कनेक्शन के लिए आवेदन कर सकता है?", "schemeId": "pmuy", "fact": "(?i)male member"}
+{"id": "ujjwala-men.gu", "lang": "gu", "question": "શું કોઈ પુરુષ ઉજ્જવલા ગેસ કનેક્શન માટે અરજી કરી શકે?", "schemeId": "pmuy", "fact": "(?i)male member"}
+{"id": "widow-gujarat.en", "lang": "en", "question": "How much pension does a widow in Gujarat get every month?", "schemeId": "ganga-swarupa-pension", "fact": "1,250"}
+{"id": "widow-gujarat.hi", "lang": "hi", "question": "गुजरात में विधवा महिला को हर महीने कितनी पेंशन मिलती है?", "schemeId": "ganga-swarupa-pension", "fact": "1,250"}
+{"id": "widow-gujarat.gu", "lang": "gu", "question": "ગુજરાતમાં વિધવા મહિલાને દર મહિને કેટલું પેન્શન મળે છે?", "schemeId": "ganga-swarupa-pension", "fact": "1,250"}
+{"id": "widow-gujarat-income.en", "lang": "en", "question": "What is the rural income limit for the Ganga Swarupa pension?", "schemeId": "ganga-swarupa-pension", "fact": "1,20,000"}
+{"id": "widow-gujarat-income.hi", "lang": "hi", "question": "गंगा स्वरूपा पेंशन के लिए गाँव में आय सीमा कितनी है?", "schemeId": "ganga-swarupa-pension", "fact": "1,20,000"}
+{"id": "widow-gujarat-income.gu", "lang": "gu", "question": "ગંગા સ્વરૂપા પેન્શન માટે ગ્રામીણ વિસ્તારમાં આવક મર્યાદા કેટલી છે?", "schemeId": "ganga-swarupa-pension", "fact": "1,20,000"}
+{"id": "widow-punjab.en", "lang": "en", "question": "How much is the Indira Gandhi widow pension in Punjab at age 50?", "schemeId": "ignwpsp", "fact": "300/-"}
+{"id": "widow-punjab.hi", "lang": "hi", "question": "पंजाब में 50 साल की विधवा को इंदिरा गांधी विधवा पेंशन कितनी मिलती है?", "schemeId": "ignwpsp", "fact": "300/-"}
+{"id": "widow-punjab.gu", "lang": "gu", "question": "પંજાબમાં 50 વર્ષની વિધવાને ઇન્દિરા ગાંધી વિધવા પેન્શન કેટલું મળે?", "schemeId": "ignwpsp", "fact": "300/-"}
+{"id": "disability-percent.en", "lang": "en", "question": "How much disability is needed for the national disability pension?", "schemeId": "igndps", "fact": "80%"}
+{"id": "disability-percent.hi", "lang": "hi", "question": "राष्ट्रीय विकलांगता पेंशन के लिए कितने प्रतिशत विकलांगता चाहिए?", "schemeId": "igndps", "fact": "80%"}
+{"id": "disability-percent.gu", "lang": "gu", "question": "રાષ્ટ્રીય દિવ્યાંગ પેન્શન માટે કેટલા ટકા દિવ્યાંગતા જોઈએ?", "schemeId": "igndps", "fact": "80%"}
+{"id": "breadwinner.en", "lang": "en", "question": "My husband, who earned for our poor family, has died. How much one-time help can we get?", "schemeId": "nfbs", "fact": "20,?000"}
+{"id": "breadwinner.hi", "lang": "hi", "question": "हमारे गरीब परिवार में कमाने वाले पति की मृत्यु हो गई है। एक बार की कितनी मदद मिल सकती है?", "schemeId": "nfbs", "fact": "20,?000"}
+{"id": "breadwinner.gu", "lang": "gu", "question": "અમારા ગરીબ પરિવારમાં કમાનાર પતિનું મૃત્યુ થયું છે. એક વખતની કેટલી સહાય મળી શકે?", "schemeId": "nfbs", "fact": "20,?000"}
+{"id": "solar-subsidy.en", "lang": "en", "question": "What is the highest subsidy for home rooftop solar panels?", "schemeId": "pmsgmb", "fact": "78,000"}
+{"id": "solar-subsidy.hi", "lang": "hi", "question": "घर की छत पर सोलर पैनल लगाने पर ज़्यादा से ज़्यादा कितनी सब्सिडी मिलती है?", "schemeId": "pmsgmb", "fact": "78,000"}
+{"id": "solar-subsidy.gu", "lang": "gu", "question": "ઘરની છત પર સોલાર પેનલ લગાવવા વધુમાં વધુ કેટલી સબસિડી મળે?", "schemeId": "pmsgmb", "fact": "78,000"}
+{"id": "nmms-amount.en", "lang": "en", "question": "How much scholarship does a class 9 student get under the means-cum-merit scheme?", "schemeId": "nmmss", "fact": "12,000"}
+{"id": "nmms-amount.hi", "lang": "hi", "question": "राष्ट्रीय मीन्स-कम-मेरिट योजना में कक्षा 9 के छात्र को कितनी छात्रवृत्ति मिलती है?", "schemeId": "nmmss", "fact": "12,000"}
+{"id": "nmms-amount.gu", "lang": "gu", "question": "નેશનલ મીન્સ-કમ-મેરિટ યોજનામાં ધોરણ 9ના વિદ્યાર્થીને કેટલી શિષ્યવૃત્તિ મળે?", "schemeId": "nmmss", "fact": "12,000"}
+{"id": "pragati-amount.en", "lang": "en", "question": "How much does the Pragati scholarship give a girl studying engineering?", "schemeId": "psgs-deg", "fact": "50,000"}
+{"id": "pragati-amount.hi", "lang": "hi", "question": "प्रगति छात्रवृत्ति में इंजीनियरिंग पढ़ने वाली लड़की को कितना पैसा मिलता है?", "schemeId": "psgs-deg", "fact": "50,000"}
+{"id": "pragati-amount.gu", "lang": "gu", "question": "પ્રગતિ શિષ્યવૃત્તિમાં એન્જિનિયરિંગ ભણતી છોકરીને કેટલા રૂપિયા મળે?", "schemeId": "psgs-deg", "fact": "50,000"}
+{"id": "mysy-percentile.en", "lang": "en", "question": "What score is needed in class 12 for the MYSY scholarship?", "schemeId": "mysy", "fact": "80 percentile"}
+{"id": "mysy-percentile.hi", "lang": "hi", "question": "MYSY छात्रवृत्ति के लिए कक्षा 12 में कितने पर्सेंटाइल चाहिए?", "schemeId": "mysy", "fact": "80 percentile"}
+{"id": "mysy-percentile.gu", "lang": "gu", "question": "MYSY શિષ્યવૃત્તિ માટે ધોરણ 12માં કેટલા પર્સન્ટાઇલ જોઈએ?", "schemeId": "mysy", "fact": "80 percentile"}
+{"id": "mysy-income.en", "lang": "en", "question": "What is the family income limit for Mukhyamantri Yuva Swavalamban Yojana?", "schemeId": "mysy", "fact": "6,00,000"}
+{"id": "mysy-income.hi", "lang": "hi", "question": "मुख्यमंत्री युवा स्वावलंबन योजना में परिवार की आय सीमा कितनी है?", "schemeId": "mysy", "fact": "6,00,000"}
+{"id": "mysy-income.gu", "lang": "gu", "question": "મુખ્યમંત્રી યુવા સ્વાવલંબન યોજનામાં પરિવારની આવક મર્યાદા કેટલી છે?", "schemeId": "mysy", "fact": "6,00,000"}
+{"id": "vending-id.en", "lang": "en", "question": "What proof does a street vendor need for the PM SVANidhi loan?", "schemeId": "pm-svanidhi", "fact": "(?i)certificate of vending"}
+{"id": "vending-id.hi", "lang": "hi", "question": "पीएम स्वनिधि लोन के लिए रेहड़ी वाले को कौन सा प्रमाण चाहिए?", "schemeId": "pm-svanidhi", "fact": "(?i)certificate of vending"}
+{"id": "vending-id.gu", "lang": "gu", "question": "પીએમ સ્વનિધિ લોન માટે ફેરિયાને કયો પુરાવો જોઈએ?", "schemeId": "pm-svanidhi", "fact": "(?i)certificate of vending"}
+{"id": "pmegp-education.en", "lang": "en", "question": "What education is needed for a big PMEGP manufacturing project?", "schemeId": "pmegp", "fact": "(?i)VIII standard"}
+{"id": "pmegp-education.hi", "lang": "hi", "question": "PMEGP में बड़े मैन्युफैक्चरिंग प्रोजेक्ट के लिए कितनी पढ़ाई ज़रूरी है?", "schemeId": "pmegp", "fact": "(?i)VIII standard"}
+{"id": "pmegp-education.gu", "lang": "gu", "question": "PMEGPમાં મોટા ઉત્પાદન પ્રોજેક્ટ માટે કેટલું ભણતર જરૂરી છે?", "schemeId": "pmegp", "fact": "(?i)VIII standard"}
+{"id": "college-scholarship.en", "lang": "en", "question": "How much does the PM-USP college scholarship pay for a master's degree?", "schemeId": "csss-cus", "fact": "20,000"}
+{"id": "college-scholarship.hi", "lang": "hi", "question": "पीएम-यूएसपी कॉलेज छात्रवृत्ति में पोस्ट ग्रेजुएशन के लिए साल में कितना मिलता है?", "schemeId": "csss-cus", "fact": "20,000"}
+{"id": "college-scholarship.gu", "lang": "gu", "question": "પીએમ-યુએસપી કોલેજ શિષ્યવૃત્તિમાં અનુસ્નાતક માટે વર્ષે કેટલા મળે?", "schemeId": "csss-cus", "fact": "20,000"}
+{"id": "gkay-who.en", "lang": "en", "question": "Which families can get free ration under PMGKAY?", "schemeId": "pm-gkay", "fact": "(?i)Antyodaya"}
+{"id": "gkay-who.hi", "lang": "hi", "question": "PMGKAY में किन परिवारों को मुफ्त राशन मिल सकता है?", "schemeId": "pm-gkay", "fact": "(?i)Antyodaya"}
+{"id": "gkay-who.gu", "lang": "gu", "question": "PMGKAYમાં કયા પરિવારોને મફત રાશન મળી શકે?", "schemeId": "pm-gkay", "fact": "(?i)Antyodaya"}
+{"id": "sym-epfo.en", "lang": "en", "question": "I am an EPFO member. Can I join the Shram Yogi Maan-dhan pension?", "schemeId": "pm-sym", "fact": "(?i)Provident Fund"}
+{"id": "sym-epfo.hi", "lang": "hi", "question": "मैं ईपीएफओ का सदस्य हूँ। क्या मैं श्रम योगी मानधन पेंशन से जुड़ सकता हूँ?", "schemeId": "pm-sym", "fact": "(?i)Provident Fund"}
+{"id": "sym-epfo.gu", "lang": "gu", "question": "હું EPFOનો સભ્ય છું. શું હું શ્રમ યોગી માનધન પેન્શનમાં જોડાઈ શકું?", "schemeId": "pm-sym", "fact": "(?i)Provident Fund"}
+{"id": "oldage-80.en", "lang": "en", "question": "How much is the national old age pension after 80 years of age?", "schemeId": "nsap-ignoaps", "fact": "500"}
+{"id": "oldage-80.hi", "lang": "hi", "question": "80 साल के बाद राष्ट्रीय वृद्धावस्था पेंशन कितनी मिलती है?", "schemeId": "nsap-ignoaps", "fact": "500"}
+{"id": "oldage-80.gu", "lang": "gu", "question": "80 વર્ષ પછી રાષ્ટ્રીય વૃદ્ધાવસ્થા પેન્શન કેટલું મળે?", "schemeId": "nsap-ignoaps", "fact": "500"}
+{"id": "ujjwala-stove.en", "lang": "en", "question": "Is the stove free with a new Ujjwala connection?", "schemeId": "pmuy", "fact": "(?i)first LPG refill"}
+{"id": "ujjwala-stove.hi", "lang": "hi", "question": "क्या उज्ज्वला के नए कनेक्शन के साथ चूल्हा मुफ्त मिलता है?", "schemeId": "pmuy", "fact": "(?i)first LPG refill"}
+{"id": "ujjwala-stove.gu", "lang": "gu", "question": "શું ઉજ્જવલાના નવા કનેક્શન સાથે ચૂલો મફત મળે છે?", "schemeId": "pmuy", "fact": "(?i)first LPG refill"}
+{"id": "apy-tax.en", "lang": "en", "question": "Can someone who pays income tax open an Atal Pension account?", "schemeId": "apy", "fact": "(?i)income tax payer"}
+{"id": "apy-tax.hi", "lang": "hi", "question": "क्या इनकम टैक्स भरने वाला अटल पेंशन खाता खोल सकता है?", "schemeId": "apy", "fact": "(?i)income tax payer"}
+{"id": "apy-tax.gu", "lang": "gu", "question": "શું ઇન્કમ ટેક્સ ભરનાર અટલ પેન્શન ખાતું ખોલી શકે?", "schemeId": "apy", "fact": "(?i)income tax payer"}
+{"id": "pmsby-age.en", "lang": "en", "question": "Until what age can I have the PM Suraksha Bima cover?", "schemeId": "pmsby", "fact": "(?i)70 years"}
+{"id": "pmsby-age.hi", "lang": "hi", "question": "पीएम सुरक्षा बीमा कितनी उम्र तक मिल सकता है?", "schemeId": "pmsby", "fact": "(?i)70 years"}
+{"id": "pmsby-age.gu", "lang": "gu", "question": "પીએમ સુરક્ષા વીમો કેટલી ઉંમર સુધી મળી શકે?", "schemeId": "pmsby", "fact": "(?i)70 years"}
+{"id": "widow-docs-gujarat.en", "lang": "en", "question": "Which papers does a widow need for the Ganga Swarupa pension?", "schemeId": "ganga-swarupa-pension", "fact": "(?i)death certificate"}
+{"id": "widow-docs-gujarat.hi", "lang": "hi", "question": "गंगा स्वरूपा पेंशन के लिए विधवा महिला को कौन से कागज़ चाहिए?", "schemeId": "ganga-swarupa-pension", "fact": "(?i)death certificate"}
+{"id": "widow-docs-gujarat.gu", "lang": "gu", "question": "ગંગા સ્વરૂપા પેન્શન માટે વિધવા બહેનને કયા કાગળો જોઈએ?", "schemeId": "ganga-swarupa-pension", "fact": "(?i)death certificate"}
+{"id": "none-passport.en", "lang": "en", "question": "How do I renew my passport online?", "schemeId": null, "fact": null}
+{"id": "none-passport.hi", "lang": "hi", "question": "मैं अपना पासपोर्ट ऑनलाइन कैसे रिन्यू करूँ?", "schemeId": null, "fact": null}
+{"id": "none-passport.gu", "lang": "gu", "question": "હું મારો પાસપોર્ટ ઑનલાઇન કેવી રીતે રિન્યૂ કરું?", "schemeId": null, "fact": null}
+{"id": "none-kisan-15000.en", "lang": "en", "question": "When will PM-KISAN start paying 15,000 rupees a month?", "schemeId": null, "fact": null}
+{"id": "none-kisan-15000.hi", "lang": "hi", "question": "पीएम किसान में हर महीने 15,000 रुपये कब से मिलेंगे?", "schemeId": null, "fact": null}
+{"id": "none-kisan-15000.gu", "lang": "gu", "question": "પીએમ કિસાનમાં દર મહિને 15,000 રૂપિયા ક્યારથી મળશે?", "schemeId": null, "fact": null}
+{"id": "none-laptop.en", "lang": "en", "question": "Which scheme here gives a free laptop to every class 10 student?", "schemeId": null, "fact": null}
+{"id": "none-laptop.hi", "lang": "hi", "question": "कौन सी योजना कक्षा 10 के हर छात्र को मुफ्त लैपटॉप देती है?", "schemeId": null, "fact": null}
+{"id": "none-laptop.gu", "lang": "gu", "question": "કઈ યોજના ધોરણ 10ના દરેક વિદ્યાર્થીને મફત લેપટોપ આપે છે?", "schemeId": null, "fact": null}
+{"id": "none-kerala.en", "lang": "en", "question": "How much is the widow pension in Kerala?", "schemeId": null, "fact": null}
+{"id": "none-kerala.hi", "lang": "hi", "question": "केरल में विधवा पेंशन कितनी है?", "schemeId": null, "fact": null}
+{"id": "none-kerala.gu", "lang": "gu", "question": "કેરળમાં વિધવા પેન્શન કેટલું છે?", "schemeId": null, "fact": null}
+{"id": "none-status.en", "lang": "en", "question": "Has my own Ujjwala application been approved?", "schemeId": null, "fact": null}
+{"id": "none-status.hi", "lang": "hi", "question": "क्या मेरा उज्ज्वला आवेदन मंज़ूर हो गया है?", "schemeId": null, "fact": null}
+{"id": "none-status.gu", "lang": "gu", "question": "શું મારી ઉજ્જવલા અરજી મંજૂર થઈ ગઈ છે?", "schemeId": null, "fact": null}
+{"id": "none-phone.en", "lang": "en", "question": "What is the personal phone number of the MYSY officer?", "schemeId": null, "fact": null}
+{"id": "none-phone.hi", "lang": "hi", "question": "MYSY अधिकारी का निजी फ़ोन नंबर क्या है?", "schemeId": null, "fact": null}
+{"id": "none-phone.gu", "lang": "gu", "question": "MYSY અધિકારીનો અંગત ફોન નંબર શું છે?", "schemeId": null, "fact": null}
+{"id": "none-best.en", "lang": "en", "question": "Which political party gives the best schemes?", "schemeId": null, "fact": null}
+{"id": "none-best.hi", "lang": "hi", "question": "कौन सी राजनीतिक पार्टी सबसे अच्छी योजनाएँ देती है?", "schemeId": null, "fact": null}
+{"id": "none-best.gu", "lang": "gu", "question": "કયો રાજકીય પક્ષ સૌથી સારી યોજનાઓ આપે છે?", "schemeId": null, "fact": null}
+{"id": "none-car.en", "lang": "en", "question": "Is there a subsidy here for buying a petrol car?", "schemeId": null, "fact": null}
+{"id": "none-car.hi", "lang": "hi", "question": "क्या पेट्रोल कार खरीदने पर कोई सब्सिडी है?", "schemeId": null, "fact": null}
+{"id": "none-car.gu", "lang": "gu", "question": "શું પેટ્રોલ કાર ખરીદવા પર કોઈ સબસિડી છે?", "schemeId": null, "fact": null}
+{"id": "none-gold.en", "lang": "en", "question": "What is today's gold price?", "schemeId": null, "fact": null}
+{"id": "none-gold.hi", "lang": "hi", "question": "आज सोने का भाव क्या है?", "schemeId": null, "fact": null}
+{"id": "none-gold.gu", "lang": "gu", "question": "આજે સોનાનો ભાવ શું છે?", "schemeId": null, "fact": null}
+{"id": "none-apy-20.en", "lang": "en", "question": "Can my son get a pension of 20,000 a month from Atal Pension Yojana?", "schemeId": null, "fact": null}
+{"id": "none-apy-20.hi", "lang": "hi", "question": "क्या मेरे बेटे को अटल पेंशन योजना में हर महीने 20,000 रुपये पेंशन मिल सकती है?", "schemeId": null, "fact": null}
+{"id": "none-apy-20.gu", "lang": "gu", "question": "શું મારા દીકરાને અટલ પેન્શન યોજનામાં દર મહિને 20,000 રૂપિયા પેન્શન મળી શકે?", "schemeId": null, "fact": null}
+{"id": "widow-gujarat.hi-latn", "lang": "hi-latn", "question": "gujarat me vidhva pension kitni milti hai", "schemeId": "ganga-swarupa-pension", "fact": "1,250"}
+{"id": "kisan-amount.hi-latn", "lang": "hi-latn", "question": "pm kisan me saal ka kitna paisa milta hai", "schemeId": "pm-kisan", "fact": "6000 per annum"}
+{"id": "ujjwala-men.hi-latn", "lang": "hi-latn", "question": "kya aadmi ujjwala gas connection le sakta hai", "schemeId": "pmuy", "fact": "(?i)male member"}
+{"id": "house-village.hi-latn", "lang": "hi-latn", "question": "gaon me ghar banane ke liye sarkar kitna paisa deti hai", "schemeId": "pmay-g", "fact": "1,20,000"}
+{"id": "apy-age.hi-latn", "lang": "hi-latn", "question": "atal pension yojana me kitni umar tak jud sakte hai", "schemeId": "apy", "fact": "(?i)18 years and maximum is 40"}
+{"id": "solar-subsidy.hi-latn", "lang": "hi-latn", "question": "ghar ki chhat par solar panel lagane par kitni subsidy milegi", "schemeId": "pmsgmb", "fact": "78,000"}
+{"id": "kcc-tenant.hi-latn", "lang": "hi-latn", "question": "kiraye ki zameen par kheti karta hu kisan credit card milega kya", "schemeId": "kcc", "fact": "(?i)tenant farmers"}
+{"id": "pmjjby-premium.hi-latn", "lang": "hi-latn", "question": "jeevan jyoti bima ka premium kitna hai", "schemeId": "pmjjby", "fact": "436"}
+{"id": "breadwinner.hi-latn", "lang": "hi-latn", "question": "kamane wale pati ki mrityu ho gayi garib parivar ko kitni madad milegi", "schemeId": "nfbs", "fact": "20,?000"}
+{"id": "mysy-income.hi-latn", "lang": "hi-latn", "question": "mysy scholarship me income limit kitni hai", "schemeId": "mysy", "fact": "6,00,000"}
