@@ -20,8 +20,7 @@ app.post("/api/search", bodyLimit({ maxSize: 4096 }), async (c) => {
   if (typeof input !== "string" || input.length > MAX_INPUT) {
     return c.json({ message: `Type a question of up to ${MAX_INPUT} characters.` }, 400);
   }
-  const query = ftsQuery(input);
-  if (!query) return c.json({ message: "Type at least one word to search for." }, 400);
+  if (!ftsQuery(input)) return c.json({ message: "Type at least one word to search for." }, 400);
 
   const visitor = c.req.header("CF-Connecting-IP") ?? "unknown";
   if (!(await c.env.VISITOR_LIMIT.limit({ key: visitor })).success) {
@@ -30,7 +29,7 @@ app.post("/api/search", bodyLimit({ maxSize: 4096 }), async (c) => {
   if (!(await underDailyCap(c.env.DB))) {
     return c.json({ message: `Today's free search limit is used up. It resets at 5:30 am IST. ${ELSEWHERE}` }, 503);
   }
-  return c.json({ results: await search(c.env.DB, query) });
+  return c.json({ results: await search(c.env, input) });
 });
 
 app.notFound((c) => c.json({ message: "Nothing here." }, 404));

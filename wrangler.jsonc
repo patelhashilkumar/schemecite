@@ -11,6 +11,8 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "schemecite", "database_id": "e8405811-271b-4554-a459-a1ba361c7026" }
   ],
+  "ai": { "binding": "AI", "remote": true },
+  "vectorize": [{ "binding": "VECTORS", "index_name": "schemecite", "remote": true }],
   // Per visitor, per Cloudflare location. The daily cap for everyone is in worker/src/quota.ts.
   "ratelimits": [{ "name": "VISITOR_LIMIT", "namespace_id": "4201", "simple": { "limit": 20, "period": 60 } }]
 }

@@ -1,0 +1,80 @@
+/**
+ * Measures search: is a passage holding the right answer among the first five?
+ *
+ *   npm run eval:retrieval
+ *
+ * Uses the same functions as the live Worker, the public passages in a separate local D1, and real
+ * Workers AI calls for embeddings and the reranker (about 500 Neurons the first time). Embeddings are
+ * kept in data/vectors.json, so a second run costs only the reranker. Writes results/retrieval.json.
+ */
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { getPlatformProxy } from "wrangler";
+import { embed, keywordIds, merge } from "../worker/src/search.ts";
+
+const DEPTH = 20;
+const lines = (path: string) => readFileSync(path, "utf8").trim().split("\n").map((line) => JSON.parse(line));
+
+const { env, dispose } = await getPlatformProxy<Env>({ persist: { path: ".wrangler/eval/v3" } });
+const { results: passages } = await env.DB.prepare(
+  "SELECT id, scheme_id AS schemeId, scheme_name AS name, state, text FROM passages",
+).all<{ id: string; schemeId: string; name: string; state: string; text: string }>();
+const questions = lines("eval/questions.jsonl");
+const byId = new Map(passages.map((p) => [p.id, p]));
+
+const CACHE = "data/vectors.json";
+const vectors: Record<string, number[]> = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf8")) : {};
+const wanted = [...passages.map((p) => `${p.name} (${p.state})\n${p.text}`), ...questions.map((q) => q.question)];
+const missing = wanted.filter((text) => !vectors[text]);
+for (let i = 0; i < missing.length; i += 25) {
+  const batch = missing.slice(i, i + 25);
+  (await embed(env.AI, batch)).forEach((v, j) => (vectors[batch[j]!] = v.map((n) => Number(n.toFixed(6)))));
+  writeFileSync(CACHE, JSON.stringify(vectors));
+  console.log(`embedded ${Math.min(i + 25, missing.length)} of ${missing.length}`);
+}
+// The file that `wrangler vectorize upsert` reads.
+writeFileSync(
+  "data/vectors.ndjson",
+  passages.map((p) => JSON.stringify({ id: p.id, values: vectors[`${p.name} (${p.state})\n${p.text}`] })).join("\n"),
+);
+
+const unit = (v: number[]) => { const n = Math.hypot(...v); return v.map((x) => x / n); };
+const index = passages.map((p) => ({ id: p.id, v: unit(vectors[`${p.name} (${p.state})\n${p.text}`]!) }));
+function vectorIds(question: string): string[] {
+  const q = unit(vectors[question]!);
+  return index
+    .map(({ id, v }) => ({ id, s: v.reduce((sum, x, i) => sum + x * q[i]!, 0) }))
+    .sort((a, b) => b.s - a.s).slice(0, DEPTH).map(({ id }) => id);
+}
+async function rerank(question: string, ids: string[]): Promise<string[]> {
+  const contexts = ids.map((id) => ({ text: `${byId.get(id)!.name}\n${byId.get(id)!.text}` }));
+  const { response } = (await env.AI.run("@cf/baai/bge-reranker-base", { query: question, contexts })) as {
+    response: { id: number; score: number }[];
+  };
+  return response.sort((a, b) => b.score - a.score).map(({ id }) => ids[id]!);
+}
+
+const tally: Record<string, Record<string, number>> = {};
+const asked: Record<string, number> = {};
+const misses: { id: string; question: string; missedBy: string[]; mergedTop: string[] }[] = [];
+for (const q of questions.filter((q) => q.schemeId)) {
+  const fact = new RegExp(q.fact.replace("(?i)", ""), q.fact.startsWith("(?i)") ? "i" : "");
+  const hit = (ids: string[]) =>
+    ids.slice(0, 5).some((id) => byId.get(id)!.schemeId === q.schemeId && fact.test(byId.get(id)!.text));
+  const keyword = await keywordIds(env.DB, q.question, DEPTH);
+  const vector = vectorIds(q.question);
+  const merged = merge([keyword, vector]).map(({ id }) => id).slice(0, DEPTH);
+  const methods = { keyword, vector, merged, "merged+reranker": await rerank(q.question, merged) };
+  asked[q.lang] = (asked[q.lang] ?? 0) + 1;
+  const missedBy: string[] = [];
+  for (const [method, ids] of Object.entries(methods)) {
+    (tally[method] ??= {})[q.lang] = (tally[method]![q.lang] ?? 0) + (hit(ids) ? 1 : 0);
+    if (!hit(ids)) missedBy.push(method);
+  }
+  if (missedBy.length) misses.push({ id: q.id, question: q.question, missedBy, mergedTop: merged.slice(0, 5) });
+}
+await dispose();
+
+const report = { date: new Date().toISOString(), passages: passages.length, asked, top5: tally, misses };
+writeFileSync("results/retrieval.json", JSON.stringify(report, null, 1) + "\n");
+console.log(asked);
+console.table(tally);

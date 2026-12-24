@@ -2,11 +2,21 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vitest"
 import { getPlatformProxy } from "wrangler";
 import app from "../src/index";
 import { DAILY_CAP } from "../src/quota";
-import { ftsQuery, normalise } from "../src/search";
+import { ftsQuery, merge, normalise } from "../src/search";
 
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
 let allowed = true;
-const env = () => ({ ...proxy.env, VISITOR_LIMIT: { limit: async () => ({ success: allowed }) } }) as Env;
+let nearest: string[] | Error = [];
+const fakes = {
+  AI: { run: async () => ({ data: [[1, 0]] }) },
+  VECTORS: {
+    query: async () => {
+      if (nearest instanceof Error) throw nearest;
+      return { matches: nearest.map((id) => ({ id, score: 1 })) };
+    },
+  },
+};
+const env = () => ({ ...proxy.env, ...fakes, VISITOR_LIMIT: { limit: async () => ({ success: allowed }) } }) as unknown as Env;
 
 const ask = (input: unknown) =>
   app.request(
@@ -16,10 +26,11 @@ const ask = (input: unknown) =>
   );
 
 beforeAll(async () => {
-  proxy = await getPlatformProxy<Env>();
+  proxy = await getPlatformProxy<Env>({ remoteBindings: false });
 });
 beforeEach(async () => {
   allowed = true;
+  nearest = [];
   await proxy.env.DB.exec("DELETE FROM usage");
 });
 afterAll(async () => {
@@ -41,6 +52,18 @@ describe("query clean-up", () => {
   });
 });
 
+describe("merge", () => {
+  test("a passage high in both lists beats one that tops a single list", () => {
+    // b: 1/62 + 1/61   a: 1/61 + 1/63   c: 1/62   d: 1/63
+    expect(merge([["a", "b", "d"], ["b", "c", "a"]]).map(({ id }) => id)).toEqual(["b", "a", "c", "d"]);
+    expect(merge([["a"], ["a"]])[0]!.score).toBeCloseTo(2 / 61);
+  });
+
+  test("an empty list changes nothing", () => {
+    expect(merge([[], ["x", "y"]]).map(({ id }) => id)).toEqual(["x", "y"]);
+  });
+});
+
 describe("POST /api/search", () => {
   test("finds the right scheme with its link and date", async () => {
     const body = await (await ask("widow pension Gujarat")).json<any>();
@@ -56,6 +79,18 @@ describe("POST /api/search", () => {
   test("finds a Gujarati word", async () => {
     const body = await (await ask("દીકરી")).json<any>();
     expect(body.results[0].passage.schemeId).toBe("vahli-dikri");
+  });
+
+  test("adds passages that match by meaning and share no word with the question", async () => {
+    nearest = ["pm-kisan.en.benefits"];
+    const body = await (await ask("किसानों को पैसा")).json<any>();
+    expect(body.results.map((r: any) => r.passage.id)).toContain("pm-kisan.en.benefits");
+  });
+
+  test("word search still answers when meaning search is out of quota", async () => {
+    nearest = new Error("quota used up");
+    const body = await (await ask("Ganga Swarupa pension")).json<any>();
+    expect(body.results[0].passage.schemeId).toBe("ganga-swarupa-pension");
   });
 
   test("no match is an empty list, not an error", async () => {

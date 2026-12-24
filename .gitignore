@@ -11,3 +11,4 @@ data/seed.sql
 tessdata/
 data/seed-public.sql
 worker/worker-configuration.d.ts
+data/vectors.*

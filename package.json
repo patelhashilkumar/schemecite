@@ -13,6 +13,8 @@
     "test": "npm run load:local && vitest run",
     "dev": "npm run load:local && wrangler dev",
     "deploy": "wrangler deploy",
+    "eval:load": "uv run python -m ingest.load --public && wrangler d1 execute schemecite --local --persist-to .wrangler/eval --file data/seed-public.sql",
+    "eval:retrieval": "npm run eval:load && node eval/retrieval.ts",
     "check:live": "node scripts/check-live.mjs"
   },
   "devDependencies": {

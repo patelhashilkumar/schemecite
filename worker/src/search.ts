@@ -2,6 +2,7 @@ export interface Passage {
   id: string;
   schemeId: string;
   schemeName: string;
+  state: string;
   section: "benefits" | "eligibility" | "documents" | "apply" | "other";
   lang: "en" | "hi" | "gu";
   text: string;
@@ -29,15 +30,63 @@ export function ftsQuery(input: string): string {
     .join(" OR ");
 }
 
-export async function search(db: D1Database, query: string, k = 5): Promise<{ passage: Passage; score: number }[]> {
+/** Reciprocal rank fusion: score = sum(1 / (60 + rank)). Needs only ranks, so the two searches need no shared scale. */
+export function merge(lists: string[][]): { id: string; score: number }[] {
+  const scores = new Map<string, number>();
+  for (const list of lists) {
+    list.forEach((id, index) => scores.set(id, (scores.get(id) ?? 0) + 1 / (61 + index)));
+  }
+  return [...scores].map(([id, score]) => ({ id, score })).sort((a, b) => b.score - a.score);
+}
+
+export async function keywordIds(db: D1Database, input: string, k: number): Promise<string[]> {
+  const query = ftsQuery(input);
+  if (!query) return [];
+  const { results } = await db
+    .prepare("SELECT id FROM passages_fts WHERE passages_fts MATCH ? ORDER BY bm25(passages_fts) LIMIT ?")
+    .bind(query, k)
+    .all<{ id: string }>();
+  return results.map(({ id }) => id);
+}
+
+/** Turns text into numbers that are close together when meanings are close, in any language. */
+export async function embed(ai: Ai, texts: string[]): Promise<number[][]> {
+  const output = await ai.run("@cf/baai/bge-m3", { text: texts });
+  if (!("data" in output) || !output.data) throw new Error("no embedding returned");
+  return output.data;
+}
+
+export async function passagesById(db: D1Database, ids: string[]): Promise<Passage[]> {
+  if (!ids.length) return [];
   const { results } = await db
     .prepare(
-      `SELECT p.id, p.scheme_id AS schemeId, p.scheme_name AS schemeName, p.section, p.lang, p.text, p.url,
-              p.fetched_at AS fetchedAt, -bm25(passages_fts) AS score
-       FROM passages_fts JOIN passages p ON p.id = passages_fts.id
-       WHERE passages_fts MATCH ? ORDER BY score DESC LIMIT ?`,
+      `SELECT id, scheme_id AS schemeId, scheme_name AS schemeName, state, section, lang, text, url,
+              fetched_at AS fetchedAt
+       FROM passages WHERE id IN (${ids.map(() => "?").join(", ")})`,
     )
-    .bind(query, k)
-    .all<Passage & { score: number }>();
-  return results.map(({ score, ...passage }) => ({ passage, score }));
+    .bind(...ids)
+    .all<Passage>();
+  return ids.flatMap((id) => results.find((passage) => passage.id === id) ?? []);
+}
+
+const DEPTH = 20;
+
+async function vectorIds(env: Env, input: string): Promise<string[]> {
+  const [vector] = await embed(env.AI, [input]);
+  const { matches } = await env.VECTORS.query(vector!, { topK: DEPTH });
+  return matches.map(({ id }) => id);
+}
+
+/** Word search and meaning search together. If meaning search is down or out of quota, words alone still work. */
+export async function search(env: Env, input: string, k = 5): Promise<{ passage: Passage; score: number }[]> {
+  const [words, meaning] = await Promise.all([
+    keywordIds(env.DB, input, DEPTH),
+    vectorIds(env, input).catch((error: Error) => {
+      console.error(JSON.stringify({ part: "vector search", error: error.message }));
+      return [];
+    }),
+  ]);
+  const ranked = merge([words, meaning]).slice(0, k);
+  const passages = await passagesById(env.DB, ranked.map(({ id }) => id));
+  return passages.map((passage) => ({ passage, score: ranked.find(({ id }) => id === passage.id)!.score }));
 }
