@@ -1,17 +1,19 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vitest";
 import { merge } from "../../eval/passages";
-import { type Scheme, findSchemes, ftsQuery, normalise, preferState, search, statesNamed } from "../src/search";
+import { alternate, findSchemes, ftsQuery, mergeRanks, normalise, search, statesNamed, vectorId } from "../src/search";
 import { LONG_ID, openDatabase } from "./database";
 
 let database: Awaited<ReturnType<typeof openDatabase>>;
 let nearest: string[] | Error = [];
+let spaces: (string | undefined)[] = [];
 let scores: { id: number; score: number }[] = [];
 const env = () =>
   ({
     ...database.proxy.env,
     AI: { run: async (_: string, input: { text?: unknown }) => (input.text ? { data: [new Array(1024).fill(0.1)] } : { response: scores }) },
     VECTORS: {
-      query: async (vector: number[]) => {
+      query: async (vector: number[], options: { namespace?: string }) => {
+        spaces.push(options.namespace);
         if (nearest instanceof Error) throw nearest;
         expect(vector.length).toBe(900);
         return { matches: nearest.map((id) => ({ id, score: 1 })) };
@@ -25,6 +27,7 @@ beforeAll(async () => {
 });
 beforeEach(() => {
   nearest = [];
+  spaces = [];
 });
 afterAll(() => database.proxy.dispose());
 
@@ -59,13 +62,14 @@ describe("states", () => {
     expect(statesNamed(question).sort()).toEqual(expected);
   });
 
-  test("another state's scheme is never offered, and the own state shares the top with all-India schemes", () => {
-    const scheme = (id: string, ...states: string[]): Scheme => ({ id, name: id, states });
-    const list = [scheme("p", "Punjab"), scheme("i1", "All"), scheme("i2", "All"), scheme("g", "Gujarat", "Goa")];
-    expect(ids(preferState(list, ["Gujarat"]))).toEqual(["g", "i1", "i2"]);
-    // No state known: all-India schemes take every second place, so a crowd of state schemes cannot hide them.
-    const crowd = [scheme("p", "Punjab"), scheme("b", "Bihar"), scheme("g", "Goa"), scheme("i1", "All"), scheme("i2", "All")];
-    expect(ids(preferState(crowd, []))).toEqual(["p", "i1", "b", "i2", "g"]);
+  test("all-India and state schemes take turns, so neither can crowd out the other", () => {
+    expect(alternate(["i1", "i2", "i3"], ["s1"])).toEqual(["i1", "s1", "i2", "i3"]);
+    expect(alternate([], ["s1", "s2"])).toEqual(["s1", "s2"]);
+  });
+
+  test("meaning counts twice as much as shared words, and a scheme in both lists wins", () => {
+    // a: 1/11   b: 1/12 + 0.5/11   c: 0.5/12
+    expect(mergeRanks(["a", "b"], ["b", "c"])).toEqual(["b", "a", "c"]);
   });
 });
 
@@ -74,6 +78,22 @@ describe("finding schemes", () => {
     nearest = ["ignwpsp", "ignwps", "gspsg"];
     expect(ids(await findSchemes(env(), "widow pension in Gujarat", "Punjab"))).toEqual(["gspsg", "ignwps"]);
     expect(ids(await findSchemes(env(), "widow pension", "Punjab"))).toEqual(["ignwpsp", "ignwps"]);
+  });
+
+  test("asks the index for all-India schemes and for the wanted state separately", async () => {
+    await findSchemes(env(), "widow pension in Gujarat");
+    expect(spaces.toSorted()).toEqual(["All", "Gujarat"]);
+    spaces = [];
+    nearest = ["ignwpsp", "gspsg", "ignwps"];
+    // No state known: a crowd of state schemes cannot hide the all-India one.
+    expect(ids(await findSchemes(env(), "?")).slice(0, 2)).toEqual(["ignwps", "ignwpsp"]);
+    expect(spaces).toEqual(["All", undefined]);
+  });
+
+  test("a scheme of several states has one vector for each, and is found once", async () => {
+    nearest = ["gspsg", "gspsg~2"];
+    expect(ids(await findSchemes(env(), "?"))).toEqual(["gspsg"]);
+    expect(vectorId("gspsg", 1)).toBe("gspsg~2");
   });
 
   test("a scheme whose id is too long for the vector index is still found", async () => {
@@ -90,6 +110,6 @@ describe("finding schemes", () => {
     nearest = ["gspsg", "ignwps", "pm-kisan"];
     scores = [{ id: 0, score: 0.2 }, { id: 3, score: 0.9 }, { id: 1, score: 0.5 }];
     const found = await search(env(), "who can get it", undefined, 2);
-    expect(ids(found)).toEqual(["ignwps.en.eligibility", "gspsg.en.eligibility"]);
+    expect(ids(found)).toEqual(["gspsg.en.eligibility", "ignwps.en.eligibility"]);
   });
 });

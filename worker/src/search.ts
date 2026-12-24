@@ -52,8 +52,8 @@ export async function embed(ai: Ai, texts: string[]): Promise<number[][]> {
 export const DIMENSIONS = 900;
 const NEAR = 50;
 /** Schemes whose full text is read for one question. */
-const SCHEMES = 4;
-const MAX_CONTEXTS = 60;
+export const SCHEMES = 6;
+const MAX_CONTEXTS = 90;
 
 export interface Scheme {
   id: string;
@@ -75,56 +75,96 @@ export function statesNamed(input: string): string[] {
     .map(([state]) => state);
 }
 
-/**
- * With a known state: other states' schemes are dropped. Either way the all-India schemes get every second place,
- * because 36 states have schemes that look alike and would otherwise fill the top.
- */
-export function preferState(schemes: Scheme[], wanted: string[]): Scheme[] {
-  const first = wanted.length ? schemes.filter(({ states }) => states.some((state) => wanted.includes(state))) : schemes;
-  const india = schemes.filter(({ states }) => states.includes("All"));
-  const mixed = new Set<Scheme>();
-  for (let i = 0; i < Math.max(first.length, india.length); i++) {
-    for (const scheme of [first[i], india.find((s) => !mixed.has(s) && s !== first[i])]) if (scheme) mixed.add(scheme);
-  }
-  return [...mixed];
+/** One from each list in turn. */
+export function alternate<T>(first: T[], second: T[]): T[] {
+  return Array.from({ length: Math.max(first.length, second.length) }, (_, i) => [...first.slice(i, i + 1), ...second.slice(i, i + 1)]).flat();
 }
 
-/** Ids in Vectorize stop at 64 bytes, and two official ones are longer. All of them are plain ASCII. */
-export const vectorId = (id: string) => id.slice(0, 64);
+/** Joins a ranking by meaning and one by shared words. The numbers were chosen on eval/questions.jsonl only. */
+export function mergeRanks(near: string[], words: string[]): string[] {
+  const score = new Map<string, number>();
+  for (const [list, weight] of [[near, 1], [words, 0.5]] as const) {
+    list.forEach((id, i) => score.set(id, (score.get(id) ?? 0) + weight / (11 + i)));
+  }
+  return [...score.keys()].toSorted((a, b) => score.get(b)! - score.get(a)!);
+}
+
+/**
+ * Ids in Vectorize stop at 64 bytes, and two official ones are longer. All of them are plain ASCII.
+ * Each vector is filed under one state, so a scheme of several states has more copies: "id~2", "id~3".
+ */
+export const vectorId = (id: string, copy = 0) => id.slice(0, 64) + (copy ? `~${copy + 1}` : "");
 
 async function schemesById(db: D1Database, ids: string[]): Promise<Scheme[]> {
-  if (!ids.length) return [];
+  const wanted = [...new Set(ids.map((id) => id.replace(/~\d+$/, "")))];
+  if (!wanted.length) return [];
   const { results } = await db
-    .prepare(`SELECT id, vector_id, name, states FROM schemes WHERE vector_id IN (${ids.map(() => "?").join(", ")})`)
-    .bind(...ids.map(vectorId))
+    .prepare(`SELECT id, vector_id, name, states FROM schemes WHERE vector_id IN (${wanted.map(() => "?").join(", ")})`)
+    .bind(...wanted)
     .all<{ id: string; vector_id: string; name: string; states: string }>();
   const found = new Map(results.map(({ id, vector_id, name, states }) => [vector_id, { id, name, states: states.split("|") }]));
-  return ids.flatMap((id) => found.get(vectorId(id)) ?? []);
+  return wanted.flatMap((id) => found.get(id) ?? []);
 }
 
-/** A word in a scheme's name counts five times as much as one in its summary. */
-export async function schemesByWords(db: D1Database, input: string, k = NEAR): Promise<Scheme[]> {
+/**
+ * Schemes that share words with the question: all-India ones, or those of the wanted states (of every state if none).
+ * A word in a scheme's name counts five times as much as one in its summary.
+ */
+export async function schemesByWords(db: D1Database, input: string, group: "All" | string[], k = NEAR): Promise<Scheme[]> {
   const query = ftsQuery(input);
   if (!query) return [];
+  const states = group === "All" ? ["All"] : group;
+  const where = states.length ? states.map(() => "'|' || states || '|' LIKE '%|' || ? || '|%'").join(" OR ") : "states <> 'All'";
   const { results } = await db
-    .prepare("SELECT id FROM schemes_fts WHERE schemes_fts MATCH ? ORDER BY bm25(schemes_fts, 0, 5, 1) LIMIT ?")
-    .bind(query, k)
+    .prepare(
+      `SELECT id FROM schemes_fts WHERE schemes_fts MATCH ? AND id IN (SELECT id FROM schemes WHERE ${where})
+       ORDER BY bm25(schemes_fts, 0, 5, 1) LIMIT ?`,
+    )
+    .bind(query, ...states, k)
     .all<{ id: string }>();
-  return schemesById(db, results.map(({ id }) => id));
+  return schemesById(db, results.map(({ id }) => vectorId(id)));
 }
 
-/** The schemes closest in meaning. Word search takes over when that is down or its free quota is used up. */
-export async function findSchemes(env: Env, input: string, state?: string): Promise<Scheme[]> {
-  const near = await embed(env.AI, [input])
-    .then(([vector]) => env.VECTORS.query(vector!.slice(0, DIMENSIONS), { topK: NEAR }))
-    .then(({ matches }) => schemesById(env.DB, matches.map(({ id }) => id)))
-    .catch((error: Error) => {
+/**
+ * All-India schemes and state schemes are searched apart and then take turns. Together, the look-alike schemes of
+ * 36 states would fill the top. The state in the question beats the one chosen on the page. Other states' are left out.
+ * Without env.VECTORS, or when that is down or its free quota is used up, only shared words count.
+ */
+export async function findSchemes(
+  env: { DB: D1Database } & Partial<Pick<Env, "AI" | "VECTORS">>,
+  input: string,
+  state?: string,
+): Promise<Scheme[]> {
+  const named = statesNamed(input);
+  const wanted = named.length ? named.slice(0, 3) : state ? [state] : [];
+  const { DB, AI, VECTORS } = env;
+  const near = async (): Promise<Scheme[]> => {
+    if (!AI || !VECTORS) return [];
+    const [vector] = await embed(AI, [input]);
+    const values = vector!.slice(0, DIMENSIONS);
+    const answers = await Promise.all([
+      VECTORS.query(values, { topK: NEAR, namespace: "All" }),
+      ...(wanted.length ? wanted.map((namespace) => VECTORS.query(values, { topK: NEAR, namespace })) : [VECTORS.query(values, { topK: 100 })]),
+    ]);
+    // Each answer is asked for by itself, because D1 allows 100 values in one statement.
+    const lists = await Promise.all(answers.map(({ matches }) => schemesById(DB, matches.map(({ id }) => id))));
+    return lists.flat();
+  };
+  const [byMeaning, indiaWords, stateWords] = await Promise.all([
+    near().catch((error: Error) => {
       console.error(JSON.stringify({ part: "vector search", error: error.message }));
       return [];
-    });
-  const found = near.length ? near : await schemesByWords(env.DB, input);
-  const named = statesNamed(input);
-  return preferState(found, named.length ? named : state ? [state] : []);
+    }),
+    schemesByWords(DB, input, "All"),
+    schemesByWords(DB, input, wanted),
+  ]);
+  const all = new Map([...byMeaning, ...indiaWords, ...stateWords].map((scheme) => [scheme.id, scheme]));
+  const ids = (schemes: Scheme[]) => [...new Set(schemes.map(({ id }) => id))];
+  const isIndian = ({ states }: Scheme) => states.includes("All");
+  const isWanted = (s: Scheme) => !isIndian(s) && (!wanted.length || s.states.some((one) => wanted.includes(one)));
+  const india = mergeRanks(ids(byMeaning.filter(isIndian)), ids(indiaWords));
+  const own = mergeRanks(ids(byMeaning.filter(isWanted)), ids(stateWords));
+  return (wanted.length ? alternate(own, india) : alternate(india, own)).map((id) => all.get(id)!);
 }
 
 /** The passages closest to the question, from the official English text of the closest schemes. */

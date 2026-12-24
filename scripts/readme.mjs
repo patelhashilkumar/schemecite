@@ -10,7 +10,7 @@ const out = [];
 out.push("| Measure | English | Hindi | Gujarati |", "| --- | --- | --- | --- |");
 const s = answers?.summary.languages;
 const f = schemes?.fresh;
-out.push(row(`Right scheme among the four read, out of all schemes (fresh questions)`, ...three.map((l) => of(f?.rightSchemeInTop4.meaning[l], f?.asked[l]))));
+out.push(row(`Right scheme among the six read, out of all ${schemes?.total.toLocaleString("en") ?? ""} schemes (fresh questions)`, ...three.map((l) => of(f?.rightSchemeRead.both[l], f?.asked[l]))));
 out.push(row("Right passage in the first five, 97 schemes (fresh questions)", ...three.map((l) => of(fresh?.top5.vector[l], fresh?.asked[l]))));
 out.push(row("Answer has the right number", ...three.map((l) => of(s?.[l].rightNumber, s?.[l].ofNumberQuestions))));
 out.push(row("Trick questions refused", ...three.map((l) => of(s?.[l].trickRefused, s?.[l].ofTrick))));
@@ -21,7 +21,7 @@ if (answers) {
   out.push(`Middle (median) time for a new answer: **${answers.summary.medianSeconds.toFixed(1)} s**, measured from a laptop. Middle cost: **${answers.summary.medianNeurons} Neurons**.`);
   out.push(`One question was also asked in each of the other ten languages: **${of(other.rightNumber, other.ofNumberQuestions)}** had the right amount.`);
 }
-out.push("", `"Fresh" questions were written after search was finished, about schemes it was never tuned with. I wrote all the test`, "questions with an AI assistant, and a person still has to check the Hindi and Gujarati ones.", "");
+out.push("", `"Fresh" questions are about schemes that the search settings were never chosen with. I wrote all the test`, "questions with an AI assistant, and a person still has to check the Hindi and Gujarati ones.", "");
 if (main) {
   out.push("**Which search won?** Right passage in the first five, 40 questions per language on 97 schemes:", "", "| Method | English | Hindi | Gujarati | Hindi in English letters |", "| --- | --- | --- | --- | --- |");
   const names = { keyword: "Words only", vector: "**Meaning only (used)**", merged: "Both, merged", "merged+reranker": "Both, merged, then reranked" };

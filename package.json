@@ -18,6 +18,7 @@
     "eval:retrieval": "npm run eval:load && node eval/retrieval.ts",
     "eval:live-db": "wrangler d1 execute schemecite --local --persist-to .wrangler/live --file data/seed.sql",
     "eval:embed": "node eval/embed.ts",
+    "index:remote": "wrangler vectorize upsert schemecite-schemes --file data/scheme-index.ndjson --batch-size 500",
     "eval:schemes": "npm run eval:live-db && node eval/schemes.ts",
     "eval:answers": "npm run eval:live-db && node eval/answers.ts",
     "gate": "node eval/gate.ts",

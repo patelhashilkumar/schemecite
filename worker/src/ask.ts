@@ -3,7 +3,7 @@ import { completer } from "./complete.ts";
 import { LANGUAGES, type PageLanguage } from "./languages.ts";
 import { loadOfficial } from "./official.ts";
 import { hash } from "./quota.ts";
-import { type Passage, preferState, schemesByWords, search, statesNamed } from "./search.ts";
+import { type Passage, findSchemes, search } from "./search.ts";
 import { verify } from "./verify.ts";
 
 export interface Question {
@@ -71,8 +71,7 @@ export async function ask(env: Env, question: Question, cost: { neurons: number 
 
 /** Without any model: the benefits of the schemes whose names and summaries share words with the question. */
 export async function nearestByWords(db: D1Database, { input, lang, state }: Question): Promise<Passage[]> {
-  const named = statesNamed(input);
-  const schemes = preferState(await schemesByWords(db, input), named.length ? named : state ? [state] : []).slice(0, 3);
+  const schemes = (await findSchemes({ DB: db }, input, state)).slice(0, 3);
   const pages = await Promise.all(schemes.map(({ id }) => loadOfficial(db, id, lang).catch(() => null)));
   return pages.flatMap((page) => page?.passages.find((p) => p.section === "benefits") ?? page?.passages[0] ?? []);
 }

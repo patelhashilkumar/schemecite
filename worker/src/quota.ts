@@ -1,8 +1,9 @@
 /**
- * Searches a day for all visitors together. Vectorize's free limit is 30 million dimensions a month:
- * (900 a day x 31 days + 5,268 schemes) x 900 dimensions is 29.9 million.
+ * Questions a day for all visitors together. Each one asks the vector index up to twice (more only if several states
+ * are named). Vectorize's free limit is 30 million dimensions a month: (2 x 440 a day x 31 days + 5,285 vectors) x 900
+ * dimensions is 29.3 million.
  */
-export const SEARCHES_PER_DAY = 900;
+export const SEARCHES_PER_DAY = 440;
 /** Pages read from myscheme.gov.in in a day, so that we are never a burden to it. Each is kept for a week. */
 export const OFFICIAL_PER_DAY = 3000;
 /** Questions a day for one visitor. A repeated question is answered from the cache and is not counted. */

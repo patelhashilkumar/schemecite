@@ -59,9 +59,10 @@ The site rewrites Hindi in English letters to Hindi script before searching.
 ## How an answer is made
 
 1. **Hide** Aadhaar, phone, PAN and email in the question before it is stored or sent anywhere.
-2. **Find** the closest four schemes out of all of them by meaning (`bge-m3` vectors in Vectorize). A state in the
+2. **Find** six schemes by meaning (`bge-m3` vectors in Vectorize) and by shared words. All-India schemes and state
+   schemes are searched apart and take turns, because look-alike schemes of 36 states would fill the top. A state in the
    question, or the one chosen on the page, removes other states' schemes. That rule is plain code.
-3. **Read** the official text of those four schemes and keep the five closest passages.
+3. **Read** the official text of those six schemes and keep the five closest passages.
 4. **Answer** with Gemma 4 26B on Workers AI: short claims, each with the numbers of its passages.
 5. **Check** each claim. Code first: a cited passage must exist, and every number in the claim must be in it.
    Then the model checks the meaning. A claim that fails is dropped. No claims left means a refusal.
@@ -94,7 +95,7 @@ Search and answers need a Cloudflare account, because the models run there. The 
 | --- | --- | --- |
 | `npm test`, `npm run typecheck`, `uv run pytest` | All tests | 0 |
 | `npm run gate` | Fails if the saved answers got worse (also runs in CI) | 0 |
-| `npm run eval:schemes` | Is the right scheme among the four that are read? | about 10 |
+| `npm run eval:schemes` | Is the right scheme among the six that are read? | about 10 |
 | `npm run eval:answers` | Asks the missing test questions, then scores all | about 50 each |
 | `npm run eval:retrieval` | The first search experiment, four methods on 97 schemes | about 500 |
 | `npm run readme` | Writes the tables above from `results/` | 0 |

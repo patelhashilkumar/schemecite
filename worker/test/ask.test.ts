@@ -22,6 +22,8 @@ const env = () =>
     VECTORS: { query: async () => ({ matches: [{ id: "gspsg", score: 1 }, { id: "ignwps", score: 0.9 }] }) },
     AI: {
       run: async (model: string, input: any) => {
+        // The Gujarat pension is the closest passage.
+        if (input.contexts) return { response: input.contexts.map(({ text }: { text: string }, id: number) => ({ id, score: Number(text.startsWith("Ganga")) - id / 100 })) };
         if (model.includes("bge")) return { data: [new Array(1024).fill(0.1)] };
         modelCalls.push(JSON.stringify(input));
         const reply = replies.shift();
@@ -88,7 +90,8 @@ test("personal numbers never reach the model or the database", async () => {
 });
 
 test("Hindi in English letters is rewritten before searching", async () => {
-  replies = [{ hindi: "विधवा पेंशन कैसे मिलेगी" }, ...structuredClone(GOOD)];
+  // Too few passages to need scoring: the two of the all-India pension come first, then Gujarat's.
+  replies = [{ hindi: "विधवा पेंशन कैसे मिलेगी" }, { claims: [{ text: "Gujarat gives ₹1,250 a month.", sources: [3] }] }, structuredClone(GOOD[1])];
   const { body } = await ask({ input: "vidhva pension kaise milegi", lang: "en" });
   expect(body.refused).toBe(false);
   expect(modelCalls[1]).toContain("विधवा पेंशन कैसे मिलेगी");
@@ -118,7 +121,7 @@ describe("limits", () => {
     const { status, body } = await ask({ input: "Ganga Swarupa pension", lang: "en" });
     expect(status).toBe(503);
     expect(body.reason).toBe("budget");
-    expect(body.passages[0].schemeId).toBe("gspsg");
+    expect(body.passages.map((p: { schemeId: string }) => p.schemeId)).toContain("gspsg");
     expect(modelCalls).toEqual([]);
   });
 
