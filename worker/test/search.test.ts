@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vitest";
 import { merge } from "../../eval/passages";
 import { type Scheme, findSchemes, ftsQuery, normalise, preferState, search, statesNamed } from "../src/search";
-import { openDatabase } from "./database";
+import { LONG_ID, openDatabase } from "./database";
 
 let database: Awaited<ReturnType<typeof openDatabase>>;
 let nearest: string[] | Error = [];
@@ -72,6 +72,11 @@ describe("finding schemes", () => {
     nearest = ["ignwpsp", "ignwps", "gspsg"];
     expect(ids(await findSchemes(env(), "widow pension in Gujarat", "Punjab"))).toEqual(["gspsg", "ignwps"]);
     expect(ids(await findSchemes(env(), "widow pension", "Punjab"))).toEqual(["ignwpsp", "ignwps"]);
+  });
+
+  test("a scheme whose id is too long for the vector index is still found", async () => {
+    nearest = [LONG_ID.slice(0, 64)];
+    expect(ids(await findSchemes(env(), "treatment"))).toEqual([LONG_ID]);
   });
 
   test("word search answers when meaning search is out of quota, also in Gujarati", async () => {

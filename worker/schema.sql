@@ -6,7 +6,8 @@ DROP TABLE IF EXISTS schemes_fts;
 DROP TABLE IF EXISTS schemes;
 
 -- states: names joined with "|", or "All" for the whole country.
-CREATE TABLE schemes (id TEXT PRIMARY KEY, name TEXT NOT NULL, states TEXT NOT NULL);
+-- vector_id: the id in Vectorize, which stops at 64 bytes.
+CREATE TABLE schemes (id TEXT PRIMARY KEY, vector_id TEXT NOT NULL UNIQUE, name TEXT NOT NULL, states TEXT NOT NULL);
 
 -- For word search, the backup when meaning search is down. The default tokenizer cuts Indian words at vowel signs
 -- (Unicode marks, Mn and Mc). name and body went through normalise(); queries need the same step.

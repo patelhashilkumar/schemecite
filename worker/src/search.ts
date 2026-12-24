@@ -85,14 +85,17 @@ export function preferState(schemes: Scheme[], wanted: string[]): Scheme[] {
   return mixed;
 }
 
+/** Ids in Vectorize stop at 64 bytes, and two official ones are longer. All of them are plain ASCII. */
+export const vectorId = (id: string) => id.slice(0, 64);
+
 async function schemesById(db: D1Database, ids: string[]): Promise<Scheme[]> {
   if (!ids.length) return [];
   const { results } = await db
-    .prepare(`SELECT id, name, states FROM schemes WHERE id IN (${ids.map(() => "?").join(", ")})`)
-    .bind(...ids)
-    .all<{ id: string; name: string; states: string }>();
-  const byId = new Map(results.map((row) => [row.id, { ...row, states: row.states.split("|") }]));
-  return ids.flatMap((id) => byId.get(id) ?? []);
+    .prepare(`SELECT id, vector_id, name, states FROM schemes WHERE vector_id IN (${ids.map(() => "?").join(", ")})`)
+    .bind(...ids.map(vectorId))
+    .all<{ id: string; vector_id: string; name: string; states: string }>();
+  const found = new Map(results.map(({ id, vector_id, name, states }) => [vector_id, { id, name, states: states.split("|") }]));
+  return ids.flatMap((id) => found.get(vectorId(id)) ?? []);
 }
 
 /** A word in a scheme's name counts five times as much as one in its summary. */

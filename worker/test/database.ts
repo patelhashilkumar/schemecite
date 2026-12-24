@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { getPlatformProxy } from "wrangler";
 import { type Reply, toPassages } from "../src/official";
-import { normalise } from "../src/search";
+import { normalise, vectorId } from "../src/search";
 
 const paragraph = (text: string) => [{ type: "paragraph", children: [{ text }] }];
 const reply = (name: string, benefits: string, eligibility: string): Reply => ({
@@ -12,11 +12,14 @@ const reply = (name: string, benefits: string, eligibility: string): Reply => ({
     eligibilityCriteria: { eligibilityDescription: paragraph(eligibility) },
   },
 });
+/** A real one. Vectorize ids stop at 64 bytes. */
+export const LONG_ID = "amakcbkassistance-for-major-ailments-karmika-chikitsa-bhagya-kbocwwb";
 const SCHEMES: [string, string, string[], Reply][] = [
   ["gspsg", "Ganga Swarupa Pension ગંગા સ્વરૂપા", ["Gujarat"], reply("Ganga Swarupa Pension", "₹1,250 a month.", "Widows of Gujarat.")],
   ["ignwps", "National Widow Pension", ["All"], reply("National Widow Pension", "₹300 a month.", "Widows aged 40 to 79.")],
   ["ignwpsp", "Widow Pension Punjab", ["Punjab"], reply("Widow Pension Punjab", "₹300 a month.", "Widows of Punjab.")],
   ["pm-kisan", "PM-KISAN farmers", ["All"], reply("PM-KISAN", "₹6000 a year.", "Farmers with land.")],
+  [LONG_ID, "Karmika Chikitsa Bhagya", ["Karnataka"], reply("Karmika Chikitsa Bhagya", "Help with treatment.", "Workers.")],
   ["pmjjby", "Jeevan Jyoti Bima insurance", ["All"], {}], // not saved yet, so it is read live
 ];
 const TABLES = ["counts", "spend", "visits", "answers", "official", "schemes", "schemes_fts"];
@@ -32,7 +35,7 @@ export async function openDatabase() {
     await db.batch([
       ...TABLES.map((table) => db.prepare(`DELETE FROM ${table}`)),
       ...SCHEMES.flatMap(([id, name, states, page]) => [
-        db.prepare("INSERT INTO schemes VALUES (?, ?, ?)").bind(id, name, states.join("|")),
+        db.prepare("INSERT INTO schemes VALUES (?, ?, ?, ?)").bind(id, vectorId(id), name, states.join("|")),
         db.prepare("INSERT INTO schemes_fts VALUES (?, ?, '')").bind(id, normalise(name)),
         ...(page.scheme
           ? (["en", "gu", "hi"] as const).map((lang) =>

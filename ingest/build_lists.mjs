@@ -8,7 +8,7 @@
  *   data/scheme-texts.json                what eval/embed.ts turns into vectors
  */
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { normalise } from "../worker/src/search.ts";
+import { normalise, vectorId } from "../worker/src/search.ts";
 import { LANGUAGES } from "../worker/src/languages.ts";
 import { TOPICS, topicsOf } from "./topics.mjs";
 
@@ -56,7 +56,7 @@ const rows = schemes.flatMap((s) => {
   const names = [...new Set(LANGS.map((lang) => nameIn(lang, s)))].join(" / ");
   const summary = [s.briefDescription, ...(s.tags ?? [])].filter(Boolean).join(" ");
   return [
-    `INSERT INTO schemes VALUES (${[s.slug, s.schemeName.trim(), s.beneficiaryState.join("|")].map(quote).join(", ")});`,
+    `INSERT INTO schemes VALUES (${[s.slug, vectorId(s.slug), s.schemeName.trim(), s.beneficiaryState.join("|")].map(quote).join(", ")});`,
     `INSERT INTO schemes_fts VALUES (${[s.slug, normalise(names), normalise(summary)].map(quote).join(", ")});`,
   ];
 });
