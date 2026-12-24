@@ -1,62 +1,81 @@
 # SchemeCite
 
-Ask about Indian government schemes in English, Hindi or Gujarati and see the exact official passage behind the answer.
-
-This is a student project, not an official service. Check the linked scheme page before you apply.
+Every Indian central and state government scheme, in 13 languages, with the official words behind each answer.
 
 **Live:** <https://schemecite.your-people.workers.dev>
 
-**Status:** Task 1 of 6. You choose a language, what you need, a scheme and a question, and get the official passage.
-The steps work in English, Hindi and Gujarati, but the official text is English only for now: the Hindi and Gujarati
-sources, and three more schemes, are in the repo but stay off the live site until their reuse terms are settled.
+![SchemeCite: choose a language, a state and a need](docs/screenshot.png)
 
-## Run it
+This is a student project, not an official service. Check the linked scheme page before you apply.
 
-You need [uv](https://docs.astral.sh/uv/) and Node.js 22.19 or newer.
+## What it does
 
-```sh
-uv sync
-npm install
-npm run dev            # loads the data and starts the site on your computer
-```
+- **Six steps with pictures:** language, state, need, scheme, question, answer. No typing needed.
+- **Ask box:** a short answer in your language. Each line has a number that opens the official passage it came from.
+  If the official pages do not hold the answer, it says so and does not guess.
+- **Check what I can get:** ten schemes with simple age and income rules. Ordinary code, and nothing leaves your device.
 
-Tests: `uv run pytest` for the data, `npm test` and `npm run typecheck` for the site.
+The list and the text come from [myScheme](https://www.myscheme.gov.in/), the government's own directory. The text is
+read live and each copy is kept for a week, so a page still opens when the government site is down.
 
-## How the data is made
+## Results
 
-1. `ingest/snapshot.py` trims a saved page to its scheme text (`data/raw/`).
-2. `ingest/ocr.py` reads the Hindi PDFs as images and checks every number (`data/ocr/`). You only need this step,
-   with Tesseract and Poppler, to redo the OCR.
-3. `ingest/parse.py` splits each source into passages by section (`data/passages.jsonl`).
-4. `ingest/load.py` writes the SQL that fills D1.
-
-`ingest/sources.json` lists every source with its link and fetch date.
-
-## The website
-
-Plain HTML, CSS and JavaScript in `public/`, with no build step. `content.js` holds every label in three languages and the
-amount shown for each scheme; a test checks that each amount is in the official text. `data/schemes.json` is written by
-`uv run python -m ingest.load --public`. The steps read only that file, so they keep working when the search limit is used up.
+<!-- results: written by `npm run readme` from results/*.json -->
+<!-- /results -->
 
 ## What fails
 
-These are about the search box, not the steps:
+<!-- fails -->
+<!-- /fails -->
 
-- "who cannot get PM-KISAN" shows who *can* get it first. Keyword search does not understand "cannot".
-- "documents required Ujjwala" shows PM-KISAN's documents first, because short passages with common words score high.
+## How an answer is made
 
-Task 2 measures search properly and tries to fix this.
+1. **Hide** Aadhaar, phone, PAN and email in the question before it is stored or sent anywhere.
+2. **Find** the closest four schemes out of all of them by meaning (`bge-m3` vectors in Vectorize). A state in the
+   question, or the one chosen on the page, removes other states' schemes. That rule is plain code.
+3. **Read** the official text of those four schemes and keep the five closest passages.
+4. **Answer** with Gemma 4 26B on Workers AI: short claims, each with the numbers of its passages.
+5. **Check** each claim. Code first: a cited passage must exist, and every number in the claim must be in it.
+   Then the model checks the meaning. A claim that fails is dropped. No claims left means a refusal.
+
+Text from web pages and visitors is always sent as data, and even an answer that obeyed a trick has to pass step 5.
+
+**The government's translations contain wrong numbers.** For example, the Hindi page of PM Jeevan Jyoti Bima gave the
+yearly premium as ₹4336; the English page says ₹436. So every translated line is compared with the English one, and
+a line whose numbers differ is shown in English instead.
 
 ## Limits
 
-20 searches a minute per visitor and 3,000 a day for everyone, set in `wrangler.jsonc` and `worker/src/quota.ts`.
-What people type is not saved.
+Everything runs on free plans. Each visitor can ask 10 new questions a day, and the app stops at 3,500 of the
+10,000 free Neurons a day. After that the saved examples, the six steps and a plain word search still work.
+Visitors are counted with a hash that changes every day. Questions are never stored.
+
+## Run it
+
+You need Node.js 22.19 or newer, and [uv](https://docs.astral.sh/uv/) for the search experiment.
+
+```sh
+npm install
+npm run lists         # downloads the official lists, about 20 minutes, one polite request at a time
+npm run load:local && npm run dev
+```
+
+Search and answers need a Cloudflare account, because the models run there. The steps do not.
+
+| Command | What it does | Neurons |
+| --- | --- | --- |
+| `npm test`, `npm run typecheck`, `uv run pytest` | All tests | 0 |
+| `npm run gate` | Fails if the saved answers got worse (also runs in CI) | 0 |
+| `npm run eval:schemes` | Is the right scheme among the four that are read? | about 10 |
+| `npm run eval:answers` | Asks the missing test questions, then scores all | about 50 each |
+| `npm run eval:retrieval` | The first search experiment, four methods on 97 schemes | about 500 |
+| `npm run readme` | Writes the tables above from `results/` | 0 |
+
+`PLAN.md` is the plan this followed and [docs/research.md](docs/research.md) has the sources, their terms and what
+changed from the plan.
 
 ## Credits
 
-Pictures were drawn for this project. Fonts: Baloo 2 and Baloo Bhai 2 by Ek Type, under the Open Font License.
-
-Scheme text comes from [myScheme](https://www.myscheme.gov.in/) (Digital India Corporation, MeitY), the
-[Women and Child Development Department, Gujarat](https://wcd.gujarat.gov.in/) and
-[Jan Suraksha](https://jansuraksha.gov.in/) (Department of Financial Services).
-[docs/research.md](docs/research.md) records each site's terms.
+Scheme names and text: [myScheme](https://www.myscheme.gov.in/) by Digital India Corporation, MeitY, Government of India;
+its translations are made with Bhashini. Its copyright policy allows reuse with credit if the text stays accurate.
+Fonts: the Baloo family by Ek Type, Open Font License. Pictures were drawn for this project.

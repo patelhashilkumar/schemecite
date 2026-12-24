@@ -21,6 +21,7 @@
     "eval:schemes": "npm run eval:live-db && node eval/schemes.ts",
     "eval:answers": "npm run eval:live-db && node eval/answers.ts",
     "gate": "node eval/gate.ts",
+    "readme": "node scripts/readme.mjs",
     "check:live": "node scripts/check-live.mjs"
   },
   "devDependencies": {

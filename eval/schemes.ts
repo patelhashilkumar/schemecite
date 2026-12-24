@@ -11,7 +11,8 @@ import { findSchemes, schemesByWords } from "../worker/src/search.ts";
 import { readQuestions } from "./shared.ts";
 
 const { env, dispose } = await getPlatformProxy<Env>({ persist: { path: ".wrangler/live/v3" } });
-const report: Record<string, unknown> = { date: new Date().toISOString() };
+const total = await env.DB.prepare("SELECT count(*) AS n FROM schemes").first<number>("n");
+const report: Record<string, unknown> = { date: new Date().toISOString(), total };
 for (const [name, file] of [["main", "eval/questions.jsonl"], ["fresh", "eval/fresh.jsonl"]] as const) {
   const asked: Record<string, number> = {};
   const meaning: Record<string, number> = {};

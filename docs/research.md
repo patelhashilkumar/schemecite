@@ -1,13 +1,15 @@
 # Research notes, 24 December 2026
 
-What was checked before Task 1, and where PLAN.md needs to change.
+What was checked, and where the project moved away from PLAN.md.
 
 ## Changes to the plan
 
 | PLAN.md says | What I found | What we do |
 | --- | --- | --- |
-| Sources give English, Hindi and Gujarati | myScheme's `/hi/` and `/gu/` pages translate only the headings. The scheme text stays in English (checked on PM-KISAN, PMSBY and Ganga Swarupa Pension) | English from myScheme, Gujarati from wcd.gujarat.gov.in, Hindi from the Jan Suraksha rules |
-| Docling or PaddleOCR-VL-1.8 for scanned pages | PaddleOCR-VL's published language list has Hindi but not Gujarati. The 1.8 notes add other scripts and do not mention Gujarati | Tesseract 5 for Hindi, which is small and needs no GPU |
+| About 100 schemes, chosen by hand | The search page of myScheme loads its whole list, 5,268 schemes with states and tags, in 53 requests per language | All of them, by state. `npm run lists` |
+| Sources give English, Hindi and Gujarati | **My first finding was wrong.** Opening `/hi/schemes/…` directly shows English paragraphs, so I reported that no Hindi exists. Changing the language on the page loads a full translation, in 14 languages besides English | Official text in 13 languages, read live |
+| (not in the plan) | The translations are made by a machine and some amounts are wrong. Hindi PMJJBY gives the premium as ₹4336, not ₹436 | Every line's numbers are compared with the English page |
+| (not in the plan) | myscheme.gov.in answers 403 to a request without a User-Agent, and 200 to one that says who it is | We send "SchemeCite student project", keep each page for a week and read at most 3,000 a day |
 | The tokenizer setting keeps whole words | True, but a hidden character (U+200C) inside some words still splits them, and "૧૨૫૦" does not match "1250" | `normalise()` in `ingest/text.py`. The Worker must do the same to every query in Task 2 |
 | `Passage` has no scheme name | The Data section says to keep the name with each passage | Added `schemeName` |
 | Workers: "50 outside calls per request" | Still true for outside calls. Calls to Cloudflare's own services have a separate limit of 1,000 | Nothing to change |
@@ -21,6 +23,7 @@ What was checked before Task 1, and where PLAN.md needs to change.
 - Workers AI: 10,000 free Neurons a day. Gemma 4 26B is still on the free plan and costs 9,091 Neurons per million
   input tokens and 27,273 per million output tokens. `bge-m3` 1,075, `bge-reranker-base` 283.
 - Vectorize free plan: 5 million stored dimensions. `bge-m3` uses 1,024 per passage, so about 4,880 passages fit.
+  All schemes need 5,268 vectors, so the site keeps the first 900 numbers of each. See results/schemes.json.
 - Thinking can be switched off with `chat_template_kwargs: { enable_thinking: false }`. Test this on Gemma in Task 3.
 - Cloudflare now recommends its new `cf` tool for new projects. We use Wrangler because loading a large SQL file
   into D1 still needs it.
@@ -30,28 +33,18 @@ What was checked before Task 1, and where PLAN.md needs to change.
 | Site | What it allows | Status |
 | --- | --- | --- |
 | myscheme.gov.in | [Copyright policy](https://www.myscheme.gov.in/copyright-policy): free to reproduce if accurate, not misleading, and the source is shown prominently. `robots.txt` allows scheme pages. The [terms of use](https://www.myscheme.gov.in/terms-of-use) say nothing about automated download | OK with credit |
-| wcd.gujarat.gov.in | No reuse policy found, only a copyright line | **Ask or decide before going public** |
-| jansuraksha.gov.in | No reuse policy found | **Ask or decide before going public** |
+| wcd.gujarat.gov.in, jansuraksha.gov.in | No reuse policy found | Not used, and not in this repo |
 | cmhelpline.cg.gov.in, yuvasathi.in | "All rights reserved" (Hindi text, looked at only) | Not used |
 
-Each page used was fetched once, on 24 December 2026.
+myScheme's Kashmiri and Maithili versions are not on the site yet: nobody has written the page's own text in them.
 
 ## Problems in the sources
 
-- **Broken text in PDFs.** The Hindi rules PDFs have a garbled text layer, so they are read as images. Hindi-only OCR
-  turned "18 to 70 years" into "8 to 70 years". `ingest/ocr.py` now compares every number with the PDF and saves
-  nothing if one differs. It cannot catch a misread word, so the Hindi text still needs a check by eye.
-- **Gujarati rules PDFs left out.** They use an old non-Unicode font, and OCR of their slanted type was unreadable.
-  This means PMSBY and PMJJBY have no Gujarati text yet.
-- **Hidden tabs.** myScheme loads only the open "how to apply" tab. Missing: offline steps for APY, online steps for
-  PMSBY and PMJJBY. The snapshots mark this with `missing-tab`.
+- **Hidden tabs.** myScheme loads only the open "how to apply" tab. The saved pages of the search
+  experiment (`data/raw/`) mark this with `missing-tab`. The live site reads all tabs.
 - **Blank section.** "Documents Required" is empty on myScheme for PMSBY and PMJJBY.
-- **Likely mistakes on official pages**, kept as they are: the Mahila Swavlamban page gives its income limits as
-  "રૂ.૧.૨૦ હજાર" and "રૂ.૧.૫૦ હજાર" (1.20 and 1.50 *thousand*), probably meaning lakh. The PMSBY page says
-  "Coverage under PMJJBY".
-- **Old PDFs.** The Gujarati Atal Pension FAQ was made in February 2016. Check the date on any PDF before using it.
+- **Likely mistakes on official pages** are kept as they are: the PMSBY page says "Coverage under PMJJBY".
 
 ## Not checked yet
 
-Groq and Gemini limits (they show in your own account), the visual page retriever (Task 5), and whether
-`schemecite.your-people.workers.dev` is free.
+Groq as the backup model: the code has a switch for it, but it was never run, because it needs an account key.
