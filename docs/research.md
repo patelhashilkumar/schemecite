@@ -54,4 +54,4 @@ Each page used was fetched once, on 24 December 2026.
 ## Not checked yet
 
 Groq and Gemini limits (they show in your own account), the visual page retriever (Task 5), and whether
-`schemecite.your-people.workers.dev` is free. quality gate must be ready before Task 6.
+`schemecite.your-people.workers.dev` is free.

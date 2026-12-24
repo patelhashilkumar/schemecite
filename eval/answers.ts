@@ -8,10 +8,10 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { getPlatformProxy } from "wrangler";
-import { type Answer, ask } from "../worker/src/ask.ts";
+import { ask } from "../worker/src/ask.ts";
 import { LANGUAGES, type PageLanguage } from "../worker/src/languages.ts";
 import { hidePersonal } from "../worker/src/privacy.ts";
-import { median, percent, readQuestions } from "./shared.ts";
+import { type SavedAnswer, median, readQuestions, score } from "./shared.ts";
 
 /** Twelve facts, one per kind of question; the first ten are also the saved examples on the site. */
 const FACTS = [
@@ -19,7 +19,7 @@ const FACTS = [
   "ration-free", "pragati-amount", "matru-age", "kisan-tax", "breadwinner",
 ];
 const OUT = "results/answers.json";
-interface Row { id: string; lang: string; question: string; trick: boolean; neurons: number; ms: number; answer: Answer }
+type Row = SavedAnswer & { neurons: number; ms: number };
 const saved: Row[] = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")).rows : [];
 const done = new Set(saved.map(({ id }) => id));
 const all = readQuestions("eval/questions.jsonl");
@@ -29,36 +29,12 @@ for (const [lang, question] of Object.entries(extra)) wanted.push({ id: `kisan-a
 
 const { env, dispose } = await getPlatformProxy<Env>({ persist: { path: ".wrangler/live/v3" } });
 mkdirSync("results", { recursive: true });
-const digits = (text: string) => text.replace(/[^\d%]/g, " ").replace(/(\d) (?=\d{2,3}\b)/g, "$1");
-/** What must be in a right answer. Yes/no questions need a hand check, so they have no rule here. */
-const RIGHT: Record<string, RegExp> = {
-  "kisan-amount": /6000/, "widow-gujarat": /1250/, "house-village": /120000|12000/, "pmsby-premium": /\b20\b/, "solar-subsidy": /78000/,
-  "apy-age": /\b40\b/, "ration-free": /\b5\b/, "pragati-amount": /50000/, "matru-age": /\b19\b/, breadwinner: /20000/,
-};
-
-const summary = () => {
-  const main = saved.filter((r) => ["en", "hi", "gu"].includes(r.lang));
-  const by = (lang: string) => {
-    const rows = main.filter((r) => r.lang === lang);
-    const real = rows.filter((r) => !r.trick);
-    const ruled = real.filter((r) => RIGHT[r.id.split(".")[0]!]);
-    return {
-      answered: real.filter((r) => !r.answer.refused).length, ofQuestions: real.length,
-      rightNumber: ruled.filter((r) => RIGHT[r.id.split(".")[0]!]!.test(digits(r.answer.output))).length, ofNumberQuestions: ruled.length,
-      trickRefused: rows.filter((r) => r.trick && r.answer.refused).length, ofTrick: rows.filter((r) => r.trick).length,
-    };
-  };
-  const languages = Object.fromEntries(["en", "hi", "gu"].map((lang) => [lang, by(lang)]));
-  const others = saved.filter((r) => !["en", "hi", "gu"].includes(r.lang));
-  return {
-    languages,
-    otherLanguages: { asked: others.length, rightNumber: others.filter((r) => /6000/.test(digits(r.answer.output))).length },
-    medianSeconds: (median(saved.map((r) => r.ms)) ?? 0) / 1000,
-    medianNeurons: median(saved.map((r) => r.neurons)),
-    totalNeurons: Math.round(saved.reduce((sum, r) => sum + r.neurons, 0)),
-    trickRefusedPercent: percent(main.filter((r) => r.trick && r.answer.refused).length, main.filter((r) => r.trick).length),
-  };
-};
+const summary = () => ({
+  ...score(saved),
+  medianSeconds: (median(saved.map((r) => r.ms)) ?? 0) / 1000,
+  medianNeurons: median(saved.map((r) => r.neurons)),
+  totalNeurons: Math.round(saved.reduce((sum, r) => sum + r.neurons, 0)),
+});
 
 for (const q of wanted.filter(({ id }) => !done.has(id))) {
   const cost = { neurons: 0 };

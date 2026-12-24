@@ -13,16 +13,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      - uses: astral-sh/setup-uv@v8
+      - run: npm run gate # saved answers must not get worse; no AI is called
+      - run: pipx install uv
       - run: uv run ruff check .
       - run: uv run pytest -q
-  answers:
-    # Compares the saved answers in this change with the baseline. No AI is called, so it costs nothing.
-    runs-on: ubuntu-latest
-    permissions: { contents: read, pull-requests: write }
-    steps:
-      - uses: actions/checkout@v7
-      - uses: patelhashilkumar/quality gate@main
-        with:
-          suite: eval/suite.yaml
-          baseline: eval/baseline.json
