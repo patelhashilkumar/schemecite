@@ -1,7 +1,8 @@
 """Write data/seed.sql, which rebuilds the D1 search tables from the parsed passages.
 
 Usage: npm run load:local      every passage, into the local D1
-       npm run load:remote     only sources marked publicReuse in sources.json, into the live D1
+       npm run load:remote     only sources marked publicReuse in sources.json, into the live D1.
+                               Also writes public/data/schemes.json, which the step-by-step pages read
 """
 
 import json
@@ -12,6 +13,7 @@ from ingest.parse import DATA, SOURCES, load_passages
 from ingest.text import normalise
 
 SCHEMA = Path(__file__).parent / "schema.sql"
+WEBSITE_DATA = DATA.parent / "public" / "data" / "schemes.json"
 
 
 def quote(value: str) -> str:
@@ -34,9 +36,19 @@ def public_only(passages: list[dict]) -> list[dict]:
     return [p for p in passages if p["url"] in cleared]
 
 
+def website_data(passages: list[dict]) -> dict:
+    schemes: dict[str, dict] = {}
+    for p in passages:
+        scheme = schemes.setdefault(p["schemeId"], {"url": p["url"], "fetchedAt": p["fetchedAt"], "passages": []})
+        scheme["passages"].append({"id": p["id"], "section": p["section"], "text": p["text"]})
+    return schemes
+
+
 if __name__ == "__main__":
     passages, target = load_passages(), DATA / "seed.sql"
     if "--public" in sys.argv:
         passages, target = public_only(passages), DATA / "seed-public.sql"
+        website = json.dumps(website_data(passages), ensure_ascii=False, indent=1) + "\n"
+        WEBSITE_DATA.write_text(website, encoding="utf-8", newline="\n")
     target.write_text(seed_sql(passages), encoding="utf-8", newline="\n")
     print(f"{target.name}: {len(passages)} passages")

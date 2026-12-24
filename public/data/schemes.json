@@ -1,0 +1,639 @@
+{
+ "pm-kisan": {
+  "url": "https://www.myscheme.gov.in/schemes/pm-kisan",
+  "fetchedAt": "2026-12-24",
+  "passages": [
+   {
+    "id": "pm-kisan.en.details",
+    "section": "other",
+    "text": "Details\nObjective\nThe scheme aims to supplement the financial needs of all landholding farmers’ families by procuring various inputs to ensure proper crop health and appropriate yields, commensurate with the anticipated farm income as well as for domestic needs. Under the scheme an amount of ₹ 6000/- per year is released by the Central Government online directly into the bank accounts of the eligible farmers under Direct Benefit Transfer mode, subject to certain exclusions."
+   },
+   {
+    "id": "pm-kisan.en.benefits",
+    "section": "benefits",
+    "text": "Benefits\nFinancial benefit of Rs. 6000 per annum per family payable in three equal installments of Rs 2000 each, every four months."
+   },
+   {
+    "id": "pm-kisan.en.eligibility",
+    "section": "eligibility",
+    "text": "Eligibility\nAll landholding farmers' families, which have cultivable land holding in their names are eligible to get benefit under the scheme."
+   },
+   {
+    "id": "pm-kisan.en.exclusions",
+    "section": "eligibility",
+    "text": "Exclusions\nThe following categories of beneficiaries of higher economic status shall not be eligible for benefit under the scheme:\n- All Institutional Land holders.\n- Farmer families in which one or more of its members belong to following categories\n- Former and present holders of constitutional posts\n- Former and present Ministers/ State Ministers and former/present Members of LokSabha/ RajyaSabha/ State Legislative Assemblies/ State Legislative Councils,former and present Mayors of Municipal Corporations, former and present Chairpersons of District Panchayats.\n- All serving or retired officers and employees of Central/ State Government Ministries /Offices/Departments and its field units Central or State PSEs and Attached offices /Autonomous Institutions under Government as well as regular employees of the Local Bodies (Excluding Multi Tasking Staff /Class IV/Group D employees)\n- All superannuated/retired pensioners whose monthly pension is Rs.10,000/-or more (Excluding Multi Tasking Staff / Class IV/Group D employees) of above category\n- All Persons who paid Income Tax in last assessment year\n- Professionals like Doctors, Engineers, Lawyers, Chartered Accountants, and Architects registered with Professional bodies and carrying out profession by undertaking practices."
+   },
+   {
+    "id": "pm-kisan.en.application-process",
+    "section": "apply",
+    "text": "Application Process\nOnline - via CSCs\nStep 1: The following are the prerequisites for the enrollment process:\n- Aadhaar Card\n- Landholding paper\n- Savings bank account\nStep 2: The VLE will fill in the complete details of farmer registration details like State, district, subdistrict block, and village, key in the Aadhaar number, Name of the beneficiary, category, Bank detail, Land Registration ID, and Date of birth as printed on Aadhaar card for authentication..\nStep 3: The VLE will fill in the Land details like Survey/ Kahta No., Khasra no., and area of land as mentioned in land holding papers.\nStep 4: Upload the supporting documents like Land, Aadhar, and Bank passbook.\nStep 5: Self-declaration accept and save the application form.\nStep 6: After saving the application form make payment through CSC ID.\nStep 7: Check the Beneficiary status through the Aadhaar number.\nYou need to sign in before applying for schemes\nCancelSign In\nYou're being redirected to an external website. By proceeding, your details will be shared with the relevant department.\nCancelOk\nYour mobile number will be shared with Jan Samarth and you will be redirected to external website.\nCancelOk\nSomething went wrong. Please try again later.\nOk\nYou have already submitted an application for this scheme. You may apply again only after 30 days i.e. after\nOk\nIt seems you have already initiated your application earlier.To know more please visit\nCancel\nApply Now"
+   },
+   {
+    "id": "pm-kisan.en.documents-required",
+    "section": "documents",
+    "text": "Documents Required\nIndicative Documents\n- Aadhaar Card\n- Landholding papers\n- Savings Bank Account."
+   },
+   {
+    "id": "pm-kisan.en.faq-1",
+    "section": "other",
+    "text": "Whether the benefits of the scheme are admissible to only Small & Marginal Farmers' (SMF) families?\nNo. The Scheme for all farmer families irrespective of the size of their landholdings"
+   },
+   {
+    "id": "pm-kisan.en.faq-2",
+    "section": "other",
+    "text": "Will any individual or farmer family owning more than 2 hectare of cultivable land get any benefit under the scheme?\nYes. The ambit of the scheme has been extended to cover all farmer families, irrespective of the size of their land holdings."
+   },
+   {
+    "id": "pm-kisan.en.faq-3",
+    "section": "other",
+    "text": "What are the benefit of the scheme?\nUnder the PM-KISAN scheme, all landholding farmers' families shall be provided the financial benefit of Rs.6000 per annum per family payable in three equal installments of Rs.2000 each, every four months."
+   },
+   {
+    "id": "pm-kisan.en.faq-4",
+    "section": "other",
+    "text": "How many times the benefit will be given in a year?\nAll landholding farmers' families shall be provided the financial benefit of Rs.6000/- per annum per family payable in three equal installments of Rs.200O/- each, every four months."
+   },
+   {
+    "id": "pm-kisan.en.faq-5",
+    "section": "other",
+    "text": "How the beneficiaries under the Scheme will be identified and shortlisted for payment of intended benefit?\nThe responsibility of identifying the eligible farmers' families for benefit under the scheme is entirely of the State/UT Governments"
+   },
+   {
+    "id": "pm-kisan.en.faq-6",
+    "section": "other",
+    "text": "Who are eligible to get benefits under the Scheme?\nAll landholding farmers' families, which have cultivable land holding in their names are eligible to get benefit under the scheme"
+   },
+   {
+    "id": "pm-kisan.en.faq-7",
+    "section": "other",
+    "text": "I am a Professional, am I eligible for PM Kisan?\nNo, You are not eligible for the scheme."
+   },
+   {
+    "id": "pm-kisan.en.faq-8",
+    "section": "other",
+    "text": "I am a member of Lok sabha/ Rajya sabha/ state Legislative Assemblies/ State Legislative councils, former and present Mayors of Municipal corporations, former and present Chairpersons of District Panchayats, Am I eligible for the scheme??\nNo, You are not eligible for the scheme"
+   },
+   {
+    "id": "pm-kisan.en.faq-9",
+    "section": "other",
+    "text": "My Family Member are income Tax Payer, am I Eligible for the scheme?\nNo, You are not eligible for the scheme."
+   },
+   {
+    "id": "pm-kisan.en.faq-10",
+    "section": "other",
+    "text": "Is an income tax payee farmer or his / her spouse eligible to get benefit under the scheme?\nNo. if any member of the family is income tax payee in last assessment year is not eligible."
+   },
+   {
+    "id": "pm-kisan.en.faq-11",
+    "section": "other",
+    "text": "What will happen if the beneficiary gives incorrect declaration for the implementation of the Scheme?\nIn case of incorrect declaration, the beneficiary shall be liable for recovery of transferred financial benefit and other penal actions as per law."
+   }
+  ]
+ },
+ "pmsby": {
+  "url": "https://www.myscheme.gov.in/schemes/pmsby",
+  "fetchedAt": "2026-12-24",
+  "passages": [
+   {
+    "id": "pmsby.en.details",
+    "section": "other",
+    "text": "Details\nAn Accident Insurance Scheme offering accidental death and disability cover for death or disability on account of an accident.\nPremium:\nRs.20/- per annum per member. The premium will be deducted from the account holder’s bank / Post office account through ‘auto debit’ facility on or before 1st June of each annual coverage period under the scheme.\nCoverage Duration:\nCoverage under PMJJBY is valid for one year from 1st June to 31st May on payment of annual premium.\nAccident cover assurance termination:\nThe accident cover of the member shall terminate / be restricted accordingly on any of the following events:\n• On attaining age 70 years (age nearer birth day).\n• Closure of account with the Bank or insufficiency of balance to keep the insurance in force.\nIn case a member is covered under PMSBY through more than one account and premium is received by insurance company inadvertently, insurance cover will be restricted to Rs. 2 lakh."
+   },
+   {
+    "id": "pmsby.en.benefits",
+    "section": "benefits",
+    "text": "Benefits\n- On Death- the Nominee shall get Rs. 2 Lakhs.\n- Total and irrecoverable loss of both eyes or loss of use of both hands or feet or loss of sight of one eye and loss of use of hand or foot- Subscriber shall get Rs. 2 Lakhs.\n- Total and irrecoverable loss of sight of one eye or loss of use of one hand or foot –subscriber shall get Rs. 1 Lakh."
+   },
+   {
+    "id": "pmsby.en.eligibility",
+    "section": "eligibility",
+    "text": "Eligibility\nIndividual bank account holders of participating banks aged between 18 years (completed) and 70 years (age nearer birthday) who give their consent to join / enable auto-debit, will be enrolled into the scheme."
+   },
+   {
+    "id": "pmsby.en.application-process",
+    "section": "apply",
+    "text": "Application Process\nOffline\nStep 01: In order to enrol in PMSBY offline, one can visit the bank branch where one has a savings account or the candidate can visit the official site: https://jansuraksha.gov.in/Forms-PMSBY.aspx to download the form.\nStep 02: After downloading the application form , candidate can fill in all the details and submit them to the bank along with the required documents.\nStep 03: Once it is successfully submitted , subscriber will get an Acknowledgement Slip Cum Certificate of Insurance.\nContact:\nState wise tollfree number - https://jansuraksha.gov.in/files/STATEWISETOLLFREE.pdf\nNational Toll Free Number - 1800-180-1111 / 1800-110-001"
+   },
+   {
+    "id": "pmsby.en.faq-1",
+    "section": "other",
+    "text": "Is There Any Provision For Reimbursement of Hospitalization expenses following accident Resulting In Death Or Disablement?\nNo."
+   },
+   {
+    "id": "pmsby.en.faq-2",
+    "section": "other",
+    "text": "Who Can Claim Insurance Benefit In Case Of Death Of The Bank Account Holder Who Gave The Enrolment Form?\nIn case of death of the Account holder who enrolled in the scheme, claim can be filed by the nominee/appointee as per the enrolment form or by the legal heir/s in case there is no nomination made by the subscriber bank account holder."
+   },
+   {
+    "id": "pmsby.en.faq-3",
+    "section": "other",
+    "text": "What Is The Mode Of Payment Of The Claim Amount?\nDisability Claim will be credited in the bank account of the insured bank account holder. Death claims will be remitted to the bank account of the nominee / legal heir(s)."
+   },
+   {
+    "id": "pmsby.en.faq-4",
+    "section": "other",
+    "text": "Will The Family Get Insurance Benefit If The Account Holder Commits Suicide?\nNo."
+   },
+   {
+    "id": "pmsby.en.faq-5",
+    "section": "other",
+    "text": "Is It Necessary To Report Accidents To Police And Obtain FIR For Claiming Benefits Under The Policy?\nIn case of incidents like Road, Rail and similar vehicular accidents, drowning, death involving any crime etc., the accident should be reported to police. In case of incidents like snake bite, fall from tree etc., the cause should be supported by immediate hospital record."
+   },
+   {
+    "id": "pmsby.en.faq-6",
+    "section": "other",
+    "text": "If The Insured Is Missing And Death Is Not Confirmed, Will The Legal Heirs Get Benefit Of Insurance?\nPMSBY covers deaths confirmed by documentary evidence to have been caused by accident."
+   },
+   {
+    "id": "pmsby.en.faq-7",
+    "section": "other",
+    "text": "What Benefit Will Be Payable if A Person Suffers Partial Disability Without Irrecoverable Loss Of Sight Of One Eye Or Loss Of Use Of One Hand Or Foot?\nNo benefit will be payable."
+   },
+   {
+    "id": "pmsby.en.faq-8",
+    "section": "other",
+    "text": "Can An Account Holder Get Claim From More Than One Bank Where He Has Enrolled And Premium Has Been Debited?\nNo. The insured/ Nominee shall be eligible for one claim only."
+   },
+   {
+    "id": "pmsby.en.faq-9",
+    "section": "other",
+    "text": "Can A Individual Join PMSBY From Multiple Bank Accounts?\nNo. In case of multiple bank accounts held by an individual in one or different banks, the person would be eligible to join the scheme through one bank/post office account only."
+   },
+   {
+    "id": "pmsby.en.faq-10",
+    "section": "other",
+    "text": "What Is The Minimum And Maximum Age Limit For Entry Into This Scheme?\nIndividuals aged between 18 years (completed) and 70 years (age nearer birthday) are eligible for this scheme."
+   },
+   {
+    "id": "pmsby.en.faq-11",
+    "section": "other",
+    "text": "How Will The Premium Be Paid?\nThe premium will be deducted from the account holder’s bank / Post office account through ‘auto debit’ as per the consent given on enrolment."
+   },
+   {
+    "id": "pmsby.en.faq-12",
+    "section": "other",
+    "text": "Can Eligible Individuals Who Fail To Join The Scheme In The Initial Year Join In Subsequent Years?\nYes, on payment of premium through auto-debit. New eligible entrants in future years can also join accordingly."
+   },
+   {
+    "id": "pmsby.en.faq-13",
+    "section": "other",
+    "text": "Can Individuals Who Leave The Scheme Rejoin?\nIndividuals who exit the scheme at any point may re-join the scheme in future years by paying the annual premium, subject to conditions that may be laid down."
+   },
+   {
+    "id": "pmsby.en.faq-14",
+    "section": "other",
+    "text": "Will This Cover Be In Addition To Cover Under Any Other Insurance Scheme The Subscriber May Be Covered Under?\nYes."
+   },
+   {
+    "id": "pmsby.en.faq-15",
+    "section": "other",
+    "text": "Does The PMSBY Cover Death / Disability Resulting From Natural Calamities Such As Earthquake, Flood And Other Convulsions Of Nature? What about coverage of suicide / murder?\nNatural calamities being in the nature of accidents, any death / disability (as defined under PMSBY) resulting from such natural calamities is also covered under PMSBY. While death due to suicide is not covered, that from murder is covered"
+   },
+   {
+    "id": "pmsby.en.faq-16",
+    "section": "other",
+    "text": "Can All Holders Of A Joint Bank Account Join The Scheme Through The Said Account?\nIn case of a joint account, all holders of the said account can join the scheme provided they satisfy its eligibility criteria and pay the premium at the rate of Rs.20 per person, per annum through auto-debit."
+   },
+   {
+    "id": "pmsby.en.faq-17",
+    "section": "other",
+    "text": "Which Bank Accounts Are Eligible For Subscribing To PMSBY?\nAll bank/post office account holders other than institutional account holders are eligible for subscribing to PMSBY scheme."
+   },
+   {
+    "id": "pmsby.en.faq-18",
+    "section": "other",
+    "text": "Are NRIs Eligible For Coverage Under PMSBY?\nAny NRI having an eligible bank account with a bank branch located in India is eligible for purchase of PMSBY cover through this account subject to fulfilment of the terms and conditions relating to the scheme. However, in cases of a claim , the claim benefit will be paid to the beneficiary/ nominee only in Indian currency."
+   }
+  ]
+ },
+ "pmjjby": {
+  "url": "https://www.myscheme.gov.in/schemes/pmjjby",
+  "fetchedAt": "2026-12-24",
+  "passages": [
+   {
+    "id": "pmjjby.en.details",
+    "section": "other",
+    "text": "Details\nPradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY) is an insurance scheme offering life insurance cover for death due to any reason. It is a one-year cover, renewable from year to year. The scheme is offered by banks/post offices and administered through life insurance companies. All individuals who are account holders of participating banks/ post office in the age group of 18 to 50 years are entitled to join."
+   },
+   {
+    "id": "pmjjby.en.benefits",
+    "section": "benefits",
+    "text": "Benefits\n- PMJJBY offers one- year term life cover of ₹ 2.00 Lakh to all the subscribers in the age group of 18-50 years.\n- It covers death due to any reason.\n- Premium payable is ₹ 436/- per annum per subscriber, to be auto debited from the subscriber’s bank/post office account."
+   },
+   {
+    "id": "pmjjby.en.eligibility",
+    "section": "eligibility",
+    "text": "Eligibility\n- The age of the applicant must be between 18 to 50 Years.\n- The applicant must hold an individual bank / post office account."
+   },
+   {
+    "id": "pmjjby.en.application-process",
+    "section": "apply",
+    "text": "Application Process\nOffline\nOffline\nStep 01: Download and take print of the “CONSENT-CUM-DECLARATION FORM” given in the link below: https://www.jansuraksha.gov.in/Files/PMJJBY/English/ApplicationForm.pdf#zoom=250\nStep 02: Duly fill and sign the application form, attach the self-attested copies of the required documents, and submit the case to the authorised official of Bank / Post Office. The official will return you the “ACKNOWLEDGEMENT SLIP CUM CERTIFICATE OF INSURANCE”."
+   },
+   {
+    "id": "pmjjby.en.faq-1",
+    "section": "other",
+    "text": "How do I pay the premium for PMJJBY?\nThe premium will be deducted from the account holder’s bank / Post office account through ‘auto debit’ facility."
+   },
+   {
+    "id": "pmjjby.en.faq-2",
+    "section": "other",
+    "text": "What is the validity of the insurance cover in PMJJBY?\nCoverage under PMJJBY is valid for one year from 1st June to 31st May on payment of annual premium."
+   },
+   {
+    "id": "pmjjby.en.faq-3",
+    "section": "other",
+    "text": "Is delayed enrolment for prospective cover possible under this scheme?\nYes.\nDelayed enrolment for prospective cover is possible on payment of premium as described below –\na) For enrolment in June, July and August – Full Annual Premium of Rs.436/- is payable.\nb) For enrolment in September, October, and November –premium of Rs. 342/- is payable\nc) For enrolment in December, January and February –premium of Rs. 228/- is payable.\nd) For enrolment in March, April and May –premium of Rs. 114/- is payable."
+   },
+   {
+    "id": "pmjjby.en.faq-4",
+    "section": "other",
+    "text": "If I decide to exit the scheme, is there any possibility that I can rejoin at a later point of time?\nYes.\nOne can enroll again under the same conditions of eligibility stipulated in the Scheme."
+   },
+   {
+    "id": "pmjjby.en.faq-5",
+    "section": "other",
+    "text": "Who will offer / administer the scheme?\nThe scheme would be offered / administered through Insurance companies willing to offer the product with necessary approvals on similar terms, in collaboration with participating Banks. Participating banks will be free to engage any such insurance company for implementing the scheme for their subscribers."
+   },
+   {
+    "id": "pmjjby.en.faq-6",
+    "section": "other",
+    "text": "What is the minimum eligibility to subscribe to PMJJBY?\nAll savings bank account holders in the age 18 to 50 years in participating banks will be entitled to join.\nIn case of multiple bank accounts held by an individual in one or different banks, the person would be eligible to join the scheme through one saving bank account only."
+   },
+   {
+    "id": "pmjjby.en.faq-7",
+    "section": "other",
+    "text": "Who would be the Master policy holder for the scheme?\nParticipating Banks/ Post Offices will be the Master policy holders."
+   },
+   {
+    "id": "pmjjby.en.faq-8",
+    "section": "other",
+    "text": "Are NRIs eligible for coverage under PMJJBY?\nAny NRI having an eligible bank account with a bank branch located in India is eligible for purchase of PMJJBY cover subject to fulfilment of the terms and conditions relating to the scheme. However, in case a claim arises, the claim benefit will be paid to the beneficiary/ nominee only in Indian currency."
+   },
+   {
+    "id": "pmjjby.en.faq-9",
+    "section": "other",
+    "text": "Does the PMJJBY cover death resulting from natural calamities such as earthquake, flood and other convulsions of nature? What about coverage from suicide / murder?\nYes, all these events are covered under PMJJBY."
+   },
+   {
+    "id": "pmjjby.en.faq-10",
+    "section": "other",
+    "text": "What are the changes in the terms of insurance coverage applicable to new subscribers?\nFor subscribers enrolling for the first time on or after 1st June 2016, insurance benefit shall not be available for death (due to any cause other than accident) occurring during the first 30 days from the date of enrolment into the scheme. Death due to accidental causes will be covered from day one of insurance coverage."
+   },
+   {
+    "id": "pmjjby.en.faq-11",
+    "section": "other",
+    "text": "How do I access the Claim Form for PMJJBY?\nThe claim forms can be accessed from the link - https://www.jansuraksha.gov.in/Files/PMJJBY/English/ClaimForm.pdf"
+   }
+  ]
+ },
+ "apy": {
+  "url": "https://www.myscheme.gov.in/schemes/apy",
+  "fetchedAt": "2026-12-24",
+  "passages": [
+   {
+    "id": "apy.en.details",
+    "section": "other",
+    "text": "Details\nAtal Pension Yojana (APY) is an old age income security scheme for a savings account holder in the age group of 18-40 years who is not an income tax-payee. The scheme helps in addressing the longevity risks among the workers in the unorganized sector and encourages the workers to voluntarily save for their retirement.\nFocus of APY\nThe scheme is mainly targeted at the poor, the under-privileged and workers in the unorganized sector.\nAPY Subscriber Contribution Chart -\nhttps://www.npscra.nsdl.co.in/nsdl/scheme-details/APY_Subscribers_Contribution_Chart_1.pdf\nCharges and fees and overdue interest under APY:\nThe charges and fees and the overdue interest for non-payment or delayed payment of prescribed contribution amount shall be levied on the subscribers of APY. These charges and their method of application shall be prescribed by PFRDA from time to time, in consultation with the Central Government.\nRaising Grievance Under APY\nA subscriber can raise grievance anytime free of cost from anywhere by visiting: www.npscra.nsdl.co.in\n>>Home >> select: NPS-Lite or through CGMS Subscriber raising the grievance will be allotted a token number against the grievance raised. Subscriber may check the status of the grievance under “Check the status of Grievance / Enquiry already registered”."
+   },
+   {
+    "id": "apy.en.benefits",
+    "section": "benefits",
+    "text": "Benefits\nUpon exit on attaining 60 years\nThe subscriber shall receive the following three benefits on attaining the age of 60:\n(i) Guaranteed minimum pension amount: Each subscriber under APY shall receive a guaranteed minimum pension of Rs. 1000/- per month or Rs. 2000/- per month or Rs. 3000/- per month or Rs. 4000/- per month or Rs. 5000/- per month, after the age of 60 years until death.\n(ii) Guaranteed minimum pension amount to the spouse: After the subscriber’s demise, the spouse of the subscriber shall be entitled to receive the same pension amount as that of the subscriber,until death.\n(iii) Return of the pension wealth to the nominee of the subscriber: After the demise of both the subscriber and the spouse, the nominee of the subscriber shall be entitled to receive the pension wealth, as accumulated till the subscriber's age of 60 years.\nContributions to the Atal Pension Yojana (APY) are eligible for tax benefits similar to the National Pension System (NPS) under section 80CCD(1).\nVoluntary exit (Exit before 60 Years of age):\nThe subscriber shall be refunded only the contributions made by him to APY alongwith the net actual accrued income earned on his contributions (after deducting the account maintenance charges).\nHowever, in case of subscribers who joined the scheme before 31st March 2016 and have received the Government Co-Contribution, shall not receive the same including the accrued income earned thereon.\nFor death before 60 years"
+   },
+   {
+    "id": "apy.en.benefits-2",
+    "section": "benefits",
+    "text": "Benefits\nOption 1: In case of death of the subscriber before 60 years, option will be available to the spouse of the subscriber to continue contribution in the APY account of the subscriber, which can be maintained in the spouse’s name, for the remaining vesting period, till the original subscriber would have attained the age of 60 years. The spouse of the subscriber shall be entitled to receive the same pension amount as the subscriber until death of the spouse. Such APY account and pension amount would be in addition even if the spouse has his/her APY account and pension amount in own name.\nOption 2: The entire accumulated pension corpus till date under APY will be returned to the spouse / nominee."
+   },
+   {
+    "id": "apy.en.eligibility",
+    "section": "eligibility",
+    "text": "Eligibility\nAge of joining and contribution period\n- The minimum age of joining APY is 18 years and maximum is 40 years.\n- The age of exit and start of pension is 60 years.\n- Subscriber contribution to APY shall be made through the facility of ‘auto-debit’ of the prescribed contribution amount from the savings bank account of the subscriber on monthly, quarterly or half-yearly basis.\n- The subscribers are required to contribute the prescribed contribution amount from the age of joining APY till the age of 60 years."
+   },
+   {
+    "id": "apy.en.exclusions",
+    "section": "eligibility",
+    "text": "Exclusions\nFrom 1st October, 2022, any citizen who is or has been an income tax payer, shall not be eligible to join APY."
+   },
+   {
+    "id": "apy.en.application-process",
+    "section": "apply",
+    "text": "Application Process\nOnline\nProcess 1:\n- One can also open an APY account online using one's Net banking facility.\n- The applicant can login into his/her internet banking account and search for APY on dashboard.\n- Customer has to fill basic and Nominee details.\n- Customer has to give consent for auto debit of premium from the account and submit the form.\nProcess 2:\nVisit website “https://enps.nsdl.com/eNPS/NationalPensionSystem.html “ and select “Atal Pension Yojana”.\nSelect “APY Registration”\nFill the basic details in the form. One can complete KYC through 3 options –\n- Offline KYC – Where one has to upload XML file of Aadhaar\n- Aadhaar – Where KYC is done through OTP verification on Mobile Number register with Aadhaar\n- Virtual ID – Where Aadhaar virtual ID is created for KYC\nCitizen can select either one of three options.\nOnce the basic details are filled, an acknowledgement number is generated.\n- Citizen then has to fill personal details and decide the pension amount he/she wants after 60 years.\n- The Citizen also has to decide the frequency of contribution for the scheme.\n- Once the citizen “confirms” for personal details, he/she has to then fill nominee details.\n- After submitting the personal and Nominee details, Citizen is redirected to NSDL website for eSign.\n- Once Aadhaar is OTP verified, Citizen gets successfully registered in APY.\n- One can also join digitally through e-APY portal or through web portal of banks providing such facility."
+   },
+   {
+    "id": "apy.en.application-process-2",
+    "section": "apply",
+    "text": "Application Process\nVisit website “https://enps.nsdl.com/eNPS/NationalPensionSystem.html “ and select “Atal Pension Yojana”.\nHelpline Number - - Toll Free Helpline number for APY Scheme is 1800-110-069"
+   },
+   {
+    "id": "apy.en.documents-required",
+    "section": "documents",
+    "text": "Documents Required\nKYC details are fetched from active Bank/Post Office Savings account."
+   },
+   {
+    "id": "apy.en.faq-1",
+    "section": "other",
+    "text": "When will I receive my Pension?\nAge Of Start Of Pension is 60 Years."
+   },
+   {
+    "id": "apy.en.faq-2",
+    "section": "other",
+    "text": "I am a Swavalamban subscriber. Can I still, apply for APY?\nEligible Swavalamban Subscribers may be migrated to APY."
+   },
+   {
+    "id": "apy.en.faq-3",
+    "section": "other",
+    "text": "Is it required to furnish nomination while joining the scheme?\nYes."
+   },
+   {
+    "id": "apy.en.faq-4",
+    "section": "other",
+    "text": "Is there any provision of default nominee or blood relation?\nIf the subscriber is unmarried they can nominate any other person as nominee and they have to provide spouse details after marriage. If married, the spouse will be the default nominee. The Aadhaar details of spouse and nominees may be provided."
+   },
+   {
+    "id": "apy.en.faq-5",
+    "section": "other",
+    "text": "What will happen if the contribution gets delayed?\nSubscriber will be charged overdue interest for the delayed period in case the APY contribution gets delayed beyond the due date."
+   },
+   {
+    "id": "apy.en.faq-6",
+    "section": "other",
+    "text": "How will I know the status of my contribution?\nThe periodical information to the subscribers regarding activation of PRAN, balance in the account, contribution credits etc. will be intimated to APY subscribers by way of SMS alerts on the registered mobile number or can be accessed through mobile/APY app launched by NSDL. The subscriber will also be receiving physical statement of account once in a financial year at their registered address."
+   },
+   {
+    "id": "apy.en.faq-7",
+    "section": "other",
+    "text": "Whether Aadhaar Number is compulsory for joining the scheme?\nIt is not mandatory as of now."
+   },
+   {
+    "id": "apy.en.faq-8",
+    "section": "other",
+    "text": "Whether an employee of Central/State Government or Public Sector Undertaking and/or a NPS subscriber can subscribe to APY?\nAPY is open to all citizens of India who have a savings bank account. The minimum age of joining APY is 18 years and maximum age is 40 years.\nProvided that from 1st Oct 2022, any citizen who is or has been an income tax payer, shall not be eligible to join APY."
+   },
+   {
+    "id": "apy.en.faq-9",
+    "section": "other",
+    "text": "Can I open APY Account without savings bank account?\nNo, the savings bank account/ post office savings bank account is mandatory for joining APY."
+   },
+   {
+    "id": "apy.en.faq-10",
+    "section": "other",
+    "text": "If I have completed 40 years, can I join Atal Pension Yojana?\nA person can join APY till his/ her 40th birthday. For example, if person ‘X’ becomes 40 years old on 1st January 2023, then, he/she is eligible to join APY till 1st January 2023 and becomes ineligible from 2nd January 2023 to join the scheme."
+   }
+  ]
+ },
+ "pmuy": {
+  "url": "https://www.myscheme.gov.in/schemes/pmuy",
+  "fetchedAt": "2026-12-24",
+  "passages": [
+   {
+    "id": "pmuy.en.details",
+    "section": "other",
+    "text": "Details\nIn May 2016, the Ministry of Petroleum and Natural Gas (MOPNG), introduced the ‘Pradhan Mantri Ujjwala Yojana’ (PMUY) as a flagship scheme with an objective to make clean cooking fuel such as LPG available to the rural and deprived households which were otherwise using traditional cooking fuels such as firewood, coal, cow-dung cakes etc. Usage of traditional cooking fuels had detrimental impacts on the health of rural women as well as on the environment.\nThe scheme was launched on 1st May 2016 in Ballia, Uttar Pradesh by Hon’ble Prime Minister of India, Shri. Narendra Modi\n- The target under the scheme was to release 8 Crore LPG Connections to the deprived households by March 2020.\n- On 7th September 2019, Hon’ble Prime Minister of India handed over the 8th Crore LPG connection in Aurangabad, Maharashtra.\n- The release of 8 Crore LPG connections under the scheme has also helped in increasing the LPG coverage from 62% on 1st May 2016 to 99.8% as on 1st April 2021.\n- Under the Union Budget for FY 21-22, provision for release of additional 1 Crore LPG connections under the PMUY scheme has been made. In this phase, special facility has been given to migrant families."
+   },
+   {
+    "id": "pmuy.en.benefits",
+    "section": "benefits",
+    "text": "Benefits\n- Rs. 1600 for a connection 14.2kg cylinder or Rs. 1150 for a 5 kg cylinder.\n- Additionally, All PMUY beneficiaries will be provided with first LPG refill and Stove (hot plate) both free of cost along with their deposit free connection.\nNote:\nPriority would be given to the states which have lower LPG coverage (Compared to the national average) as on 1st Jan 2016."
+   },
+   {
+    "id": "pmuy.en.eligibility",
+    "section": "eligibility",
+    "text": "Eligibility\nAn adult woman belonging to a poor household and not having an LPG connection in her household will be eligible under UJJWALA 2.0. The beneficiaries should belong to any of the following categories:\n- Eligible as per SECC 2011 list\n- Belongs to SC/ST households, be a beneficiary of Pradhan Mantri Awas Yojana (PMAY), Antyodaya Anna Yojana (AAY), Forest dwellers, Most Backward Classes (MBC), Tea and Ex-Tea Garden Tribes, People residing in river islands (Beneficiary will submit supporting document)\n- If she is not falling in the above 2 categories, then she can stake her claim to be a beneficiary under Poor household by submitting 14-point declaration (as per prescribed format)"
+   },
+   {
+    "id": "pmuy.en.exclusions",
+    "section": "eligibility",
+    "text": "Exclusions\nMale Member from a household cannot apply for the scheme."
+   },
+   {
+    "id": "pmuy.en.application-process",
+    "section": "apply",
+    "text": "Application Process\nOnline\n- Following are the prerequisites for the enrollment process:\n- Aadhar Card\n- Ration card\n- Address Proof\n- Passport size photograph\n- Bank Details\n- Apply the application form through online official website.\n- Select the oil company name example Indane / Bharatgas / HP Gas\n- Select Type of Connection like Ujjwala 2.0 New Connection\n- Choose State, District and Name of Distributor.\n- Enter Mobile Number, Captcha and OTP.\n- Select Migrant Family status in YES or NO\n- For family Identifier in NO fill Annexure 1\n- For family Identifier in Yes fill Ration Card\n- Select Category.\n- Fill all Family Details, Personal details, address details, bank details, Choose Cylinder Types, Select rural or urban and select declaration and submit.\n- Generate Reference number and visit Gas agency."
+   },
+   {
+    "id": "pmuy.en.documents-required",
+    "section": "documents",
+    "text": "Documents Required\n- Valid Photo ID\n- Ration Card issued by the State from which application is being made/ other State Govt. document certifying family composition/ Self-Declaration as per Annexure I (for migrant applicants)\n- Proof of Address - Aadhaar will be taken as Proof of Identity and Proof of Address if the connection is required in the same address. In that case only Aadhaar is sufficient.\n- Bank Account Number and IFSC.\n- Aadhaar (not mandatory for Assam and Meghalaya)\n- Passport size photograph"
+   },
+   {
+    "id": "pmuy.en.faq-1",
+    "section": "other",
+    "text": "My family has a PMUY connection at home in the name of my mother-in-law and she move with me and my family to the city where we work. Can a new PMUY connection be taken in the name of mother in Law?\nYes, the connection can be transferred and the facility of change of address will be made available soon."
+   },
+   {
+    "id": "pmuy.en.faq-2",
+    "section": "other",
+    "text": "Can I Avail LPG Stove and First refill, Free of Cost?\nYes."
+   },
+   {
+    "id": "pmuy.en.faq-3",
+    "section": "other",
+    "text": "Can I take 5 Kg Cylinder for PMUY Scheme?\nYes"
+   },
+   {
+    "id": "pmuy.en.faq-4",
+    "section": "other",
+    "text": "I am a male from BPL Household, Can I apply for the scheme?\nNo, This scheme is only for Women from BPL / Poor Households."
+   },
+   {
+    "id": "pmuy.en.faq-5",
+    "section": "other",
+    "text": "Who is the eligible beneficiary under Ujjwala 2.0 ?\nAn adult women belong to a poor household and not having LPG connection."
+   },
+   {
+    "id": "pmuy.en.faq-6",
+    "section": "other",
+    "text": "I belong to poor household there is no adult women in my Household, is my household eligible for PMUY?\nNo, you are not eligible for the scheme."
+   },
+   {
+    "id": "pmuy.en.faq-7",
+    "section": "other",
+    "text": "I am Adult women belong to ST cast, Am I eligible to PMUY scheme?\nYes, you are eligible for the scheme."
+   },
+   {
+    "id": "pmuy.en.faq-8",
+    "section": "other",
+    "text": "I am Adult women belong to Forest Dweller. Am I eligible to PMUY scheme?\nYes, you are eligible for the scheme."
+   },
+   {
+    "id": "pmuy.en.faq-9",
+    "section": "other",
+    "text": "If my D.O.B is not mention at ration card then how can prove that I am adult women?\nYou can use Aadhaar Card to validate your age."
+   },
+   {
+    "id": "pmuy.en.faq-10",
+    "section": "other",
+    "text": "If my Mobile number is not linked with Aadhaar card, Can I apply for PMUY?\nYes, you shall be eligible for application process."
+   },
+   {
+    "id": "pmuy.en.faq-11",
+    "section": "other",
+    "text": "What if someone doesn't have an email?\nYou can also apply without email."
+   },
+   {
+    "id": "pmuy.en.faq-12",
+    "section": "other",
+    "text": "If I am a migrant family, can I apply for the scheme?\nYes, But You fill the Annexure 1 and upload during application process."
+   },
+   {
+    "id": "pmuy.en.faq-13",
+    "section": "other",
+    "text": "I do not have any bank account number in my name can I give my husband's bank account number?\nNo, There should be a bank account in the name of the applicant."
+   }
+  ]
+ },
+ "mysy": {
+  "url": "https://www.myscheme.gov.in/schemes/mysy",
+  "fetchedAt": "2026-12-24",
+  "passages": [
+   {
+    "id": "mysy.en.details",
+    "section": "other",
+    "text": "Details\nDetailed\nMukhymantri Yuva Swavalamban Yojana or MYSY Scholarship is a scholarship scheme that is offered to the economically weaker section students of Gujarat. All those students who wish to pursue higher education like diploma courses, engineering, pharmacy course, medical course, etc apply for MYSY scholarship every year.\nObjective\nThe main objective of the MYSY Scholarship Scheme is to help those students financially who are not being able to finance their education due to low family income. Through this scholarship scheme, financial assistance will be provided to those students so that they can continue their education without any problem.\nTypes of Scholarship Under MYSY Scholarship\nThere are three types of scholarships that are offered under the MYSY Scholarship which are as follows:-\n- Tuition fee grant\n- Hostel grant\n- Book/instruments grant\nFeatures and Benefits of the MYSY Scholarship\n- Under the MYSY scholarship scheme, non-reserve students will also get financial help for buying books and equipment.\n- Those students who are in Gujarat medical education research society and dental courses will get financial assistance of Rs 10 lakh over 5 years\n- For government jobs, there is an age relaxation given to all category students. This age relaxation is of 5 years\n- All those students who wish to appear in the competitive exam will be provided training under training centers."
+   },
+   {
+    "id": "mysy.en.details-2",
+    "section": "other",
+    "text": "Details\n- The government will also provide assistance of Rs 1200 per month for 10 months if in that region there is no higher education facility or government hostel.\n- All the students who have passed class 10th and 12th with 80% and have opted for diploma courses will get Rs 25000 per year or 50% fees whichever is less.\n- Under the MYSY scholarship scheme free of cost outfits, reading material etc will be provided by the government"
+   },
+   {
+    "id": "mysy.en.benefits",
+    "section": "benefits",
+    "text": "Benefits\nBenefits\nThe details of the benefit of these scholarships is as follows:-\nTuition Fee Grant - Maximum Limit | Courses\nRs. 2,00,000/- | Medical (MBBS), Dental (BDS)\nRs. 50,000/- | Professional Graduation Course (BE, BTech, BPharm, etc)\nRs. 25,000/- | Diploma Courses\nRs. 10,000/- | Other Graduation Courses (Bcom, BSc, BA, BCA, BBA, etc)\nNOTE: Applicable for Self-Finance Courses. Amount of 50% of the annual Tuition Fee.\nHostel Grant\nEvent Name | Description\nApplicable | Government, GIA, SF\nGrant Amount | Rs.1200/- Month\nAdmission in | Admission should be in other Taluka\nBooks/Instruments Grant\nAmount | Courses\nRs.1,000/- | Medical (MBBS), Dental (BDS)\nRs.5,000/- | Engineering, Technology, Pharmacy, Architecture\nRs.3,000/- | Diploma Courses"
+   },
+   {
+    "id": "mysy.en.eligibility",
+    "section": "eligibility",
+    "text": "Eligibility\nEligibility\n- For scholarship in Diploma admissions, the candidate should have passed the Std X from a recognized board from the state of Gujarat with a minimum 80 percentile in the board examination\n- For scholarship in Bachelor's degree programs, the candidates should have passed Std XII Science/ General stream from a recognized board from the state of Gujarat with a minimum 80 percentile in the board examination.\n- For Diploma to Degree students, the minimum eligibility criteria for availing the benefits of the scheme is a 65% mark at the Diploma level examination from a recognized university situated in the state of Gujarat.\n- The candidates whose parents annual income is not more than Rs. 6,00,000/- per annum shall only be considered eligible for the said scheme.\n- The State Government has approved the validity of the income certificate for three financial years from the date of issue. Accordingly, a candidate who has a valid income certificate need not have to issue it again for the next three years financial years."
+   },
+   {
+    "id": "mysy.en.application-process",
+    "section": "apply",
+    "text": "Application Process\nOnline\nApplication Process\n- Applicants need to visit the official website of MYSY scholarship.\n- On the homepage, click on login/register for 2023.\n- Now applicants have to click on a Fresh Application.\n- If applicants are already registered on the portal then they have to log in with their credentials and if applicants are not registered on the portal then they have to register first.\n- On the next page, where applicants have to enter all the required details that is board, University, stream, passing year, admission year, enrollment number, mobile number etc.\n- Now click on get password\n- After that registration, form will open.\n- Now applicants have to enter all the required details in this registration form.\n- Attach all the important documents.\n- Click on submit"
+   },
+   {
+    "id": "mysy.en.documents-required",
+    "section": "documents",
+    "text": "Documents Required\nList of required documents\n- Income certificate.\n- Adhaar Card.\n- Self-declaration form.\n- Certificate from the institute for new students.\n- Renewal certificate from institute.\n- Self-declaration for non-IT returns.\n- 10th and 12th standard mark sheet.\n- Admission letter and fee receipt.\n- Bank account proof.\n- Hostel admission letter and fee receipt.\n- Affidavit (non-judicial stamp paper Rs 20).\n- Recent passport-size photo."
+   },
+   {
+    "id": "mysy.en.faq-1",
+    "section": "other",
+    "text": "What is the Mukhymantri Yuva Swavalamban Yojana?\nIt is a scholarship provided by the Gujarat Government for economically weaker students for their education."
+   },
+   {
+    "id": "mysy.en.faq-2",
+    "section": "other",
+    "text": "Is MYSY available for Gujarat students only?\nYes, the Mukhymantri Yuva Swavalamban Yojana is available only for students in Gujarat."
+   },
+   {
+    "id": "mysy.en.faq-3",
+    "section": "other",
+    "text": "What is the Eligibly criteria ?\n1. For scholarship in Diploma admissions, the candidate should have passed the Std X from a recognized board from the state of Gujarat with a minimum 80 percentile in the board examination.\n2. For scholarship in Bachelor's degree programs, the candidates should have passed Std XII Science/ General stream from a recognized board from the state of Gujarat with a minimum 80 percentile in the board examination.\n3. For Diploma to Degree students, the minimum eligibility criteria for availing the benefits of the scheme is a 65% mark at the Diploma level examination from a recognized university situated in the state of Gujarat.\n4. The candidates whose parents annual income is not more than Rs. 6,00,000/- per annum shall only be considered eligible for the said scheme.\n5. The State Government has approved the validity of the income certificate for three financial years from the date of issue. Accordingly, a candidate who has a valid income certificate need not have to issue it again for the next three years financial years."
+   },
+   {
+    "id": "mysy.en.faq-4",
+    "section": "other",
+    "text": "How to apply ?\nVisit the official website of MYSY scholarship and follow the instructions."
+   },
+   {
+    "id": "mysy.en.faq-5",
+    "section": "other",
+    "text": "List of required documents ?\n1. Income certificate.\n2. Adhaar Card.\n3. Self-declaration form.\n4. Certificate from the institute for new students.\n5. Renewal certificate from institute.\n6. Self-declaration for non-IT returns.\n7. 10th and 12th standard mark sheet.\n8. Admission letter and fee receipt.\n9. Bank account proof.\n10. Hostel admission letter and fee receipt.\n11. Affidavit (non-judicial stamp paper Rs 20).\n12. Recent passport-size photo."
+   },
+   {
+    "id": "mysy.en.faq-6",
+    "section": "other",
+    "text": "What are the benefits ?\nThere are three types of scholarships that are offered under the MYSY Scholarship which are as follows:-\nTuition fee grant\nHostel grant\nBook/instruments grant"
+   }
+  ]
+ },
+ "ganga-swarupa-pension": {
+  "url": "https://www.myscheme.gov.in/schemes/gspsg",
+  "fetchedAt": "2026-12-24",
+  "passages": [
+   {
+    "id": "ganga-swarupa-pension.en.details",
+    "section": "other",
+    "text": "Details\nThe \"Ganga Swarupa Pension Scheme\" launched by the Women and Child Development Department, Gujarat, aims to empower widowed women by offering financial support, ensuring they achieve self-reliance and dignity. Eligible beneficiaries receive a monthly pension directly deposited into their Post Office accounts. The scheme is managed by the Women and Child Development Office and implemented at the district level by the Mamlatdar."
+   },
+   {
+    "id": "ganga-swarupa-pension.en.benefits",
+    "section": "benefits",
+    "text": "Benefits\nMonthly Pension: Monthly financial assistance of ₹1,250/-."
+   },
+   {
+    "id": "ganga-swarupa-pension.en.eligibility",
+    "section": "eligibility",
+    "text": "Eligibility\n- The applicant must be a resident of Gujarat.\n- The applicant must be a widowed woman.\n- The applicant must be aged 18 years or above.\n- The applicant’s annual income must not exceed ₹1,20,000/- in rural areas and ₹1,50,000/- in urban areas."
+   },
+   {
+    "id": "ganga-swarupa-pension.en.application-process",
+    "section": "apply",
+    "text": "Application Process\nOffline\nStep 1: Obtain the application form from Taluka Mamlatdar’s office.\nStep 2: Fill out the form with accurate details and attach the required documents.\nStep 3: Submit the form to the Taluka Mamlatdar.\nStep 4: The Mamlatdar will verify the details and approve the assistance if all criteria are met.\nHelpdesk: Contact Details."
+   },
+   {
+    "id": "ganga-swarupa-pension.en.documents-required",
+    "section": "documents",
+    "text": "Documents Required\n- Photo of the applicant (widowed woman).\n- Copy of ration card.\n- School leaving certificate.\n- Income proof.\n- Husband’s death certificate.\n- Election card or Aadhaar card.\n- Electricity bill.\n- Birth certificate.\n- Proof of being a widow."
+   },
+   {
+    "id": "ganga-swarupa-pension.en.faq-1",
+    "section": "other",
+    "text": "What is the purpose of the \"Ganga Swarupa Pension Scheme\"?\nThe scheme aims to provide financial assistance to widowed women to help them achieve self-reliance."
+   },
+   {
+    "id": "ganga-swarupa-pension.en.faq-2",
+    "section": "other",
+    "text": "Who is eligible for this scheme?\nWidowed women aged 18 years or above with an income below Rs. 1,20,000 in rural areas or Rs. 1,50,000 in urban areas are eligible."
+   },
+   {
+    "id": "ganga-swarupa-pension.en.faq-3",
+    "section": "other",
+    "text": "How much financial assistance is provided under this scheme?\nBeneficiaries receive Rs. 1250 monthly as financial assistance."
+   },
+   {
+    "id": "ganga-swarupa-pension.en.faq-4",
+    "section": "other",
+    "text": "How is the pension amount disbursed?\nThe pension amount is directly deposited into the beneficiary’s post account."
+   },
+   {
+    "id": "ganga-swarupa-pension.en.faq-5",
+    "section": "other",
+    "text": "Where should the application for the scheme be submitted?\nThe application form must be submitted to the Taluka Mamlatdar’s office."
+   },
+   {
+    "id": "ganga-swarupa-pension.en.faq-6",
+    "section": "other",
+    "text": "What documents are required to apply for the scheme?\nDocuments such as a photo of the applicant, ration card, income proof, husband’s death certificate, Aadhaar card, and proof of being a widow are required."
+   },
+   {
+    "id": "ganga-swarupa-pension.en.faq-7",
+    "section": "other",
+    "text": "Who verifies and approves the applications?\nThe Taluka Mamlatdar is responsible for verifying and approving the applications."
+   },
+   {
+    "id": "ganga-swarupa-pension.en.faq-8",
+    "section": "other",
+    "text": "Is there an age limit for applying to the scheme?\nYes, the applicant must be at least 18 years old to apply."
+   },
+   {
+    "id": "ganga-swarupa-pension.en.faq-9",
+    "section": "other",
+    "text": "What is the income limit for eligibility?\nThe income limit is ₹1,20,000/- annually for rural areas and ₹1,50,000/- annually for urban areas."
+   },
+   {
+    "id": "ganga-swarupa-pension.en.faq-10",
+    "section": "other",
+    "text": "How often is the pension amount provided?\nThe pension amount is provided on a monthly basis."
+   },
+   {
+    "id": "ganga-swarupa-pension.en.faq-11",
+    "section": "other",
+    "text": "Who implements the scheme?\nThe scheme is implemented by the Women and Child Development Office, with district-level administration handled by the Mamlatdar."
+   }
+  ]
+ }
+}

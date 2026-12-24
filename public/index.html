@@ -3,49 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SchemeCite: find the official words on a government scheme</title>
-    <meta name="description" content="Search Indian government schemes and read the exact official passage. A student project." />
+    <title>SchemeCite: government schemes in English, हिन्दी, ગુજરાતી</title>
+    <meta name="description" content="Find an Indian government scheme step by step and read the official words. A student project." />
+    <meta name="theme-color" content="#1f1a4d" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/baloo-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/style.css" />
     <script src="/app.js" type="module"></script>
   </head>
   <body>
-    <main>
-      <header>
-        <p class="name">SchemeCite</p>
-        <h1>Read what the scheme <mark>actually says</mark></h1>
-        <p class="lead">Search 7 government schemes. You get the exact passage, with a link to the official page.</p>
-      </header>
-
-      <form id="form" role="search">
-        <label for="q">What do you want to know?</label>
-        <div class="row">
-          <input id="q" name="q" type="search" maxlength="300" autocomplete="off" required />
-          <button type="submit">Search</button>
-        </div>
-        <p class="hint">English only for now. Please don't type personal details such as an Aadhaar number.</p>
-      </form>
-
-      <div class="examples" id="examples" role="group" aria-label="Example searches">
-        <button type="button">widow pension Gujarat income limit</button>
-        <button type="button">Ujjwala ration card proof of address</button>
-        <button type="button">PM-KISAN income tax payer eligible</button>
-        <button type="button">Atal Pension joining age</button>
-      </div>
-
-      <p id="status" role="status"></p>
-      <ol id="results"></ol>
-
-      <footer>
-        <p>
-          <strong>Not an official website.</strong> This is a student project. It finds passages that contain your words;
-          it does not check whether you qualify. Details can change, so confirm on the official page before you apply.
-        </p>
-        <p>
-          Scheme text: <a href="https://www.myscheme.gov.in/">myScheme</a>, Digital India Corporation, Ministry of
-          Electronics &amp; IT, Government of India.
-        </p>
-      </footer>
-    </main>
+    <header id="top"></header>
+    <main id="view"><noscript>This page needs JavaScript. You can also use https://www.myscheme.gov.in</noscript></main>
+    <footer id="foot"></footer>
   </body>
 </html>
