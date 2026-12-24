@@ -46,7 +46,7 @@ export async function embed(ai: Ai, texts: string[]): Promise<number[][]> {
 }
 
 /**
- * How many numbers of each embedding are kept. 5,268 schemes x 900 fits the free 5 million stored numbers;
+ * How many numbers of each embedding are kept. 5,342 vectors x 900 fits the free 5 million stored numbers;
  * all 1,024 would not. The cost in accuracy is measured in results/schemes.json.
  */
 export const DIMENSIONS = 900;

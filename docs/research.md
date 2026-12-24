@@ -23,7 +23,8 @@ What was checked, and where the project moved away from the first plan.
 - Workers AI: 10,000 free Neurons a day. Gemma 4 26B is still on the free plan and costs 9,091 Neurons per million
   input tokens and 27,273 per million output tokens. `bge-m3` 1,075, `bge-reranker-base` 283.
 - Vectorize free plan: 5 million stored dimensions. `bge-m3` uses 1,024 per passage, so about 4,880 passages fit.
-  All schemes need 5,268 vectors, so the site keeps the first 900 numbers of each. See results/schemes.json.
+  Each vector is filed under one state, so schemes of several states have copies: 5,342 vectors. The site keeps the
+  first 900 numbers of each. See results/schemes.json.
 - Thinking can be switched off with `chat_template_kwargs: { enable_thinking: false }`. Test this on Gemma in Task 3.
 - Cloudflare now recommends its new `cf` tool for new projects. We use Wrangler because loading a large SQL file
   into D1 still needs it.
