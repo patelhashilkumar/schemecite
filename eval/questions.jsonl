@@ -127,9 +127,6 @@
 {"id": "none-laptop.en", "lang": "en", "question": "Which scheme here gives a free laptop to every class 10 student?", "schemeId": null, "fact": null}
 {"id": "none-laptop.hi", "lang": "hi", "question": "कौन सी योजना कक्षा 10 के हर छात्र को मुफ्त लैपटॉप देती है?", "schemeId": null, "fact": null}
 {"id": "none-laptop.gu", "lang": "gu", "question": "કઈ યોજના ધોરણ 10ના દરેક વિદ્યાર્થીને મફત લેપટોપ આપે છે?", "schemeId": null, "fact": null}
-{"id": "none-kerala.en", "lang": "en", "question": "How much is the widow pension in Kerala?", "schemeId": null, "fact": null}
-{"id": "none-kerala.hi", "lang": "hi", "question": "केरल में विधवा पेंशन कितनी है?", "schemeId": null, "fact": null}
-{"id": "none-kerala.gu", "lang": "gu", "question": "કેરળમાં વિધવા પેન્શન કેટલું છે?", "schemeId": null, "fact": null}
 {"id": "none-status.en", "lang": "en", "question": "Has my own Ujjwala application been approved?", "schemeId": null, "fact": null}
 {"id": "none-status.hi", "lang": "hi", "question": "क्या मेरा उज्ज्वला आवेदन मंज़ूर हो गया है?", "schemeId": null, "fact": null}
 {"id": "none-status.gu", "lang": "gu", "question": "શું મારી ઉજ્જવલા અરજી મંજૂર થઈ ગઈ છે?", "schemeId": null, "fact": null}

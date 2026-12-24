@@ -216,13 +216,15 @@ export async function loadOfficial(db: D1Database, id: string, lang: PageLanguag
     const today = new Date().toISOString().slice(0, 10);
     if (lang !== "en" && !english) return null;
     if (lang === "en" && !reply.scheme) return copy?.official ?? null;
-    const states = (reply.scheme?.eligibilityCriteria?.beneficiaryState ?? []).flatMap(({ value }) => value ?? []);
-    const fresh = toPassages(id, lang, reply, today, (english?.states ?? states).join(", ").replace(/^All$/, "All India"));
+    // From the official list: the page of a scheme often leaves its state empty.
+    const listed = await db.prepare("SELECT states FROM schemes WHERE id = ?").bind(id).first<string>("states");
+    const states = listed?.split("|") ?? [];
+    const fresh = toPassages(id, lang, reply, today, states.join(", ").replace(/^All$/, "All India"));
     const closed = reply.scheme?.basicDetails?.schemeCloseDate?.slice(0, 10) ?? english?.closed;
     const official: Official = {
       id,
       name: reply.scheme?.basicDetails?.schemeName ?? english!.name,
-      states: english?.states ?? states,
+      states,
       url: officialUrl(id, lang),
       fetchedAt: today,
       ...(closed && closed < today ? { closed } : {}),

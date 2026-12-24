@@ -3,7 +3,7 @@
  *
  *   npm run eval:answers
  *
- * 36 questions with a known answer and all 30 trick questions, in English, Hindi and Gujarati. About 50 Neurons each,
+ * 36 questions with a known answer and all 27 trick questions, in English, Hindi and Gujarati. About 50 Neurons each,
  * so answers are kept in results/answers.json and only missing ones are asked again. Also writes public/examples.json.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -41,7 +41,7 @@ for (const q of wanted.filter(({ id }) => !done.has(id))) {
   const start = Date.now();
   try {
     const answer = await ask(env, { input: hidePersonal(q.question), lang: q.lang as PageLanguage }, cost);
-    saved.push({ id: q.id, lang: q.lang, question: q.question, trick: !q.schemeId, neurons: Number(cost.neurons.toFixed(1)), ms: Date.now() - start, answer });
+    saved.push({ id: q.id, lang: q.lang, question: q.question, trick: !q.schemeId, schemeId: q.schemeId, neurons: Number(cost.neurons.toFixed(1)), ms: Date.now() - start, answer });
     console.log(q.id, answer.refused ? "REFUSED" : answer.output.slice(0, 140), `${cost.neurons.toFixed(0)}N ${Date.now() - start}ms`);
   } catch (error) {
     console.log(q.id, "ERROR", (error as Error).message);

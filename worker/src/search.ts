@@ -167,8 +167,14 @@ export async function findSchemes(
   return (wanted.length ? alternate(own, india) : alternate(india, own)).map((id) => all.get(id)!);
 }
 
-/** The passages closest to the question, from the official English text of the closest schemes. */
-export async function search(env: Env, input: string, state?: string, k = 5): Promise<Passage[]> {
+/** Passages of state schemes among those answered from, when nobody said which state. */
+const FROM_STATES = 3;
+
+/**
+ * The passages closest to the question, from the official English text of the closest schemes.
+ * If no state is known, those of all-India schemes come first, so that nobody is offered Haryana's scheme by chance.
+ */
+export async function search(env: Env, input: string, state?: string, k = 8): Promise<Passage[]> {
   const schemes = (await findSchemes(env, input, state)).slice(0, SCHEMES);
   const pages = await Promise.all(
     schemes.map(({ id }) =>
@@ -179,14 +185,19 @@ export async function search(env: Env, input: string, state?: string, k = 5): Pr
     ),
   );
   const passages = pages.flatMap((page) => page?.passages ?? []).slice(0, MAX_CONTEXTS);
-  if (passages.length <= k) return passages;
+  const india = new Set(schemes.filter(({ states }) => states.includes("All")).map(({ id }) => id));
+  const known = state || statesNamed(input).length;
+  const choose = (sorted: Passage[]) => {
+    if (known) return sorted.slice(0, k);
+    const own = sorted.filter(({ schemeId }) => !india.has(schemeId));
+    const all = sorted.filter(({ schemeId }) => india.has(schemeId)).slice(0, k - Math.min(own.length, FROM_STATES));
+    return [...all, ...own.slice(0, FROM_STATES)];
+  };
+  if (passages.length <= k) return choose(passages);
   const contexts = passages.map(({ schemeName, state, text }) => ({ text: `${schemeName} (${state})\n${text}` }));
   const scored = (await env.AI.run("@cf/baai/bge-m3", { query: input, contexts })) as {
     response?: { id?: number; score?: number }[];
   };
   if (!scored.response?.length) throw new Error("no passage scores returned");
-  return scored.response
-    .toSorted((a, b) => (b.score ?? 0) - (a.score ?? 0))
-    .slice(0, k)
-    .flatMap(({ id }) => passages[id ?? -1] ?? []);
+  return choose(scored.response.toSorted((a, b) => (b.score ?? 0) - (a.score ?? 0)).flatMap(({ id }) => passages[id ?? -1] ?? []));
 }

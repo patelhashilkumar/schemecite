@@ -23,6 +23,7 @@ export interface SavedAnswer {
   lang: string;
   question: string;
   trick: boolean;
+  schemeId: string | null;
   answer: Answer;
 }
 /** What must be in a right answer. Yes/no questions need a hand check, so they have no rule here. */
@@ -39,9 +40,12 @@ const RIGHT: Record<string, RegExp> = {
   breadwinner: /\b20000\b/,
 };
 const rule = ({ id }: SavedAnswer) => RIGHT[id.split(".")[0]!];
-/** Null if there is no rule for this question. */
-export const isRight = (row: SavedAnswer): boolean | null =>
-  row.trick ? row.answer.refused : (rule(row)?.test(row.answer.output.replaceAll(",", "")) ?? null);
+/** Right means the right amount, cited from the right scheme. Null if there is no rule for this question. */
+export const isRight = (row: SavedAnswer): boolean | null => {
+  if (row.trick) return row.answer.refused;
+  const right = rule(row)?.test(row.answer.output.replaceAll(",", ""));
+  return right === undefined ? null : right && row.answer.passages.some(({ schemeId }) => schemeId === row.schemeId);
+};
 
 export function score(rows: SavedAnswer[]) {
   const languages = Object.fromEntries(

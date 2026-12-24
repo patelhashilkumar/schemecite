@@ -1,4 +1,5 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
+import { loadOfficial } from "../src/official";
 import { merge } from "../../eval/passages";
 import { alternate, findSchemes, ftsQuery, mergeRanks, normalise, search, statesNamed, vectorId } from "../src/search";
 import { LONG_ID, openDatabase } from "./database";
@@ -74,6 +75,17 @@ describe("states", () => {
 });
 
 describe("finding schemes", () => {
+  test("the state comes from the official list, because pages often leave it empty", async () => {
+    const page = { basicDetails: { schemeName: "Karmika" }, schemeContent: { benefits: [{ type: "paragraph", children: [{ text: "Help." }] }] } };
+    vi.stubGlobal("fetch", async () => Response.json({ data: { en: page, _id: "1" } }));
+    await database.db.prepare("DELETE FROM official WHERE id = ?").bind(LONG_ID).run();
+    const official = await loadOfficial(database.db, LONG_ID, "en");
+    vi.unstubAllGlobals();
+    expect(official?.states).toEqual(["Karnataka"]);
+    expect(official?.passages[0]?.state).toBe("Karnataka");
+    await database.reset();
+  });
+
   test("the state in the question beats the state chosen on the page", async () => {
     nearest = ["ignwpsp", "ignwps", "gspsg"];
     expect(ids(await findSchemes(env(), "widow pension in Gujarat", "Punjab"))).toEqual(["gspsg", "ignwps"]);
@@ -106,10 +118,19 @@ describe("finding schemes", () => {
     expect(ids(await findSchemes(env(), "ગંગા પેન્શન"))[0]).toBe("gspsg");
   });
 
+  test("no state known: all-India passages come first, and state schemes get at most three", async () => {
+    nearest = ["gspsg", "ignwpsp", "ignwps"];
+    scores = [{ id: 2, score: 0.9 }, { id: 3, score: 0.8 }, { id: 4, score: 0.7 }, { id: 5, score: 0.6 }, { id: 0, score: 0.2 }, { id: 1, score: 0.1 }];
+    // Order of the six passages: ignwps, gspsg, ignwpsp, two each.
+    expect((await search(env(), "?", undefined, 5)).map(({ schemeId }) => schemeId)).toEqual(["ignwps", "ignwps", "gspsg", "gspsg", "ignwpsp"]);
+    // With a state, the best passage simply comes first.
+    expect((await search(env(), "?", "Gujarat", 3)).length).toBe(3);
+  });
+
   test("passages come back best first", async () => {
     nearest = ["gspsg", "ignwps", "pm-kisan"];
     scores = [{ id: 0, score: 0.2 }, { id: 3, score: 0.9 }, { id: 1, score: 0.5 }];
-    const found = await search(env(), "who can get it", undefined, 2);
-    expect(ids(found)).toEqual(["gspsg.en.eligibility", "ignwps.en.eligibility"]);
+    const found = await search(env(), "who can get it", "Gujarat", 2);
+    expect(ids(found)).toEqual(["ignwps.en.eligibility", "gspsg.en.eligibility"]);
   });
 });

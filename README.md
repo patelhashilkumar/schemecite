@@ -62,7 +62,7 @@ The site rewrites Hindi in English letters to Hindi script before searching.
 2. **Find** six schemes by meaning (`bge-m3` vectors in Vectorize) and by shared words. All-India schemes and state
    schemes are searched apart and take turns, because look-alike schemes of 36 states would fill the top. A state in the
    question, or the one chosen on the page, removes other states' schemes. That rule is plain code.
-3. **Read** the official text of those six schemes and keep the five closest passages.
+3. **Read** the official text of those six schemes and keep the eight closest passages. If no state is known, all-India schemes come first.
 4. **Answer** with Gemma 4 26B on Workers AI: short claims, each with the numbers of its passages.
 5. **Check** each claim. Code first: a cited passage must exist, and every number in the claim must be in it.
    Then the model checks the meaning. A claim that fails is dropped. No claims left means a refusal.

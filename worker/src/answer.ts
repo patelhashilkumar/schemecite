@@ -47,6 +47,7 @@ Answer only from the passages. Reply as JSON: {"claims":[{"text":"...","sources"
 - One fact in each claim, at most 4 claims, the direct answer first. List the number of every passage the fact comes from.
 - Copy amounts, ages, dates and percentages exactly, in the digits 0-9.
 - Name the scheme in the first claim. If it is only for one state, say which.
+- If the question names no state, answer from an "All India" scheme when one fits. A scheme of one state comes after it.
 - If the passages do not answer this question, or are about another scheme or state than the one asked about, reply {"claims":[]}. Never guess and never use your own knowledge.`;
 
 export async function answer(
