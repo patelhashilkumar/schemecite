@@ -18,7 +18,7 @@
  "topics": {
   "farming": "Farming",
   "study": "Study and scholarships",
-  "internship": "Internships",
+  "internship": "Training and internships",
   "pension": "Pension",
   "widow": "Support for widows",
   "insurance": "Insurance",
@@ -111,5 +111,9 @@
  "filter": "Search by scheme name",
  "more": "Show more",
  "closed": "This scheme closed on {date}",
- "none": "No scheme found with this name."
+ "none": "No scheme found with this name.",
+ "modes": {
+  "Online": "Online",
+  "Offline": "Offline"
+ }
 }

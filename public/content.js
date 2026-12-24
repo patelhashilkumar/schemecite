@@ -1,225 +1,27 @@
-// Everything the page says, in three languages, and what each scheme card shows.
-// Passages are not here: they come from data/schemes.json, word for word.
-
+// Languages, and the parts of the page that are the same in all of them. Page text is in text/<language>.json.
+// dir "rtl" is for scripts written from right to left.
 export const LANGS = {
-  en: { name: "English", glyph: "A", pick: "Continue in English" },
-  hi: { name: "हिन्दी", glyph: "अ", pick: "हिन्दी में आगे बढ़ें" },
-  gu: { name: "ગુજરાતી", glyph: "ક", pick: "ગુજરાતીમાં આગળ વધો" },
+  en: { name: "English", glyph: "A" },
+  hi: { name: "हिन्दी", glyph: "अ" },
+  gu: { name: "ગુજરાતી", glyph: "ક" },
+  mr: { name: "मराठी", glyph: "म" },
+  bn: { name: "বাংলা", glyph: "ব" },
+  ta: { name: "தமிழ்", glyph: "த" },
+  te: { name: "తెలుగు", glyph: "తె" },
+  kn: { name: "ಕನ್ನಡ", glyph: "ಕ" },
+  ml: { name: "മലയാളം", glyph: "മ" },
+  pa: { name: "ਪੰਜਾਬੀ", glyph: "ਪ" },
+  or: { name: "ଓଡ଼ିଆ", glyph: "ଓ" },
+  as: { name: "অসমীয়া", glyph: "অ" },
+  ur: { name: "اردو", glyph: "ا", dir: "rtl" },
 };
 
-/** Order of the need cards, and the schemes behind each. */
-export const TOPICS = {
-  farming: ["pm-kisan"],
-  insurance: ["pmjjby", "pmsby"],
-  pension: ["apy", "ganga-swarupa-pension"],
-  gas: ["pmuy"],
-  study: ["mysy"],
-  widow: ["ganga-swarupa-pension"],
-};
-
-/**
- * fact.amount is shown large. fact.quote must appear in the scheme's official benefits passage (tested).
- * missing = the way to apply that myScheme hides in a closed tab, so we do not have its steps.
- */
-export const SCHEMES = {
-  "pm-kisan": {
-    name: { en: "PM-KISAN", hi: "पीएम-किसान", gu: "પીએમ-કિસાન" },
-    fact: { amount: "₹6,000", quote: "Rs. 6000 per annum" },
-    about: { en: "a year for farmer families", hi: "हर साल, किसान परिवारों को", gu: "દર વર્ષે, ખેડૂત પરિવારોને" },
-  },
-  pmjjby: {
-    name: { en: "PM Jeevan Jyoti Bima", hi: "पीएम जीवन ज्योति बीमा", gu: "પીએમ જીવન જ્યોતિ વીમા" },
-    fact: { amount: "₹2 lakh", quote: "₹ 2.00 Lakh" },
-    about: { en: "life insurance cover", hi: "का जीवन बीमा", gu: "નો જીવન વીમો" },
-    missing: "online",
-  },
-  pmsby: {
-    name: { en: "PM Suraksha Bima", hi: "पीएम सुरक्षा बीमा", gu: "પીએમ સુરક્ષા વીમા" },
-    fact: { amount: "₹2 lakh", quote: "Rs. 2 Lakhs" },
-    about: { en: "accident insurance cover", hi: "का दुर्घटना बीमा", gu: "નો અકસ્માત વીમો" },
-    missing: "online",
-  },
-  apy: {
-    name: { en: "Atal Pension Yojana", hi: "अटल पेंशन योजना", gu: "અટલ પેન્શન યોજના" },
-    fact: { amount: "₹1,000–5,000", quote: "Rs. 5000/- per month" },
-    about: { en: "a month after age 60", hi: "हर महीने, 60 साल की उम्र के बाद", gu: "દર મહિને, 60 વર્ષની ઉંમર પછી" },
-    missing: "offline",
-  },
-  pmuy: {
-    name: { en: "Ujjwala Yojana", hi: "उज्ज्वला योजना", gu: "ઉજ્જવલા યોજના" },
-    fact: { amount: "₹1,600", quote: "Rs. 1600 for a connection 14.2kg cylinder" },
-    about: { en: "for a new gas connection", hi: "नए गैस कनेक्शन के लिए", gu: "નવા ગેસ કનેક્શન માટે" },
-  },
-  mysy: {
-    name: { en: "Yuva Swavalamban (MYSY)", hi: "युवा स्वावलंबन (MYSY)", gu: "યુવા સ્વાવલંબન (MYSY)" },
-    fact: { amount: "₹2 lakh", quote: "Rs. 2,00,000/-" },
-    about: {
-      en: "highest college fee grant, Gujarat",
-      hi: "तक कॉलेज फीस सहायता, गुजरात",
-      gu: "સુધી કોલેજ ફી સહાય, ગુજરાત",
-    },
-  },
-  "ganga-swarupa-pension": {
-    name: { en: "Ganga Swarupa Pension", hi: "गंगा स्वरूपा पेंशन", gu: "ગંગા સ્વરૂપા પેન્શન" },
-    fact: { amount: "₹1,250", quote: "₹1,250/-" },
-    about: { en: "a month for widows, Gujarat", hi: "हर महीने, विधवा महिलाओं को, गुजरात", gu: "દર મહિને, વિધવા બહેનોને, ગુજરાત" },
-  },
-};
-
-export const QUESTIONS = ["benefits", "eligibility", "documents", "apply", "faq", "about"];
-
-export const TEXT = {
-  en: {
-    title: "Government schemes, made simple",
-    steps: ["Language", "Need", "Scheme", "Question", "Answer"],
-    stepOf: "Step {n} of 5",
-    back: "Back",
-    changeLanguage: "Change language",
-    needTitle: "What do you need help with?",
-    schemeTitle: "Pick a scheme",
-    askTitle: "What do you want to know?",
-    lakh: "lakh",
-    topics: {
-      farming: "Farming",
-      insurance: "Insurance",
-      pension: "Pension",
-      gas: "Cooking gas",
-      study: "College fees",
-      widow: "Support for widows",
-    },
-    questions: {
-      benefits: "What will I get?",
-      eligibility: "Can I apply?",
-      documents: "Which documents?",
-      apply: "How do I apply?",
-      faq: "Common questions",
-      about: "About the scheme",
-    },
-    can: "Who can apply",
-    cannot: "Who cannot apply",
-    tick: "Tick what you already have",
-    ready: "{n} of {all} ready",
-    blank: "The official page does not list any documents for this scheme.",
-    missing: {
-      online: "These are the offline steps. For online steps, see the official page.",
-      offline: "These are the online steps. For offline steps, see the official page.",
-    },
-    english: "",
-    official: "Open the official page",
-    copied: "Official text from myScheme, copied on {date}",
-    askMore: "Ask something else",
-    startAgain: "Start again",
-    searchTitle: "Or search by words",
-    searchHint: "Please don't type personal details such as an Aadhaar number.",
-    search: "Search",
-    searching: "Searching…",
-    found: "Closest official passages",
-    none: "Nothing found. Try other words, in English.",
-    failed: "This did not load. Check your connection and try again.",
-    busy: "Search is not available right now. Please use the steps instead.",
-    disclaimer:
-      "Not an official website. This is a student project. Details can change, so check the official page before you apply.",
-  },
-  hi: {
-    title: "सरकारी योजनाएँ, आसान तरीके से",
-    steps: ["भाषा", "ज़रूरत", "योजना", "सवाल", "जवाब"],
-    stepOf: "चरण {n} / 5",
-    back: "पीछे",
-    changeLanguage: "भाषा बदलें",
-    needTitle: "आपको किस बारे में मदद चाहिए?",
-    schemeTitle: "योजना चुनें",
-    askTitle: "आप क्या जानना चाहते हैं?",
-    lakh: "लाख",
-    topics: {
-      farming: "खेती",
-      insurance: "बीमा",
-      pension: "पेंशन",
-      gas: "रसोई गैस",
-      study: "कॉलेज की फीस",
-      widow: "विधवा सहायता",
-    },
-    questions: {
-      benefits: "मुझे क्या मिलेगा?",
-      eligibility: "क्या मैं आवेदन कर सकता/सकती हूँ?",
-      documents: "कौन से दस्तावेज़ चाहिए?",
-      apply: "आवेदन कैसे करें?",
-      faq: "आम सवाल",
-      about: "योजना के बारे में",
-    },
-    can: "कौन आवेदन कर सकता है",
-    cannot: "कौन आवेदन नहीं कर सकता",
-    tick: "जो आपके पास है, उस पर निशान लगाएँ",
-    ready: "{all} में से {n} तैयार",
-    blank: "सरकारी पेज पर इस योजना के लिए कोई दस्तावेज़ नहीं लिखा है।",
-    missing: {
-      online: "ये ऑफ़लाइन आवेदन के चरण हैं। ऑनलाइन तरीके के लिए सरकारी पेज देखें।",
-      offline: "ये ऑनलाइन आवेदन के चरण हैं। ऑफ़लाइन तरीके के लिए सरकारी पेज देखें।",
-    },
-    english: "सरकारी जानकारी अभी सिर्फ़ अंग्रेज़ी में है। नीचे वही मूल शब्द हैं।",
-    official: "सरकारी पेज खोलें",
-    copied: "myScheme का सरकारी पाठ, {date} को लिया गया",
-    askMore: "कुछ और पूछें",
-    startAgain: "फिर से शुरू करें",
-    searchTitle: "या शब्दों से खोजें",
-    searchHint: "अभी सिर्फ़ अंग्रेज़ी शब्दों से खोज होती है। आधार नंबर जैसी निजी जानकारी न लिखें।",
-    search: "खोजें",
-    searching: "खोज रहे हैं…",
-    found: "सबसे मिलती-जुलती सरकारी जानकारी",
-    none: "कुछ नहीं मिला। अंग्रेज़ी में दूसरे शब्द लिखकर देखें।",
-    failed: "यह नहीं खुला। इंटरनेट देखें और फिर कोशिश करें।",
-    busy: "खोज अभी उपलब्ध नहीं है। कृपया ऊपर दिए चरणों का उपयोग करें।",
-    disclaimer:
-      "यह सरकारी वेबसाइट नहीं है। यह एक छात्र का प्रोजेक्ट है। जानकारी बदल सकती है, इसलिए आवेदन से पहले सरकारी पेज ज़रूर देखें।",
-  },
-  gu: {
-    title: "સરકારી યોજનાઓ, સરળ રીતે",
-    steps: ["ભાષા", "જરૂરિયાત", "યોજના", "પ્રશ્ન", "જવાબ"],
-    stepOf: "પગલું {n} / 5",
-    back: "પાછળ",
-    changeLanguage: "ભાષા બદલો",
-    needTitle: "તમને શેમાં મદદ જોઈએ છે?",
-    schemeTitle: "યોજના પસંદ કરો",
-    askTitle: "તમે શું જાણવા માંગો છો?",
-    lakh: "લાખ",
-    topics: {
-      farming: "ખેતી",
-      insurance: "વીમો",
-      pension: "પેન્શન",
-      gas: "રસોઈ ગેસ",
-      study: "કોલેજની ફી",
-      widow: "વિધવા સહાય",
-    },
-    questions: {
-      benefits: "મને શું મળશે?",
-      eligibility: "શું હું અરજી કરી શકું?",
-      documents: "કયા દસ્તાવેજ જોઈએ?",
-      apply: "અરજી કેવી રીતે કરવી?",
-      faq: "સામાન્ય પ્રશ્નો",
-      about: "યોજના વિશે",
-    },
-    can: "કોણ અરજી કરી શકે",
-    cannot: "કોણ અરજી ન કરી શકે",
-    tick: "તમારી પાસે જે છે તેના પર ટિક કરો",
-    ready: "{all} માંથી {n} તૈયાર",
-    blank: "સરકારી પેજ પર આ યોજના માટે કોઈ દસ્તાવેજ લખેલા નથી.",
-    missing: {
-      online: "આ ઑફલાઇન અરજીનાં પગલાં છે. ઑનલાઇન રીત માટે સરકારી પેજ જુઓ.",
-      offline: "આ ઑનલાઇન અરજીનાં પગલાં છે. ઑફલાઇન રીત માટે સરકારી પેજ જુઓ.",
-    },
-    english: "સરકારી માહિતી હાલમાં ફક્ત અંગ્રેજીમાં છે. નીચે એ જ મૂળ શબ્દો છે.",
-    official: "સરકારી પેજ ખોલો",
-    copied: "myScheme નું સરકારી લખાણ, {date} ના રોજ લીધેલું",
-    askMore: "બીજું કંઈક પૂછો",
-    startAgain: "ફરી શરૂ કરો",
-    searchTitle: "અથવા શબ્દોથી શોધો",
-    searchHint: "હાલમાં ફક્ત અંગ્રેજી શબ્દોથી શોધ થાય છે. આધાર નંબર જેવી અંગત માહિતી ન લખો.",
-    search: "શોધો",
-    searching: "શોધી રહ્યા છીએ…",
-    found: "સૌથી મળતી સરકારી માહિતી",
-    none: "કંઈ મળ્યું નહીં. અંગ્રેજીમાં બીજા શબ્દો લખી જુઓ.",
-    failed: "આ ખૂલ્યું નહીં. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.",
-    busy: "શોધ અત્યારે ઉપલબ્ધ નથી. કૃપા કરીને ઉપરનાં પગલાં વાપરો.",
-    disclaimer:
-      "આ સરકારી વેબસાઇટ નથી. આ એક વિદ્યાર્થીનો પ્રોજેક્ટ છે. માહિતી બદલાઈ શકે છે, તેથી અરજી કરતાં પહેલાં સરકારી પેજ જરૂર જુઓ.",
-  },
+/** The six questions about a scheme, and the parts of the official page that answer them. */
+export const QUESTIONS = {
+  benefits: ["benefits"],
+  eligibility: ["eligibility", "exclusions"],
+  documents: ["documents"],
+  apply: ["apply"],
+  faq: ["faq"],
+  about: ["details"],
 };

@@ -16,6 +16,10 @@
     "deploy": "wrangler deploy",
     "eval:load": "uv run python -m ingest.load --public && wrangler d1 execute schemecite --local --persist-to .wrangler/eval --file data/seed-public.sql",
     "eval:retrieval": "npm run eval:load && node eval/retrieval.ts",
+    "eval:live-db": "wrangler d1 execute schemecite --local --persist-to .wrangler/live --file data/seed.sql",
+    "eval:embed": "node eval/embed.ts",
+    "eval:schemes": "npm run eval:live-db && node eval/schemes.ts",
+    "eval:answers": "npm run eval:live-db && node eval/answers.ts",
     "check:live": "node scripts/check-live.mjs"
   },
   "devDependencies": {
