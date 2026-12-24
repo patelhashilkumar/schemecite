@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["colpali-engine==0.3.13", "pypdfium2==5.3.0", "pillow"]
+# dependencies = ["colpali-engine==0.3.18", "pypdfium2==5.3.0", "pillow"]
 # ///
 """Ranks the 40 page pictures for each question with a small ColPali-family model, on the CPU.
 
