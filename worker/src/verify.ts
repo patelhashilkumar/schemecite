@@ -12,7 +12,7 @@ const UNIT = new Map(
 const NUMBER = new RegExp(`(\\d[\\d,]*(?:\\.\\d+)?)\\s*(${[...UNIT.keys()].join("|")})?`, "giu");
 
 /** Every number in the text, with "2 lakh" also read as 200000. */
-function numbers(text: string): number[][] {
+export function numbers(text: string): number[][] {
   return [...normalise(text).matchAll(NUMBER)].map(([, digits, unit]) => {
     const value = Number(digits!.replaceAll(",", ""));
     const size = unit && UNIT.get(unit.toLowerCase());

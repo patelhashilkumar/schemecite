@@ -2,12 +2,13 @@
  "title": "Government schemes, made simple",
  "steps": [
   "Language",
+  "State",
   "Need",
   "Scheme",
   "Question",
   "Answer"
  ],
- "stepOf": "Step {n} of 5",
+ "stepOf": "Step {n} of 6",
  "back": "Back",
  "changeLanguage": "Change language",
  "needTitle": "What do you need help with?",
@@ -29,7 +30,8 @@
   "food": "Food and ration",
   "business": "Business and loans",
   "worker": "Workers",
-  "disability": "Disability"
+  "disability": "Disability",
+  "other": "Everything else"
  },
  "questions": {
   "benefits": "What will I get?",
@@ -44,11 +46,7 @@
  "tick": "Tick what you already have",
  "ready": "{n} of {all} ready",
  "blank": "The official page does not list this for this scheme.",
- "missing": {
-  "online": "These are the offline steps. For online steps, see the official page.",
-  "offline": "These are the online steps. For offline steps, see the official page."
- },
- "english": "",
+ "english": "This part is in English, because the government has not translated it or its numbers do not match the English page.",
  "official": "Open the official page",
  "copied": "Official text from myScheme, copied on {date}",
  "askMore": "Ask something else",
@@ -71,9 +69,7 @@
   "tools": "for tools"
  },
  "states": {
-  "Central": "All India",
-  "Gujarat": "Gujarat",
-  "Punjab": "Punjab"
+  "Central": "All India"
  },
  "ask": {
   "title": "Ask a question",
@@ -110,5 +106,10 @@
   "not": "Does not fit now",
   "why": "Because of",
   "years": "years"
- }
+ },
+ "stateTitle": "Which state do you live in?",
+ "filter": "Search by scheme name",
+ "more": "Show more",
+ "closed": "This scheme closed on {date}",
+ "none": "No scheme found with this name."
 }
