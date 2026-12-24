@@ -74,6 +74,12 @@ describe("numbersMatch", () => {
     ["₹2,00,000", "₹ 2.00 Lakh", true],
     ["₹15 લાખ", "₹15,00,000/-", true],
     ["1.5 करोड़ रुपये", "₹1,50,00,000/-", true],
+    ["₹2 லட்சம்", "₹2,00,000", true],
+    ["₹2 లక్షలు", "₹2,00,000", true],
+    ["২ লাখ টাকা", "₹2,00,000", true],
+    ["₹2 ലക്ഷം", "₹2,00,000", true],
+    ["٢ لاکھ", "₹2,00,000", true],
+    ["₹3 ಲಕ್ಷ", "₹2,00,000", false],
     ["₹20 lakh", "₹2,00,000", false],
   ])("%s from %s → %s", (claim, source, expected) => {
     expect(numbersMatch(claim, source)).toBe(expected);
@@ -116,6 +122,16 @@ describe("replyLanguage", () => {
     ["How much is the pension?", "en", "English"],
     ["PM-KISAN", "gu", "Gujarati"],
     ["How do I apply for a pension?", "hi", "English"],
+    ["विधवा पेन्शन किती मिळते?", "mr", "Marathi"],
+    ["বিধবা ভাতা কত?", "en", "Bengali"],
+    ["বিধবা পেঞ্চন কিমান?", "as", "Assamese"],
+    ["விதவை ஓய்வூதியம் எவ்வளவு?", "en", "Tamil"],
+    ["వితంతు పింఛను ఎంత?", "en", "Telugu"],
+    ["ವಿಧವಾ ಪಿಂಚಣಿ ಎಷ್ಟು?", "en", "Kannada"],
+    ["വിധവാ പെൻഷൻ എത്ര?", "en", "Malayalam"],
+    ["ਵਿਧਵਾ ਪੈਨਸ਼ਨ ਕਿੰਨੀ?", "en", "Punjabi"],
+    ["ବିଧବା ପେନସନ କେତେ?", "en", "Odia"],
+    ["بیوہ پنشن کتنی ہے؟", "en", "Urdu"],
   ] as const)("%s on the %s page → %s", (question, page, expected) => {
     expect(replyLanguage(question, page)).toBe(expected);
   });
@@ -126,6 +142,7 @@ describe("hidePersonal", () => {
     ["my aadhaar 1234 5678 9012 pension?", "my aadhaar [hidden] pension?"],
     ["આધાર ૧૨૩૪૫૬૭૮૯૦૧૨", "આધાર [hidden]"],
     ["call 98765-43210 or +91 9876543210", "call [hidden] or [hidden]"],
+    ["ஆதார் ௧௨௩௪ ௫௬௭௮ ௯௦௧௨", "ஆதார் [hidden]"],
     ["PAN ABCDE1234F", "PAN [hidden]"],
     ["mail me@example.com", "mail [hidden]"],
     ["income 2,50,000 and age 45", "income 2,50,000 and age 45"],

@@ -4,10 +4,10 @@ import { type Passage, normalise } from "./search";
 
 // normalise() can split one letter into two, so the unit words go through it too.
 const UNIT = new Map(
-  Object.entries({ lakh: 1e5, lac: 1e5, लाख: 1e5, લાખ: 1e5, crore: 1e7, करोड़: 1e7, કરોડ: 1e7 }).map(([word, size]) => [
-    normalise(word),
-    size,
-  ]),
+  Object.entries({
+    100000: "lakh lac लाख લાખ লাখ লক্ষ லட்சம் இலட்சம் లక్ష ಲಕ್ಷ ലക്ഷം ਲੱਖ ଲକ୍ଷ لاکھ",
+    10000000: "crore करोड़ कोटी કરોડ কোটি কোটি கோடி కోటి కోట్ల ಕೋಟಿ കോടി ਕਰੋੜ କୋଟି کروڑ",
+  }).flatMap(([size, words]) => words.split(" ").map((word) => [normalise(word), Number(size)] as const)),
 );
 const NUMBER = new RegExp(`(\\d[\\d,]*(?:\\.\\d+)?)\\s*(${[...UNIT.keys()].join("|")})?`, "giu");
 

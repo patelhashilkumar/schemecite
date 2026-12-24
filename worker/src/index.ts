@@ -1,12 +1,12 @@
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { ask, savedAnswer } from "./ask";
+import { LANGUAGES, type PageLanguage } from "./languages";
 import { hidePersonal } from "./privacy";
 import { reserveNeurons, settleNeurons, underDailyCap, visitorMayAsk } from "./quota";
 import { ftsQuery, keywordIds, passagesById, search } from "./search";
 
 const MAX_INPUT = 300;
-const LANGUAGES = ["en", "hi", "gu"] as const;
 const isShortText = (value: unknown): value is string => typeof value === "string" && value.length <= MAX_INPUT;
 const isOptionalId = (value: unknown): value is string | undefined =>
   value === undefined || (typeof value === "string" && /^[\w-]{1,40}$/.test(value));
@@ -42,7 +42,7 @@ app.post("/api/search", bodyLimit({ maxSize: 4096 }), async (c) => {
 /** Answers from the official passages, or says that they hold no answer. Never an error page: see `reason`. */
 app.post("/api/ask", bodyLimit({ maxSize: 4096 }), async (c) => {
   const body = await c.req.json<Record<string, unknown>>().catch(() => null);
-  const lang = LANGUAGES.find((code) => code === body?.lang);
+  const lang = (Object.keys(LANGUAGES) as PageLanguage[]).find((code) => code === body?.lang);
   if (!isShortText(body?.input) || !ftsQuery(body.input) || !lang || !isOptionalId(body.scheme) || !isOptionalId(body.section)) {
     return c.json({ message: `Type a question of up to ${MAX_INPUT} characters.` }, 400);
   }

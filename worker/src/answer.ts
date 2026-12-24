@@ -1,27 +1,26 @@
 import type { Complete } from "./complete";
+import { LANGUAGES, type Language, type PageLanguage, SCRIPTS } from "./languages";
 import type { Passage } from "./search";
 
 export interface Claim {
   text: string;
   passageIds: string[];
 }
-export type PageLanguage = "en" | "hi" | "gu";
-const NAMES = { en: "English", hi: "Hindi", gu: "Gujarati" } as const;
-export type Language = (typeof NAMES)[PageLanguage];
 
 const ROMAN_HINDI =
   /\b(kya|kaise|kitn[aei]|kaun|kab|kaha|kahan|mil(?:ta|ti|te|ega|egi|enge)|chahiye|hai|hain|liye|mujhe|mera|meri|yojana|vidhva|paisa|gaon|kisan ko)\b/gi;
 
 /** Hindi typed in English letters has at least two of the words above. */
 export const isRomanHindi = (question: string): boolean =>
-  !/[\u0900-\u097F\u0A80-\u0AFF]/.test(question) && (question.match(ROMAN_HINDI)?.length ?? 0) >= 2;
+  !SCRIPTS.some(([letters]) => letters.test(question)) && (question.match(ROMAN_HINDI)?.length ?? 0) >= 2;
 
 /** The language of the question. Only a scheme name, such as "PM-KISAN", gets the language of the page. */
 export function replyLanguage(question: string, page: PageLanguage): Language {
-  if (/[\u0A80-\u0AFF]/.test(question)) return "Gujarati";
-  if (/[\u0900-\u097F]/.test(question) || isRomanHindi(question)) return "Hindi";
+  const written = SCRIPTS.find(([letters]) => letters.test(question))?.[1];
+  if (written) return LANGUAGES[written.includes(page) ? page : written[0]!];
+  if (isRomanHindi(question)) return "Hindi";
   const sentence = /\b(how|what|who|which|when|where|can|do|does|is|are|my|the|for|to|of|in)\b/i.test(question);
-  return sentence ? "English" : NAMES[page];
+  return sentence ? "English" : LANGUAGES[page];
 }
 
 const CLAIMS = {

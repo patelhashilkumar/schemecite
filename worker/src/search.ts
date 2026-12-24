@@ -17,8 +17,12 @@ export function normalise(text: string): string {
   return text
     .normalize("NFC")
     .replace(/[\u200B-\u200D\uFEFF]/g, "")
-    .replace(/[\u0966-\u096F]/g, (digit) => String(digit.charCodeAt(0) - 0x0966))
-    .replace(/[\u0AE6-\u0AEF]/g, (digit) => String(digit.charCodeAt(0) - 0x0ae6));
+    .replace(/\p{Nd}/gu, (digit) => {
+      // Digits of a script stand together in Unicode. Their zeros end in 6 (scripts of India) or 0 (Arabic).
+      const code = digit.codePointAt(0)!;
+      if (code >= 0x0900 && code < 0x0e00) return String((code & 15) - 6);
+      return code >= 0x0600 && code < 0x0700 ? String(code & 15) : digit;
+    });
 }
 
 /** Any word may match, and better matches rank higher. Quotes stop FTS5 reading a word as an operator. */

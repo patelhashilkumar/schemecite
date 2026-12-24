@@ -1,5 +1,6 @@
-import { type Claim, type PageLanguage, answer, isRomanHindi, replyLanguage, toHindiLetters } from "./answer";
+import { type Claim, answer, isRomanHindi, replyLanguage, toHindiLetters } from "./answer";
 import { completer } from "./complete";
+import { LANGUAGES, type PageLanguage } from "./languages";
 import { hash } from "./quota";
 import { type Passage, search } from "./search";
 import { verify } from "./verify";
@@ -46,7 +47,7 @@ export async function ask(env: Env, question: Question, cost: { neurons: number 
   const { lang, scheme, section } = question;
   const input = isRomanHindi(question.input) ? await toHindiLetters(question.input, complete) : question.input;
   const near = scheme && section ? await schemePassages(env.DB, scheme, section) : await search(env, input);
-  const language = scheme ? ({ en: "English", hi: "Hindi", gu: "Gujarati" } as const)[lang] : replyLanguage(input, lang);
+  const language = scheme ? LANGUAGES[lang] : replyLanguage(input, lang);
   const claims = await verify(input, await answer(input, near, language, complete), near, complete);
   const cited = near.filter(({ id }) => claims.some(({ passageIds }) => passageIds.includes(id)));
   const result: Answer = {
