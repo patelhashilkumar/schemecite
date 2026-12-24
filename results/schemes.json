@@ -1,0 +1,458 @@
+{
+ "date": "2026-12-24T04:28:01.205Z",
+ "total": 5267,
+ "read": 6,
+ "main": {
+  "asked": {
+   "en": 40,
+   "hi": 40,
+   "gu": 40,
+   "hi-latn": 10
+  },
+  "rightSchemeRead": {
+   "both": {
+    "en": 34,
+    "hi": 37,
+    "gu": 33,
+    "hi-latn": 7
+   },
+   "words": {
+    "en": 33,
+    "hi": 30,
+    "gu": 24,
+    "hi-latn": 7
+   }
+  },
+  "misses": [
+   {
+    "id": "kusum-share.en",
+    "wanted": "pm-kusum",
+    "found": [
+     "pmsgmb",
+     "spppmppmkusum",
+     "pmmkssy-1b",
+     "kusumsasupp",
+     "plinphespvm",
+     "pm-kusumuk"
+    ]
+   },
+   {
+    "id": "house-village.en",
+    "wanted": "pmay-g",
+    "found": [
+     "mgnrega",
+     "cofhft",
+     "faishl",
+     "hs",
+     "pmgsy",
+     "aayu"
+    ]
+   },
+   {
+    "id": "house-village.hi",
+    "wanted": "pmay-g",
+    "found": [
+     "mgnrega",
+     "aayu",
+     "faishl",
+     "hs",
+     "otsdfpc",
+     "hasukbocwwb"
+    ]
+   },
+   {
+    "id": "house-village.gu",
+    "wanted": "pmay-g",
+    "found": [
+     "faishl",
+     "hs",
+     "mgnrega",
+     "mffmpc8tds",
+     "otsdfpc",
+     "mmmy"
+    ]
+   },
+   {
+    "id": "house-city-income.en",
+    "wanted": "pmay-u",
+    "found": [
+     "clssmig",
+     "aayu",
+     "nbcfdc-gls",
+     "nhs-west-bengal",
+     "igndps",
+     "daay"
+    ]
+   },
+   {
+    "id": "house-city-income.gu",
+    "wanted": "pmay-u",
+    "found": [
+     "visvasi",
+     "pduayebc",
+     "faishl",
+     "daay",
+     "pomis",
+     "sndaygbocwwb"
+    ]
+   },
+   {
+    "id": "jsy-rural.en",
+    "wanted": "jsy1",
+    "found": [
+     "pmmvy",
+     "fcbghpbocwwb",
+     "jssk",
+     "igmpy",
+     "nssw",
+     "k-pudu"
+    ]
+   },
+   {
+    "id": "jsy-rural.hi",
+    "wanted": "jsy1",
+    "found": [
+     "pmmvy",
+     "igmpy",
+     "jssk",
+     "mbsbbocwwb",
+     "pmkmdy",
+     "mssmpbocwwb"
+    ]
+   },
+   {
+    "id": "jsy-rural.gu",
+    "wanted": "jsy1",
+    "found": [
+     "nssw",
+     "igmpy",
+     "pmmvy",
+     "lpy",
+     "jssk",
+     "mpy"
+    ]
+   },
+   {
+    "id": "widow-gujarat-income.en",
+    "wanted": "gspsg",
+    "found": [
+     "nsap-ignoaps",
+     "idp-andhra",
+     "igndps",
+     "iwp",
+     "mgnrega",
+     "igndpschh"
+    ]
+   },
+   {
+    "id": "breadwinner.gu",
+    "wanted": "nfbs",
+    "found": [
+     "otsdfpc",
+     "sfgfattlhotdawhotdotiawwrfs",
+     "faishl",
+     "fawddwhlwb",
+     "nhdp-dba-saic",
+     "nfbsb"
+    ]
+   },
+   {
+    "id": "solar-subsidy.gu",
+    "wanted": "pmsgmb",
+    "found": [
+     "faishl",
+     "cmsrcis",
+     "pm-uspycsiss",
+     "ssfschr",
+     "plinphespvm",
+     "aag"
+    ]
+   },
+   {
+    "id": "mysy-percentile.en",
+    "wanted": "mysy",
+    "found": [
+     "pm-yasasvitcseobcebcdnts",
+     "dapjakmsis",
+     "dafecs",
+     "cmmsissuk",
+     "nmmss",
+     "jms-11and12"
+    ]
+   },
+   {
+    "id": "mysy-percentile.hi",
+    "wanted": "mysy",
+    "found": [
+     "dafecs",
+     "cmmsissuk",
+     "msssgc",
+     "dapjakmsis",
+     "ddsy",
+     "smstomsssfc"
+    ]
+   },
+   {
+    "id": "mysy-percentile.gu",
+    "wanted": "mysy",
+    "found": [
+     "dafecs",
+     "ptascsss1112gs",
+     "msssgc",
+     "ptascsss1112ss",
+     "pm-yasasvitcseobcebcdnts",
+     "dapjakmsis"
+    ]
+   },
+   {
+    "id": "mysy-income.gu",
+    "wanted": "mysy",
+    "found": [
+     "pm-sym",
+     "myuyb",
+     "pmkmdy",
+     "mmykpy",
+     "pmmvy",
+     "cmfbs"
+    ]
+   },
+   {
+    "id": "house-village.hi-latn",
+    "wanted": "pmay-g",
+    "found": [
+     "pmsgmb",
+     "spay",
+     "pm-kisan",
+     "klpbs",
+     "pmgsy",
+     "skjy"
+    ]
+   },
+   {
+    "id": "breadwinner.hi-latn",
+    "wanted": "nfbs",
+    "found": [
+     "sgs",
+     "mmmy",
+     "pmmy",
+     "mkdmaeasybeaskm",
+     "nms",
+     "mesy"
+    ]
+   },
+   {
+    "id": "mysy-income.hi-latn",
+    "wanted": "mysy",
+    "found": [
+     "faewbcilw-ppm",
+     "fiscmgs",
+     "sl",
+     "ssfsap",
+     "msssgc",
+     "fae-hsb"
+    ]
+   }
+  ]
+ },
+ "fresh": {
+  "asked": {
+   "en": 20,
+   "hi": 20,
+   "gu": 20
+  },
+  "rightSchemeRead": {
+   "both": {
+    "en": 17,
+    "hi": 15,
+    "gu": 13
+   },
+   "words": {
+    "en": 14,
+    "hi": 9,
+    "gu": 9
+   }
+  },
+  "misses": [
+   {
+    "id": "new-girl-wedding.gu",
+    "wanted": "asd",
+    "found": [
+     "nfbsp",
+     "famdrw",
+     "pfaavs",
+     "pmgkp",
+     "ignwpsp",
+     "nssw"
+    ]
+   },
+   {
+    "id": "new-milk-farm.en",
+    "wanted": "eotmaf",
+    "found": [
+     "iddsg",
+     "isec",
+     "ssieemaf",
+     "faishl",
+     "mfgntdnt",
+     "eebdrp"
+    ]
+   },
+   {
+    "id": "new-milk-farm.hi",
+    "wanted": "eotmaf",
+    "found": [
+     "tpahkcc",
+     "ppe",
+     "iddsg",
+     "isec",
+     "tpfkcc",
+     "faishl"
+    ]
+   },
+   {
+    "id": "new-milk-farm.gu",
+    "wanted": "eotmaf",
+    "found": [
+     "ssieemaf",
+     "faishl",
+     "iddsg",
+     "ppe",
+     "ssiemafst",
+     "eebdrp"
+    ]
+   },
+   {
+    "id": "new-worker-house.gu",
+    "wanted": "hssgbocwwb",
+    "found": [
+     "sbygbocwwb",
+     "faishl",
+     "hliss-glwb",
+     "clssmig",
+     "ggssgbocwwb",
+     "mda-fert"
+    ]
+   },
+   {
+    "id": "new-cycle.hi",
+    "wanted": "mbvs",
+    "found": [
+     "csccwpbocwwb",
+     "nsigse",
+     "cbtfw60ya-p",
+     "fcssos",
+     "assgsdra",
+     "fcfswd"
+    ]
+   },
+   {
+    "id": "new-punjab-health.en",
+    "wanted": "mmsby",
+    "found": [
+     "nfbsp",
+     "pmgkp",
+     "igndpsp",
+     "cghs",
+     "pfaavs",
+     "nfbs"
+    ]
+   },
+   {
+    "id": "new-punjab-health.hi",
+    "wanted": "mmsby",
+    "found": [
+     "nfbsp",
+     "affdf-serious-disease-treatment",
+     "igndpsp",
+     "otsdfpc",
+     "pfaavs",
+     "pm-sym"
+    ]
+   },
+   {
+    "id": "new-punjab-health.gu",
+    "wanted": "mmsby",
+    "found": [
+     "nfbsp",
+     "affdf-serious-disease-treatment",
+     "igndpsp",
+     "otsdfpc",
+     "pfaavs",
+     "pmgkp"
+    ]
+   },
+   {
+    "id": "new-foreign-study.en",
+    "wanted": "fesg",
+    "found": [
+     "lfs-ebc",
+     "els-nsfdc",
+     "fsl",
+     "els-nmdfc",
+     "fsls",
+     "els"
+    ]
+   },
+   {
+    "id": "new-foreign-study.hi",
+    "wanted": "fesg",
+    "found": [
+     "6islbsa",
+     "els-nmdfc",
+     "lfs-ebc",
+     "sl",
+     "lfs-sebc",
+     "pmvs"
+    ]
+   },
+   {
+    "id": "new-foreign-study.gu",
+    "wanted": "fesg",
+    "found": [
+     "lfs-sebc",
+     "sl",
+     "6islbsa",
+     "dacssiselosobcebc",
+     "ltshsa",
+     "els-nmdfc"
+    ]
+   },
+   {
+    "id": "new-group-wedding.hi",
+    "wanted": "ssdcws",
+    "found": [
+     "faishl",
+     "mraspsly",
+     "famdrw",
+     "mgdspkdwatana",
+     "pmmvy",
+     "gimdap"
+    ]
+   },
+   {
+    "id": "new-group-wedding.gu",
+    "wanted": "ssdcws",
+    "found": [
+     "famdrw",
+     "mraspsly",
+     "sfsmttpotc",
+     "gimdap",
+     "faishl",
+     "mi-maha"
+    ]
+   },
+   {
+    "id": "new-saksham.gu",
+    "wanted": "sak-deg",
+    "found": [
+     "favct",
+     "mse",
+     "sak-dip",
+     "sdsc18",
+     "sdesdm",
+     "mcmsec"
+    ]
+   }
+  ]
+ }
+}

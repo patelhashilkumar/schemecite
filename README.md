@@ -25,14 +25,16 @@ read live and each copy is kept for a week, so a page still opens when the gover
 <!-- results: written by `npm run readme` from results/*.json -->
 | Measure | English | Hindi | Gujarati |
 | --- | --- | --- | --- |
-| Right scheme among the four read, out of all schemes (fresh questions) | not measured | not measured | not measured |
+| Right scheme among the six read, out of all 5,267 schemes (fresh questions) | 17 of 20 | 15 of 20 | 13 of 20 |
 | Right passage in the first five, 97 schemes (fresh questions) | 20 of 20 | 20 of 20 | 19 of 20 |
-| Answer has the right number | not measured | not measured | not measured |
-| Trick questions refused | not measured | not measured | not measured |
+| Answer has the right number | 9 of 10 | 7 of 10 | 5 of 10 |
+| Trick questions refused | 5 of 9 | 6 of 9 | 6 of 9 |
 | Claims supported, checked by hand | not checked yet | not checked yet | not checked yet |
 
+Middle (median) time for a new answer: **18.8 s**, measured from a laptop. Middle cost: **19.5 Neurons**.
+One question was also asked in each of the other ten languages: **10 of 10** had the right amount.
 
-"Fresh" questions were written after search was finished, about schemes it was never tuned with. I wrote all the test
+"Fresh" questions are about schemes that the search settings were never chosen with. I wrote all the test
 questions with an AI assistant, and a person still has to check the Hindi and Gujarati ones.
 
 **Which search won?** Right passage in the first five, 40 questions per language on 97 schemes:
