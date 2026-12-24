@@ -39,11 +39,12 @@ export function merge(lists: string[][]): { id: string; score: number }[] {
   return [...scores].map(([id, score]) => ({ id, score })).sort((a, b) => b.score - a.score);
 }
 
+/** A word in the scheme or state name counts five times as much as one in the text. */
 export async function keywordIds(db: D1Database, input: string, k: number): Promise<string[]> {
   const query = ftsQuery(input);
   if (!query) return [];
   const { results } = await db
-    .prepare("SELECT id FROM passages_fts WHERE passages_fts MATCH ? ORDER BY bm25(passages_fts) LIMIT ?")
+    .prepare("SELECT id FROM passages_fts WHERE passages_fts MATCH ? ORDER BY bm25(passages_fts, 0, 5, 1) LIMIT ?")
     .bind(query, k)
     .all<{ id: string }>();
   return results.map(({ id }) => id);
