@@ -3,7 +3,10 @@ name = "schemecite-ingest"
 version = "0.1.0"
 description = "Turns official Indian government scheme documents into cited passages"
 requires-python = ">=3.11"
-dependencies = ["beautifulsoup4==4.15.0", "pypdfium2>=5"]
+dependencies = [
+    "beautifulsoup4==4.15.0",
+    "pypdfium2>=5",
+]
 
 [dependency-groups]
 dev = ["pytest==9.2.0", "ruff==0.17.8"]
