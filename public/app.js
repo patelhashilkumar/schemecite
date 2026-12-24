@@ -359,9 +359,15 @@ async function askPage(lang, t) {
   const out = make("div", { class: "out", role: "status" });
   const input = make("textarea", { id: "ask", rows: 2, maxlength: 300, required: true, "aria-describedby": "ask-hint" });
   const button = make("button", { class: "button" }, t.ask.send);
+  const sorted = [...STATES].sort((a, b) => stateName(lang, a.key, t).localeCompare(stateName(lang, b.key, t), lang));
+  const state = make("select", { id: "ask-state", onchange: () => (chosenState = state.value) },
+    make("option", { value: "" }, t.states.Central),
+    sorted.map((s) => make("option", { value: s.state, selected: s.state === chosenState }, stateName(lang, s.key, t))));
   const form = make(
     "form",
     { class: "find" },
+    make("label", { for: "ask-state" }, t.check.state),
+    make("div", {}, state),
     make("label", { for: "ask" }, t.ask.label),
     make("div", {}, input, button),
     make("p", { id: "ask-hint" }, t.ask.hint),
@@ -373,7 +379,7 @@ async function askPage(lang, t) {
     button.disabled = true;
     out.replaceChildren(make("p", { class: "note" }, t.ask.wait));
     try {
-      const reply = await askServer({ input: words, lang });
+      const reply = await askServer({ input: words, lang, state: state.value || undefined });
       out.replaceChildren(...(reply.passages ? showAnswer(lang, t, reply) : [make("p", { class: "note" }, t.failed)]));
     } catch {
       out.replaceChildren(make("p", { class: "note" }, t.failed));
@@ -435,6 +441,7 @@ async function checkPage(lang, t) {
 // ---------- routes ----------
 
 let turn = 0;
+let chosenState = ""; // from the state step, so that the ask page starts with it
 let started = false;
 
 async function show() {
@@ -443,6 +450,7 @@ async function show() {
   if (!Object.hasOwn(LANGS, lang)) return paint(languageStep(), "en", [["en", await text("en")], ["hi", await text("hi")]], true);
   const [state, topic, id, question] = path;
   const goodState = state === INDIA || STATES.some((s) => s.key === state);
+  if (goodState) chosenState = STATES.find((s) => s.key === state)?.state ?? "";
   const goodTopic = goodState && TOPICS.includes(topic);
   let t;
   let content;

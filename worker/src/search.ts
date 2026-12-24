@@ -75,14 +75,18 @@ export function statesNamed(input: string): string[] {
     .map(([state]) => state);
 }
 
-/** Drops other states' schemes. The state's own schemes and the all-India ones share the top places. */
+/**
+ * With a known state: other states' schemes are dropped. Either way the all-India schemes get every second place,
+ * because 36 states have schemes that look alike and would otherwise fill the top.
+ */
 export function preferState(schemes: Scheme[], wanted: string[]): Scheme[] {
-  if (!wanted.length) return schemes;
-  const own = schemes.filter(({ states }) => states.some((state) => wanted.includes(state)));
+  const first = wanted.length ? schemes.filter(({ states }) => states.some((state) => wanted.includes(state))) : schemes;
   const india = schemes.filter(({ states }) => states.includes("All"));
-  const mixed: Scheme[] = [];
-  for (let i = 0; i < Math.max(own.length, india.length); i++) mixed.push(...own.slice(i, i + 1), ...india.slice(i, i + 1));
-  return mixed;
+  const mixed = new Set<Scheme>();
+  for (let i = 0; i < Math.max(first.length, india.length); i++) {
+    for (const scheme of [first[i], india.find((s) => !mixed.has(s) && s !== first[i])]) if (scheme) mixed.add(scheme);
+  }
+  return [...mixed];
 }
 
 /** Ids in Vectorize stop at 64 bytes, and two official ones are longer. All of them are plain ASCII. */

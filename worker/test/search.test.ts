@@ -63,7 +63,9 @@ describe("states", () => {
     const scheme = (id: string, ...states: string[]): Scheme => ({ id, name: id, states });
     const list = [scheme("p", "Punjab"), scheme("i1", "All"), scheme("i2", "All"), scheme("g", "Gujarat", "Goa")];
     expect(ids(preferState(list, ["Gujarat"]))).toEqual(["g", "i1", "i2"]);
-    expect(ids(preferState(list, []))).toEqual(["p", "i1", "i2", "g"]);
+    // No state known: all-India schemes take every second place, so a crowd of state schemes cannot hide them.
+    const crowd = [scheme("p", "Punjab"), scheme("b", "Bihar"), scheme("g", "Goa"), scheme("i1", "All"), scheme("i2", "All")];
+    expect(ids(preferState(crowd, []))).toEqual(["p", "i1", "b", "i2", "g"]);
   });
 });
 

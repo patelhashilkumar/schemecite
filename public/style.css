@@ -169,10 +169,11 @@ details .official { padding: 0 1rem 1rem; }
 .closed { background: #ffdbe6; font-weight: 700; }
 
 /* Ask */
-input:not([type="checkbox"], [type="radio"]), textarea, .form select { font: inherit; color: inherit; padding: 0.55rem 1.1rem; border: 2px solid var(--ink); border-radius: 1.2rem; background: #fff; min-width: 0; }
+input:not([type="checkbox"], [type="radio"]), textarea, .form select, .find select { font: inherit; color: inherit; padding: 0.55rem 1.1rem; border: 2px solid var(--ink); border-radius: 1.2rem; background: #fff; min-width: 0; }
 .find { padding: 1.2rem 1.4rem; background: #e6e0ff; border-radius: 1.4rem; }
 .find label { font-weight: 700; font-size: 1.2rem; }
 .find div { display: flex; gap: 0.6rem; margin: 0.4rem 0; align-items: flex-end; }
+.find select { width: 100%; max-width: 24rem; }
 .find textarea { flex: 1; resize: vertical; }
 .find p { font-size: 1rem; color: var(--soft); }
 .examples { margin: 1.4rem 0; }
